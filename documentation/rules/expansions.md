@@ -1,0 +1,54 @@
+# Expansion setup and play
+
+**CoB** cites [Thunderstone Advance: Caverns of Bane](../sources/caverns-of-bane-rulebook.pdf). **RoC** cites [Thunderstone Advance: Root of Corruption](../sources/root-of-corruption-rulebook.pdf). All numbers are printed pages. Use the [base setup](setup.md) for ordinary games and apply the changes below when the component or mode is selected.
+
+## Treasure groups
+
+Treasure is optional. CoB’s treasure randomizer has a Monster Randomizer back. Shuffle it with those randomizers. If drawn, set it aside and keep drawing until three monster groups have been selected. Shuffle the treasure cards with the monsters. Players may also select treasure directly. RoC permits selection by scenario, choice or randomizer and limits a game to one treasure group. (CoB p. 3; RoC p. 4)
+
+| Group | Six physical cards added to the dungeon | Source |
+|---|---|---|
+| Treasures of Caligin | Bracers of Defense ×2, Edgewalker’s Blade ×1, Ring of Spell Storing ×1, Treasure Hoard ×2 | CoB pp. 2, 6 |
+| Treasures of Dun Ordha | Golden Hammer ×1, Immolation Orb ×1, Magic Shield ×2, Wand of Fear ×2 | RoC p. 2 |
+
+When refilling, place treasure in the lowest open rank and keep revealing into that rank until a monster covers the entire hoard. The card diagram assigns traits, Battle and Aftermath above the divider to the monster. On defeat, put the monster and all its treasure in the winner’s discard. The owner uses the text below the divider in hand. On a failed fight or other departure from the hall, remove the treasure from the game. (CoB p. 3; RoC p. 4)
+
+## Guardian and Summoner setup
+
+- **Normal Guardian.** After placing the normal Bearer packet, shuffle the Guardian with ten cards from the remainder and place this eleven-card packet directly above the base. Place the remaining deck on top. Archdruid is the Guardian and King Caelan the Bearer supplied in RoC. A previous set’s Bearer may serve as a normal Guardian. Track its assigned role. (RoC pp. 2–3)
+- **Rank 0.** Effects cannot reposition or remove an undefeated Guardian. It stays after a failed attack. On reaching rank 1 a normal Guardian emerges into rank 0; refill the hall. Multiple Guardians can share rank 0, which has zero Darkness. Attack one target per dungeon visit. While a Guardian occupies rank 0 nobody may fight the Bearer. The Bearer reaching rank 1 still ends the normal game. Remove rank 0 once its Guardians are gone. (RoC p. 3)
+- **Summoner • Old World.** Put ten Thrall Summoner cards in the group and keep the twelve distinct thralls in a separate summoned monster deck. When selected to fight, set the Summoner aside and fight the top thrall in its rank. On a loss return the thrall to the bottom of its own deck and restore the Summoner. On victory take both into discard. Thrall Health ranges from 5 to 8. (RoC pp. 2, 9)
+- **Other components.** Each expansion supplies seven 12-card hero stacks (6/4/2), six ten-card monster groups and eight copies per village type (13 types in CoB, 15 in RoC). CoB adds three Bearers and four Curse of War cards. RoC adds four Curse of Compromise cards and 18 Ambusher reprints with a more visible icon. These represent existing Towers and Caverns monsters. (CoB p. 2; RoC pp. 2–3)
+
+## Siege (optional cooperative mode)
+
+| Step | Required procedure in Siege | Source |
+|---|---|---|
+| Board | For 3–5 players overlay the siege poster on the normal dungeon. Use three ranks with regular Dungeon Darkness, rank 3 furthest from the village. Three players use four files; four or five players use five. Put five wall tokens (XP tokens) at the head of each file. Keep normal basics and village. | RoC p. 5 |
+| Deck | Take 15 individual monsters of each level, drawn from two groups per level. Shuffle levels 1 and 2 together above the level 3 monsters. Shuffle one Guardian into the bottom five cards. Deal one face-down monster to rank 3 in each file. The recipe specifies 45 monsters plus the inserted Guardian. | RoC p. 5 |
+| Actions | Only face-up monsters can be selected. Hall-wide instructions affect one rank or file. Players choose for their own hand effects; use the more disadvantageous interpretation for uncontrolled effects. Rest may additionally put one present monster into the defeated besiegers pile. | RoC p. 5 |
+| Gaps | Leave a hole on defeat or a move to discard (Greatsword is the example). An undefeated monster stays. Other ability-driven moves/removals have their normal replacement. | RoC p. 6 |
+| Advance | After each turn flip one monster. Once all rank 3 monsters are face up, play one more turn, then advance and refill rank 3 face down. Each file pushes only a contiguous chain; a hole stops the push. With insufficient cards fill from left to right. When a required flip is impossible mark the empty slot with one XP token. The diagram shows only full files B and E breaching. | RoC pp. 6–7 |
+| Walls | Put a monster pushed out of rank 1 in successful besiegers and discard a token from its wall. Clearing rank 1 before the advance restores one token anywhere damaged. Three or more advancing from rank 1 overrun every wall space for one token each. A full rank triggers the printed two-token rule; see [open questions](questions.md) for its scope. | RoC pp. 6–7 |
+| Outcome | An assault on a file already without tokens loses immediately. Otherwise on surviving compare successful besieger VP plus three per missing wall token against player-deck VP plus defeated besieger VP. Defeated monsters normally enter the victor’s discard; a negative-VP monster must enter one player’s discard. Higher besieger score gives a pyrrhic victory; higher player score gives an unqualified win. | RoC pp. 6, 8 |
+
+## Printed scenarios
+
+Each row fixes the whole selection. An asterisk marks a Towers of Ruin component. The other cards come from the scenario’s expansion. All named bosses are Bearers unless specifically marked Guardian.
+
+| Scenario, board, source | Heroes | Village | Opposition and extras |
+|---|---|---|---|
+| Goron’s Den · Wilderness (CoB p. 6) | Forcemage, Skinshifter, Spellsword, Tuath | Bloodhound, Charm of Venery, Filigree Amulet*, Innkeeper*, Longsword*, Mass Teleport*, Seedbomb, Thorn Caltrops | Chiroptid • Humanoid, Troll • Humanoid, Humanoid • Ogre*, Goron Singlemind |
+| Ichor Pit · Dungeon (CoB p. 6) | Caliginite*, Disowned, Skinshifter, Sternnkin* | Animal Talisman, Castellan, Dancing Sword*, Dwarven Ale, Historian, Owl Eyes, Pike*, Seedbomb | Ooze • Cavern, Undead • Soulstolen*, Worm • Vermin, Xobmokt, Ichor King; Treasures of Caligin |
+| Halls of Black Flame · Dungeon (CoB p. 7) | Disowned, Patternmage, Rapparee, Spellsword | Animal Talisman, Battle-scarred Soldier*, Bloodhound, Dwarven Ale, Force Blast, Liveoak Staff, Reckless Conjure, Taproot Blade | Elemental • Salamander, Djinni • Efreet*, Doomknight • Undead, Mowtil, Djinni Lich |
+| Hard Choices · Dungeon (RoC p. 10) | Honormain, Profaned, Silvertongue, Whetmage* | Blood Debt, Cursed Dagger, Debased Wizard, Hedge Witch, Pike*, Rage of the Disowned, Royal Summons*, Tincture of Victims | Djinnbound • Corrupted, Burnmarked • Fire*, Incarnate • Abyssal, King Caelan |
+| Monster Problems · Wilderness (RoC p. 10) | Armsman, Moonclaw, Thundermage*, Veilminder* | Hedge Witch, Labrys, Liveoak Bow, Maul, Mind Control, Moonstone*, Ranger’s Wilderness Map*, Stablehand | Summoner • Old World, Gnoll • Humanoid, Elemental • Earth, Archdruid (Guardian), Orseg* |
+| Castle Hunt · Dungeon (RoC p. 11) | Blademage, Honormain, Deepstrider*, Woodguard | Battle-scarred Soldier*, Circle of Protection, Elven Waybread, Filigree Amulet*, Greatsword, Hysterical Villager, Maul, Rage of the Disowned | Djinnbound • Corrupted, Royal Guard • Corrupted, Undead • Treefolk*, King Caelan; Treasures of Dun Ordha |
+
+## Card rulings and errata
+
+**Caverns of Bane.** Regular is a hero by its blue frame and lacks the Hero keyword. Trophy effects do not activate on Prepare or Rest; those actions require no hand reveal. Present means in hand at resolution, including newly drawn cards. An unspecified card location defaults to present. A card revealed from the deck is used as directed and then discarded, outside the hand. “This card” means the printing bearing the instruction. Reuse Towers dividers for the new curse and Bearers. (CoB p. 5)
+
+Darkling and Dusk Hunter discard undestroyed revealed cards immediately. Disowned Berserker destroys another hero; Disowned Reaver can destroy herself. Extra weapon capacity adds to Disowned Bloodrager’s two. Dwarven Ale can act before the Trophy. Geyser Salamander destroys one chosen highest-Strength hero on a tie. Liveoak Staff rewards lower Strength. Owl Eyes and Tuath Banisher ignore Darkness penalties while Light requirements still apply. Rot Grub counts equipment and modifiers in the hero’s Attack Value. Skinshifter Terror grants one additional bonus, capped at +8 Physical Attack and +6 Strength in total. (CoB pp. 4–5)
+
+**Root of Corruption.** Select the enemy after Dungeon abilities, Trophies and equipment. Trophy Dungeon triggers only on entering the dungeon. Ignored cards contribute nothing to combat, including Light, but remain present for Battle and Aftermath and can grant Spoils afterward. A Blademage’s equipped spell retains spell abilities and gains weapon treatment. Circle of Protection spends one copy per cancellation. Greatsword requires discarding both hero and weapon. Mind Control permits an ordinary hall fight if its monster is ineligible. Silvertongue identifies green-bordered village cards and distinguishes giving from discarding or destroying. Wand of Fear retains all heroes tied at highest level. (RoC pp. 8–9)

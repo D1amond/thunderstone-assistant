@@ -1776,28 +1776,221 @@
                 "type": "Disease",
                 "cards": [
                     {
-                        "name": "Disease"
+                        "name": "Disease",
+                        "copies": 10,
+                        "class": ["Disease"],
+                        "text": "Trophy: Attack -1."
                     }
                 ]
             },
             {
                 "type": "Heroes",
-                "cards": [
+                "families": [
                     {
-                        "name": "Blackhand"
+                        "name": "Blackhand",
+                        "cards": [
+                            {
+                                "name": "Blackhand Smuggler",
+                                "copies": 6,
+                                "class": ["Human", "Thief", "Level1"],
+                                "cost": 5,
+                                "strength": 3,
+                                "gold": 2,
+                                "light": 0,
+                                "xp": 3,
+                                "vp": 0,
+                                "text": "Physical Attack +1\nIf you purchase a hero or villager this turn,you may place it on top of your deck instead of in your discard pile."
+                            },
+                            {
+                                "name": "Blackhand Thief",
+                                "copies": 4,
+                                "class": ["Human", "Thief", "Level2"],
+                                "cost": 8,
+                                "strength": 4,
+                                "gold": 2,
+                                "light": 0,
+                                "xp": 2,
+                                "vp": 0,
+                                "text": "Physical Attack +2\nDungeon: Gain +2 Physical Attack with at least 2 other heroes present."
+                            },
+                            {
+                                "name": "Blackhand Assassin",
+                                "copies": 2,
+                                "class": ["Human", "Thief", "Level3"],
+                                "cost": 11,
+                                "strength": 4,
+                                "gold": 3,
+                                "light": 0,
+                                "xp": 0,
+                                "vp": 2,
+                                "text": "Physical Attack +4\nDungeon: Gain +4 Physical Attack with at least 1 other hero present."
+                            }
+                        ]
                     },
                     {
-                        "name": "Cathedral"
+                        "name": "Cathedral",
+                        "cards": [
+                            {
+                                "name": "Cathedral Acolyte",
+                                "copies": 6,
+                                "class": ["Human", "Cleric", "Level1"],
+                                "cost": 6,
+                                "strength": 4,
+                                "gold": 0,
+                                "light": 0,
+                                "xp": 3,
+                                "vp": 0,
+                                "text": "Physical Attack +1\nVillage/Dungeon: Draw a card by destroying a disease."
+                            },
+                            {
+                                "name": "Cathedral Priest",
+                                "copies": 4,
+                                "class": ["Human", "Cleric", "Level2"],
+                                "cost": 9,
+                                "strength": 5,
+                                "gold": 0,
+                                "light": 0,
+                                "xp": 2,
+                                "vp": 0,
+                                "text": "Physical Attack +3\nDungeon: Draw a card by destroying a card."
+                            },
+                            {
+                                "name": "Cathedral Bishop",
+                                "copies": 2,
+                                "class": ["Human", "Cleric", "Level3"],
+                                "cost": 12,
+                                "strength": 6,
+                                "gold": 0,
+                                "light": 0,
+                                "xp": 0,
+                                "vp": 2,
+                                "text": "Physical Attack +5\nVillage/Dungeon: Destroy a card to give this hero +3 Magic Attack."
+                            }
+                        ]
                     },
                     {
-                        "name": "Garrison"
+                        "name": "Garrison",
+                        "cards": [
+                            {
+                                "name": "Garrison Page",
+                                "copies": 6,
+                                "class": ["Human", "Fighter", "Level1"],
+                                "cost": 7,
+                                "strength": 6,
+                                "gold": 0,
+                                "light": 0,
+                                "xp": 3,
+                                "vp": 0,
+                                "text": "Physical Attack +2"
+                            },
+                            {
+                                "name": "Garrison Knight",
+                                "copies": 4,
+                                "class": ["Human", "Fighter", "Level2"],
+                                "cost": 10,
+                                "strength": 7,
+                                "gold": 0,
+                                "light": 0,
+                                "xp": 2,
+                                "vp": 0,
+                                "text": "Physical Attack +3\nDungeon: An equipped weapon grants +1 Physical Attack."
+                            },
+                            {
+                                "name": "Garrison Squire",
+                                "copies": 2,
+                                "class": ["Human", "Fighter", "Level3"],
+                                "cost": 13,
+                                "strength": 8,
+                                "gold": 0,
+                                "light": 0,
+                                "xp": 0,
+                                "vp": 2,
+                                "text": "Physical Attack +5\nDungeon: An equipped weapon grants +3 Physical Attack."
+                            }
+                        ]
                     },
                     {
-                        "name": "Tower"
+                        "name": "Tower",
+                        "cards": [
+                            {
+                                "name": "Tower Apprentice",
+                                "copies": 6,
+                                "class": ["Dwarf", "Wizard", "Level1"],
+                                "cost": 6,
+                                "strength": 2,
+                                "gold": 0,
+                                "light": 1,
+                                "xp": 3,
+                                "vp": 0,
+                                "text": "Magic Attack +1"
+                            },
+                            {
+                                "name": "Tower Adept",
+                                "copies": 4,
+                                "class": ["Dwarf", "Wizard", "Level2"],
+                                "cost": 9,
+                                "strength": 3,
+                                "gold": 0,
+                                "light": 1,
+                                "xp": 2,
+                                "vp": 0,
+                                "text": "Magic Attack +2\nDungeon: Draw a card."
+                            },
+                            {
+                                "name": "Tower Master",
+                                "copies": 2,
+                                "class": ["Dwarf", "Wizard", "Level3"],
+                                "cost": 12,
+                                "strength": 3,
+                                "gold": 0,
+                                "light": 2,
+                                "xp": 0,
+                                "vp": 2,
+                                "text": "Magic Attack +3\nDungeon: Draw two cards."
+                            }
+                        ]
                     },
                     {
                         "name": "Wildwood",
-                        "solo": false
+                        "solo": false,
+                        "cards": [
+                            {
+                                "name": "Wildwood Assailant",
+                                "copies": 6,
+                                "class": ["Elf", "Ranger", "Level1"],
+                                "cost": 4,
+                                "strength": 5,
+                                "gold": -1,
+                                "light": 0,
+                                "xp": 3,
+                                "vp": 0,
+                                "text": "Physical Attack +2"
+                            },
+                            {
+                                "name": "Wildwood Strategist",
+                                "copies": 4,
+                                "class": ["Elf", "Ranger", "Level2"],
+                                "cost": 9,
+                                "strength": 5,
+                                "gold": -1,
+                                "light": 0,
+                                "xp": 2,
+                                "vp": 0,
+                                "text": "Physical Attack +3\nDungeon: Each monster revealed in your hand grants +1 Physical Attack."
+                            },
+                            {
+                                "name": "Wildwood Chieftain",
+                                "copies": 2,
+                                "class": ["Elf", "Ranger", "Level3"],
+                                "cost": 12,
+                                "strength": 6,
+                                "gold": -2,
+                                "light": 0,
+                                "xp": 0,
+                                "vp": 2,
+                                "text": "Physical Attack +5\nDungeon: Each monster revealed in your hand grants +1 Physical Attack.\nSpoils: Move a monster other than a Guardian from the hall to the bottom of the dungeon deck, then refill the hall."
+                            }
+                        ]
                     }
                 ]
             },
@@ -1806,61 +1999,287 @@
                 "cards": [
                     {
                         "name": "Bardiche",
-                        "class": "w"
+                        "copies": 8,
+                        "class": ["Weapon", "Polearm"],
+                        "cost": 4,
+                        "gold": 2,
+                        "weight": 3,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Physical Attack +2\nAdd Physical Attack +1 while attacking a monster in Rank 1."
                     },
                     {
                         "name": "Champion Sword",
-                        "class": "w"
+                        "copies": 8,
+                        "class": ["Weapon", "Edged"],
+                        "cost": 5,
+                        "gold": 2,
+                        "weight": 6,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Physical Attack +4"
                     },
                     {
                         "name": "Curative Draught",
-                        "class": "i"
+                        "copies": 8,
+                        "class": ["Item", "Food"],
+                        "cost": 3,
+                        "gold": 3,
+                        "weight": 0,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Village: Destroy a disease.\nDungeon: Destroy a disease, or destroy this card to give a hero +1 Physical Attack."
                     },
                     {
                         "name": "Insight",
-                        "class": "s",
+                        "copies": 8,
+                        "class": ["Spell", "Auxiliary"],
+                        "cost": 4,
+                        "gold": 0,
+                        "weight": 0,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Dungeon: Rearrange the hall, keeping Guardians in place. Then draw a card.",
                         "solo": false
                     },
                     {
                         "name": "Novice Mage",
-                        "class": "v"
+                        "copies": 8,
+                        "class": ["Villager", "Mercenary"],
+                        "cost": 3,
+                        "gold": 0,
+                        "weight": 0,
+                        "light": 1,
+                        "vp": 0,
+                        "text": "Village: Draw a card.\nDungeon: Magic Attack +1."
                     },
                     {
                         "name": "Opportunist",
-                        "class": "v"
+                        "copies": 8,
+                        "class": ["Villager"],
+                        "cost": 4,
+                        "gold": 1,
+                        "weight": 0,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Village: Gain 2 gold by destroying a Regular, Torch, or Longspear. Discard this card.\nVillage: Gain 1 XP by destroying this card."
                     },
                     {
                         "name": "Radiant Orb",
-                        "class": "i"
+                        "copies": 8,
+                        "class": ["Item", "Magic", "Light"],
+                        "cost": 3,
+                        "gold": 1,
+                        "weight": 0,
+                        "light": 2,
+                        "vp": 0,
+                        "text": ""
                     },
                     {
                         "name": "Rolling Sparks",
-                        "class": "s"
+                        "copies": 8,
+                        "class": ["Spell", "Attack", "Light"],
+                        "cost": 6,
+                        "gold": 0,
+                        "weight": 0,
+                        "light": 2,
+                        "vp": 0,
+                        "text": "Dungeon: Magic Attack +2"
                     },
                     {
                         "name": "Runed Hammer",
-                        "class": "w"
+                        "copies": 8,
+                        "class": ["Weapon", "Blunt"],
+                        "cost": 5,
+                        "gold": 2,
+                        "weight": 4,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Physical Attack +3"
                     },
                     {
                         "name": "Summon Aid",
-                        "class": "s"
+                        "copies": 8,
+                        "class": ["Spell", "Support"],
+                        "cost": 6,
+                        "gold": 0,
+                        "weight": 0,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Dungeon: Reveal your top two cards. Take any heroes into your hand and discard the other revealed cards."
                     }
                 ]
             },
             {
                 "type": "Monsters",
-                "cards": [
+                "families": [
                     {
                         "name": "Bestial • Humanoid",
-                        "level": 1
+                        "level": 1,
+                        "cards": [
+                            {
+                                "name": "Orc Spiker",
+                                "copies": 2,
+                                "class": ["Bestial", "Humanoid", "Level1"],
+                                "health": 3,
+                                "gold": 1,
+                                "xp": 1,
+                                "vp": 2,
+                                "text": "Battle: Destroy 1 Regular.\nTrophy: Magic Attack +1."
+                            },
+                            {
+                                "name": "Gnoll Ravager",
+                                "copies": 2,
+                                "class": ["Bestial", "Humanoid", "Level1"],
+                                "health": 4,
+                                "gold": 1,
+                                "xp": 1,
+                                "vp": 3,
+                                "text": "Trophy: Give a hero +2 Strength."
+                            },
+                            {
+                                "name": "Ophidian Cutter",
+                                "copies": 2,
+                                "class": ["Bestial", "Humanoid", "Level1"],
+                                "health": 4,
+                                "gold": 1,
+                                "xp": 1,
+                                "vp": 2,
+                                "text": "Trophy: Physical Attack +1."
+                            },
+                            {
+                                "name": "Leonine Shredder",
+                                "copies": 2,
+                                "class": ["Bestial", "Humanoid", "Level1"],
+                                "health": 5,
+                                "gold": 2,
+                                "xp": 2,
+                                "vp": 3,
+                                "text": "Aftermath: Destroy a hero."
+                            },
+                            {
+                                "name": "Kobold Meddler",
+                                "copies": 2,
+                                "class": ["Bestial", "Humanoid", "Level1"],
+                                "health": 6,
+                                "gold": 1,
+                                "xp": 2,
+                                "vp": 4,
+                                "text": "Battle: Discard a weapon."
+                            }
+                        ]
                     },
                     {
                         "name": "Virulent • Undead",
-                        "level": 2
+                        "level": 2,
+                        "cards": [
+                            {
+                                "name": "Poison Skeleton",
+                                "copies": 2,
+                                "class": ["Virulent", "Undead", "Level2"],
+                                "health": 6,
+                                "gold": 2,
+                                "xp": 1,
+                                "vp": 3,
+                                "text": "Battle: Gain a disease."
+                            },
+                            {
+                                "name": "Zombie Mob",
+                                "copies": 2,
+                                "class": ["Virulent", "Undead", "Level2"],
+                                "health": 7,
+                                "gold": 1,
+                                "xp": 2,
+                                "vp": 4,
+                                "text": "Battle: Gain a disease.\nBattle: Each undead revealed in your hand gives this monster +1 Health."
+                            },
+                            {
+                                "name": "Bloodbound",
+                                "copies": 2,
+                                "class": ["Virulent", "Undead", "Level2"],
+                                "health": 8,
+                                "gold": 2,
+                                "xp": 2,
+                                "vp": 4,
+                                "text": "Battle: Gain a disease.\nAftermath: Destroy a hero."
+                            },
+                            {
+                                "name": "Vampiric Minion",
+                                "copies": 2,
+                                "class": ["Virulent", "Undead", "Level2"],
+                                "health": 8,
+                                "gold": 2,
+                                "xp": 3,
+                                "vp": 5,
+                                "text": "Immune to Regulars."
+                            },
+                            {
+                                "name": "Filth Queen",
+                                "copies": 2,
+                                "class": ["Virulent", "Undead", "Level2"],
+                                "health": 9,
+                                "gold": 3,
+                                "xp": 2,
+                                "vp": 5,
+                                "text": "Battle: Gain two diseases."
+                            }
+                        ]
                     },
                     {
                         "name": "Behemoth • Giant",
-                        "level": 3
+                        "level": 3,
+                        "cards": [
+                            {
+                                "name": "Blue Gronek",
+                                "copies": 2,
+                                "class": ["Behemoth", "Giant", "Level3"],
+                                "health": 10,
+                                "gold": 2,
+                                "xp": 2,
+                                "vp": 5,
+                                "text": "Aftermath: Destroy a weapon."
+                            },
+                            {
+                                "name": "Red Gronek",
+                                "copies": 2,
+                                "class": ["Behemoth", "Giant", "Level3"],
+                                "health": 11,
+                                "gold": 2,
+                                "xp": 2,
+                                "vp": 5,
+                                "text": "Battle: Destroy an item."
+                            },
+                            {
+                                "name": "Hulking Yeti",
+                                "copies": 2,
+                                "class": ["Behemoth", "Giant", "Level3"],
+                                "health": 11,
+                                "gold": 2,
+                                "xp": 3,
+                                "vp": 6,
+                                "text": "Magic Attack Required."
+                            },
+                            {
+                                "name": "Cyclopic Horror",
+                                "copies": 2,
+                                "class": ["Behemoth", "Giant", "Level3"],
+                                "health": 13,
+                                "gold": 3,
+                                "xp": 3,
+                                "vp": 6,
+                                "text": "Battle: Discard a village card."
+                            },
+                            {
+                                "name": "Faceless Colossus",
+                                "copies": 2,
+                                "class": ["Behemoth", "Giant", "Level3"],
+                                "health": 15,
+                                "gold": 3,
+                                "xp": 3,
+                                "vp": 7,
+                                "text": ""
+                            }
+                        ]
                     }
                 ]
             },
@@ -1868,7 +2287,70 @@
                 "type": "Thunderstone",
                 "cards": [
                     {
-                        "name": "Wraithlyn, Dragon General"
+                        "name": "Wraithlyn, Dragon General",
+                        "copies": 1,
+                        "class": ["Thunderstone Bearer", "Guardian"],
+                        "health": 12,
+                        "gold": 2,
+                        "xp": 3,
+                        "vp": 4,
+                        "text": "Battle: Discard 1 weapon, 1 spell, and 1 item (do as much of this as you can)."
+                    }
+                ]
+            },
+            {
+                "type": "Basic",
+                "cards": [
+                    {
+                        "name": "Regular",
+                        "copies": 30,
+                        "class": ["Basic"],
+                        "level": 0,
+                        "cost": 0,
+                        "strength": 3,
+                        "gold": 0,
+                        "light": 0,
+                        "xp": 2,
+                        "vp": 0,
+                        "text": "Physical Attack +1\nDungeon: Draw a card if this hero has a polearm equipped."
+                    },
+                    {
+                        "name": "Longspear",
+                        "copies": 10,
+                        "class": ["Weapon", "Polearm", "Basic"],
+                        "cost": 3,
+                        "gold": 2,
+                        "weight": 3,
+                        "light": 0,
+                        "vp": 0,
+                        "text": "Physical Attack +1"
+                    },
+                    {
+                        "name": "Torch",
+                        "copies": 10,
+                        "class": ["Item", "Light", "Basic"],
+                        "cost": 3,
+                        "gold": 2,
+                        "weight": 0,
+                        "light": 1,
+                        "vp": 0,
+                        "text": ""
+                    }
+                ]
+            },
+            {
+                "type": "Special",
+                "cards": [
+                    {
+                        "name": "Thunderstone Shard",
+                        "copies": 10,
+                        "class": ["Item", "Thunderstone"],
+                        "cost": 0,
+                        "gold": 1,
+                        "weight": 0,
+                        "light": 0,
+                        "vp": 1,
+                        "text": "Dungeon: Give a hero +2 Strength.\nSpoils: Gain 1 XP."
                     }
                 ]
             }
