@@ -1,0 +1,123 @@
+[
+    {
+        "name": "Solo",
+        "type": "toggle",
+        "class": "cardRequirement",
+        "attr": "solo",
+        "unsetDefault": true,
+        "value": false
+    },
+    {
+        "name": "Setting",
+        "type": "count",
+        "controlMin": 0,
+        "controlMax": 7,
+        "min": 0,
+        "max": 1
+    },
+    {
+        "name": "Disease",
+        "type": "count",
+        "controlMin": 1,
+        "controlMax": 1,
+        "min": 1,
+        "max": 1
+    },
+    {
+        "name": "Heroes",
+        "type": "count",
+        "controlMin": 2,
+        "controlMax": 8,
+        "min": 4,
+        "max": 4
+    },
+    {
+        "name": "Monsters",
+        "type": "count",
+        "controlMin": 1,
+        "controlMax": 6,
+        "min": 3,
+        "max": 3
+    },
+    {
+        "name": "Guardian",
+        "type": "count",
+        "controlMin": 0,
+        "controlMax": 5,
+        "min": 0,
+        "max": 1
+    },
+    {
+        "name": "Trap",
+        "type": "count",
+        "controlMin": 0,
+        "controlMax": 3,
+        "min": 0,
+        "max": 1
+    },
+    {
+        "name": "Treasure",
+        "type": "count",
+        "controlMin": 0,
+        "controlMax": 3,
+        "min": 0,
+        "max": 1
+    },
+    {
+        "name": "Thunderstone",
+        "type": "count",
+        "controlMin": 1,
+        "controlMax": 5,
+        "min": 1,
+        "max": 1
+    },
+    {
+        "name": "Village",
+        "type": "count",
+        "class": "village",
+        "controlMin": 4,
+        "controlMax": 12,
+        "min": 8,
+        "max": 8
+    },
+    {
+        "name": "Village:Item",
+        "type": "count",
+        "class": "village",
+        "abbr": "i",
+        "controlMin": 0,
+        "controlMax": 8,
+        "min": 0,
+        "max": 2
+    },
+    {
+        "name": "Village:Spell",
+        "type": "count",
+        "class": "village",
+        "abbr": "s",
+        "controlMin": 0,
+        "controlMax": 8,
+        "min": 0,
+        "max": 3
+    },
+    {
+        "name": "Village:Villager",
+        "type": "count",
+        "class": "village",
+        "abbr": "v",
+        "controlMin": 0,
+        "controlMax": 8,
+        "min": 0,
+        "max": 3
+    },
+    {
+        "name": "Village:Weapon",
+        "type": "count",
+        "class": "village",
+        "abbr": "w",
+        "controlMin": 0,
+        "controlMax": 8,
+        "min": 0,
+        "max": 3
+    }
+]

@@ -1,0 +1,2245 @@
+[
+    {
+        "set": "Base",
+        "abbr": "B",
+        "contents": [
+            {
+                "type": "Disease",
+                "cards": [
+                    {
+                        "name": "Standard"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Amazon"
+                    },
+                    {
+                        "name": "Chalice"
+                    },
+                    {
+                        "name": "Dwarf"
+                    },
+                    {
+                        "name": "Elf",
+                        "solo": false
+                    },
+                    {
+                        "name": "Feayn"
+                    },
+                    {
+                        "name": "Lorigg"
+                    },
+                    {
+                        "name": "Outlands"
+                    },
+                    {
+                        "name": "Redblade"
+                    },
+                    {
+                        "name": "Regian"
+                    },
+                    {
+                        "name": "Selurin"
+                    },
+                    {
+                        "name": "Thyrian"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abyssal",
+                        "level": 2
+                    },
+                    {
+                        "name": "Doomknight • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Dragon",
+                        "level": 3
+                    },
+                    {
+                        "name": "Enchanted",
+                        "level": 1
+                    },
+                    {
+                        "name": "Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Ooze",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Doom",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Spirit",
+                        "level": 2
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Stone of Mystery"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Arcane Energies",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Banish",
+                        "class": "s",
+                        "solo": false
+                    },
+                    {
+                        "name": "Barkeep",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Battle Fury",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Feast",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Fireball",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Flaming Sword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Goodberries",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Hatchet",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Lantern",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Lightstone Gem",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Magical Aura",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Pawnbroker",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Polearm",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Short Sword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Spear",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Town Guard",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Trainer",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Warhammer",
+                        "class": "w"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Caverns of Bane",
+        "abbr": "CoB",
+        "contents": [
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Disowned"
+                    },
+                    {
+                        "name": "Forcemage"
+                    },
+                    {
+                        "name": "Patternmage"
+                    },
+                    {
+                        "name": "Rapparee"
+                    },
+                    {
+                        "name": "Skinshifter"
+                    },
+                    {
+                        "name": "Spellsword"
+                    },
+                    {
+                        "name": "Tuath",
+                        "solo": false
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Chiroptid • Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Doomknight • Humanoid",
+                        "level": 3
+                    },
+                    {
+                        "name": "Elemental • Salamander",
+                        "level": 2
+                    },
+                    {
+                        "name": "Ooze • Cavern",
+                        "level": 1
+                    },
+                    {
+                        "name": "Troll • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Worm • Vermin",
+                        "level": 3
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Goron Singlemind"
+                    },
+                    {
+                        "name": "Mowtil, Djinni Lich"
+                    },
+                    {
+                        "name": "Xobmokt, Ichor King"
+                    }
+                ]
+            },
+            {
+                "type": "Treasure",
+                "cards": [
+                    {
+                        "name": "Treasures of Caligin"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Animal Talisman",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Bloodhound",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Castellan",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Charm of Venery",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Dwarven Ale",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Force Blast",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Historian",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Liveoak Staff",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Owl Eyes",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Reckless Conjure",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Seedbomb",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Taproot Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Thorn Caltrops",
+                        "class": "w"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "Doomgate Legion",
+        "abbr": "DL",
+        "contents": [
+            {
+                "type": "Disease",
+                "cards": [
+                    {
+                        "name": "Special"
+                    }
+                ]
+            },
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Unholy Guardian"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Deep"
+                    },
+                    {
+                        "name": "Drunari"
+                    },
+                    {
+                        "name": "Sidhe"
+                    },
+                    {
+                        "name": "Slynn"
+                    },
+                    {
+                        "name": "Tempest"
+                    },
+                    {
+                        "name": "Tholis",
+                        "solo": false
+                    },
+                    {
+                        "name": "Verdan",
+                        "solo": false
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abyssal • Thunderspawn",
+                        "level": 1
+                    },
+                    {
+                        "name": "Cultist • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Evil Druid • Humanoid",
+                        "level": 3
+                    },
+                    {
+                        "name": "The Swarm",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Stormwraith",
+                        "level": 2
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Stone of Avarice"
+                    }
+                ]
+            },
+            {
+                "type": "Treasure",
+                "cards": [
+                    {
+                        "name": "Amulet Treasure"
+                    },
+                    {
+                        "name": "Ulbrick's Treasure"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Blessed Hammer",
+                        "class": "w",
+                        "solo": false
+                    },
+                    {
+                        "name": "Border Guard",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Cyclone",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Divine Staff",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Doomgate Squire",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Flask of Oil",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Fortune Teller",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Glowberries",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Greed Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Pious Chaplain",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Soul Jar",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Spirit Blast",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Spirit Hunter",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "Dragonspire",
+        "abbr": "DS",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Guardian of Night"
+                    },
+                    {
+                        "name": "Guardian of Torment"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Belzur"
+                    },
+                    {
+                        "name": "Cabal"
+                    },
+                    {
+                        "name": "Chulian"
+                    },
+                    {
+                        "name": "Evoker"
+                    },
+                    {
+                        "name": "Flame"
+                    },
+                    {
+                        "name": "Gorinth"
+                    },
+                    {
+                        "name": "Half Orc"
+                    },
+                    {
+                        "name": "Phalanx"
+                    },
+                    {
+                        "name": "Stoneguard"
+                    },
+                    {
+                        "name": "Terakian"
+                    },
+                    {
+                        "name": "Veteran"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Bandit • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Dark Enchanted",
+                        "level": 2
+                    },
+                    {
+                        "name": "Elemental • Fire",
+                        "level": 2
+                    },
+                    {
+                        "name": "Giant",
+                        "level": 2
+                    },
+                    {
+                        "name": "Hydra • Dragon",
+                        "level": 3
+                    },
+                    {
+                        "name": "Orc • Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Lich",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Plague",
+                        "level": 2
+                    }
+                ]
+            },
+            {
+                "type": "Setting",
+                "cards": [
+                    {
+                        "name": "Barrowsdale"
+                    },
+                    {
+                        "name": "Doomgate"
+                    },
+                    {
+                        "name": "Dragonspire"
+                    },
+                    {
+                        "name": "Dreadwatch"
+                    },
+                    {
+                        "name": "Feayn Swamp"
+                    },
+                    {
+                        "name": "Grimhold"
+                    },
+                    {
+                        "name": "Regian Cove"
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Stone of Scorn"
+                    },
+                    {
+                        "name": "Stone of Terror"
+                    }
+                ]
+            },
+            {
+                "type": "Trap",
+                "cards": [
+                    {
+                        "name": "Trap • Draconic"
+                    }
+                ]
+            },
+            {
+                "type": "Treasure",
+                "cards": [
+                    {
+                        "name": "Figurine Treasure"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Bluefire Staff",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Burnt Offering",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Chieftain's Drum",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Frost Bolt",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Frost Giant Axe",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Guardian Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Guide",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Polymorph",
+                        "class": "s",
+                        "solo": false
+                    },
+                    {
+                        "name": "Quartermaster",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Recurve Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Scout",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Silverstorm",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Skullbreaker",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Soul Gem",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Spoiled Food",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Thunder Ring",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Toryn Gauntlet",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Trader",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "Heart of Doom",
+        "abbr": "HoD",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Mournwater Witch"
+                    },
+                    {
+                        "name": "The Last Doomknight"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Bluefire"
+                    },
+                    {
+                        "name": "Canon"
+                    },
+                    {
+                        "name": "Dark"
+                    },
+                    {
+                        "name": "Highland"
+                    },
+                    {
+                        "name": "Isri"
+                    },
+                    {
+                        "name": "Jondul"
+                    },
+                    {
+                        "name": "Nyth"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abyssal • Darkspawn",
+                        "level": 2
+                    },
+                    {
+                        "name": "Basilisk • Animal",
+                        "level": 2
+                    },
+                    {
+                        "name": "Doppelganger • Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Dryad",
+                        "level": 3
+                    },
+                    {
+                        "name": "Lizardfolk • Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Spider • Animal",
+                        "level": 2
+                    },
+                    {
+                        "name": "Undead • Spectral",
+                        "level": 3
+                    }
+                ]
+            },
+            {
+                "type": "Setting",
+                "cards": [
+                    {
+                        "name": "Last Refuge"
+                    },
+                    {
+                        "name": "Mournwater Swamp"
+                    },
+                    {
+                        "name": "Rite of Banishing"
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Stone of Fate"
+                    }
+                ]
+            },
+            {
+                "type": "Treasure",
+                "cards": [
+                    {
+                        "name": "Gem Treasure"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Bag of Holding",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Belzurs Blessing",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Chalice Mace",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Dredging Net",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Grognard",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Jondul Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Magma Hammer",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Ritual of Cleansing",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Short Spear",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Soulfire",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Swamp Provisions",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Village Thief",
+                        "class": "v"
+                    },
+                    {
+                        "name": "War Hero",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "Promo",
+        "abbr": "P",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Death Sentinel"
+                    },
+                    {
+                        "name": "Guardian of Revenge"
+                    },
+                    {
+                        "name": "Guardian of Strength"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Clan"
+                    },
+                    {
+                        "name": "Harruli"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Dragon • Humanoid",
+                        "level": 3
+                    },
+                    {
+                        "name": "Werewolf",
+                        "level": 2
+                    }
+                ]
+            },
+            {
+                "type": "Setting",
+                "cards": [
+                    {
+                        "name": "Stormhold"
+                    },
+                    {
+                        "name": "Thornwood Forest"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Root of Corruption",
+        "abbr": "RoC",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Archdruid"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Armsman"
+                    },
+                    {
+                        "name": "Blademage"
+                    },
+                    {
+                        "name": "Honormain"
+                    },
+                    {
+                        "name": "Moonclaw"
+                    },
+                    {
+                        "name": "Profaned"
+                    },
+                    {
+                        "name": "Silvertongue"
+                    },
+                    {
+                        "name": "Woodguard"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Djinnbound • Corrupted",
+                        "level": 1
+                    },
+                    {
+                        "name": "Elemental • Earth",
+                        "level": 3
+                    },
+                    {
+                        "name": "Gnoll • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Incarnate • Abyssal",
+                        "level": 3
+                    },
+                    {
+                        "name": "Royal Guard • Corrupted",
+                        "level": 2
+                    },
+                    {
+                        "name": "Summon • Old World",
+                        "level": 1
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "King Caelan"
+                    }
+                ]
+            },
+            {
+                "type": "Treasure",
+                "cards": [
+                    {
+                        "name": "Treasures of Dun Ordha"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Blood Debt",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Circle of Protection",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Cursed Dagger",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Debased Wizard",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Elven Waybread",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Greatsword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Hedge Witch",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Hysterical Villager",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Labrys",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Liveoak Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Maul",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Mind Control",
+                        "class": "s",
+                        "solo": false
+                    },
+                    {
+                        "name": "Rage of the Disowned",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Stablehand",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Tincture of Victims",
+                        "class": "i"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "Thornwood Siege",
+        "abbr": "TS",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Guardian of Virulence"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Krell"
+                    },
+                    {
+                        "name": "Lurker"
+                    },
+                    {
+                        "name": "Magehunter"
+                    },
+                    {
+                        "name": "Nightblade"
+                    },
+                    {
+                        "name": "Thornwood"
+                    },
+                    {
+                        "name": "Veris"
+                    },
+                    {
+                        "name": "Woodfolk"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abyssal • Malformed",
+                        "level": 2
+                    },
+                    {
+                        "name": "Centaur",
+                        "level": 1
+                    },
+                    {
+                        "name": "Raider • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Siege",
+                        "level": 2
+                    },
+                    {
+                        "name": "Verminfolk • Animal",
+                        "level": 1
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Stone of Blight"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Cursed Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Drill Sergeant",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Elite Militia",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Guiding Light",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Highland Officer",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Insight Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Plaguesmiter",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Power Word Kill",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Scroll of Chaos",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Stalking Spell",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Thieves Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Time Bend",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Unicorn Steak",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Village Mob",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Towers of Ruin",
+        "abbr": "ToR",
+        "contents": [
+            {
+                "type": "Disease",
+                "cards": [
+                    {
+                        "name": "Curses"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Aird"
+                    },
+                    {
+                        "name": "Bhoidwood",
+                        "solo": false
+                    },
+                    {
+                        "name": "Caliginite"
+                    },
+                    {
+                        "name": "Criochan"
+                    },
+                    {
+                        "name": "Deepstrider",
+                        "solo": false
+                    },
+                    {
+                        "name": "Drua"
+                    },
+                    {
+                        "name": "Glamercast"
+                    },
+                    {
+                        "name": "Sternnkin"
+                    },
+                    {
+                        "name": "Thundermage"
+                    },
+                    {
+                        "name": "Veilminder"
+                    },
+                    {
+                        "name": "Whetmage"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Burnmarked • Fire",
+                        "level": 2
+                    },
+                    {
+                        "name": "Corvaxis • Avian",
+                        "level": 2
+                    },
+                    {
+                        "name": "Djinni • Efreet",
+                        "level": 3
+                    },
+                    {
+                        "name": "Dragon • Fire",
+                        "level": 3
+                    },
+                    {
+                        "name": "Kobold • Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Ogre • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Undead • Horde",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Skeleton",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Treefolk",
+                        "level": 3
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Belac"
+                    },
+                    {
+                        "name": "Orseg"
+                    },
+                    {
+                        "name": "Stramst"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Bandia's Wisdom",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Battle scarred Soldier",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Bounty Hunter",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Dancing Sword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Dwarven Bear Hammer",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Falcon Arbalest",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Filigree Amulet",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Innkeeper",
+                        "class": "v"
+                    },
+                    {
+                        "name": "King Caelan's Writ",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Longsword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Mass Teleport",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Moonstone",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Pike",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Ranger's Wilderness Map",
+                        "class": "i",
+                        "solo": false
+                    },
+                    {
+                        "name": "Royal Summons",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Smuggler",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Snakehead Flail",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Summon Storm",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Veteran Trainer",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "Wrath of the Elements",
+        "abbr": "WotE",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Dark Champion"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Blind"
+                    },
+                    {
+                        "name": "Diin"
+                    },
+                    {
+                        "name": "Divine"
+                    },
+                    {
+                        "name": "Gangland"
+                    },
+                    {
+                        "name": "Gohlen"
+                    },
+                    {
+                        "name": "Runespawn"
+                    },
+                    {
+                        "name": "Toryn"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Elemental • Nature",
+                        "level": 2
+                    },
+                    {
+                        "name": "Elemental • Pain",
+                        "level": 3
+                    },
+                    {
+                        "name": "Golem",
+                        "level": 3
+                    },
+                    {
+                        "name": "Horde",
+                        "level": 1
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Stone of Agony"
+                    }
+                ]
+            },
+            {
+                "type": "Trap",
+                "cards": [
+                    {
+                        "name": "Trap • Death"
+                    },
+                    {
+                        "name": "Trap • Dire"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Ambrosia",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Amulet of Power",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Blacksmith",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Claymore",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Creeping Death",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Cursed Mace",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Foresight Elixir",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Illusory Blade",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Magi Staff",
+                        "class": "w",
+                        "solo": false
+                    },
+                    {
+                        "name": "Magic Missile",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Sage",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Short Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Tavern Brawl",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Tax Collector",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Numenera",
+        "abbr": "N",
+        "contents": [
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Aeon"
+                    },
+                    {
+                        "name": "Clever"
+                    },
+                    {
+                        "name": "Charming"
+                    },
+                    {
+                        "name": "Graceful"
+                    },
+                    {
+                        "name": "Learned"
+                    },
+                    {
+                        "name": "Mystic"
+                    },
+                    {
+                        "name": "Intelligent"
+                    },
+                    {
+                        "name": "Rugged"
+                    },
+                    {
+                        "name": "Stealthy"
+                    },
+                    {
+                        "name": "Strong"
+                    },
+                    {
+                        "name": "Strong-willed"
+                    },
+                    {
+                        "name": "Swift"
+                    },
+                    {
+                        "name": "Tough"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Backpack",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Bio-energy Cutter",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Bio-salvager",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Chemical Injector",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Dart Thrower",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Disruption Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Fearmaker",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Mental Scramber",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Nevajin",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Partisan",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Paired Swords",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Punch Dagger",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Phase Disruptor",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Ray Emitter",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Retaliation Nodule",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Shield Bearer",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Shock Nodule",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Unstable Crystals",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Village Headman",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Village Jack",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Warder",
+                        "class": "i"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abhuman",
+                        "level": 1
+                    },
+                    {
+                        "name": "Ancient One",
+                        "level": 3
+                    },
+                    {
+                        "name": "Automaton",
+                        "level": 2
+                    },
+                    {
+                        "name": "Bandit • Raider",
+                        "level": 2
+                    },
+                    {
+                        "name": "Beast",
+                        "level": 1
+                    },
+                    {
+                        "name": "Horror",
+                        "level": 3
+                    },
+                    {
+                        "name": "Infected",
+                        "level": 2
+                    },
+                    {
+                        "name": "Monstrosity",
+                        "level": 3
+                    },
+                    {
+                        "name": "Ultraterrestial",
+                        "level": 2
+                    },
+                    {
+                        "name": "Verminous",
+                        "level": 1
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Convergence Master"
+                    },
+                    {
+                        "name": "Phylethis"
+                    },
+                    {
+                        "name": "Sarrak"
+                    }
+                ]
+            },
+            {
+                "type": "Treasure",
+                "cards": [
+                    {
+                        "name": "Treasure of Numenera"
+                    }
+                ]
+            },
+            {
+                "type": "Disease",
+                "cards": [
+                    {
+                        "name": "Nanite"
+                    }
+                ]
+            },
+            {
+                "type": "Setting",
+                "cards": [
+                    {
+                        "name": "Amber Monolith"
+                    },
+                    {
+                        "name": "Foundation Stone"
+                    },
+                    {
+                        "name": "Obelisk of the Water God"
+                    },
+                    {
+                        "name": "The Beanstalk"
+                    },
+                    {
+                        "name": "The Orgorek"
+                    },
+                    {
+                        "name": "The Twisted Spire"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Starter Set",
+        "abbr": "SS",
+        "contents": [
+            {
+                "type": "Disease",
+                "cards": [
+                    {
+                        "name": "Disease"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Blackhand"
+                    },
+                    {
+                        "name": "Cathedral"
+                    },
+                    {
+                        "name": "Garrison"
+                    },
+                    {
+                        "name": "Tower"
+                    },
+                    {
+                        "name": "Wildwood",
+                        "solo": false
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Bardiche",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Champion Sword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Curative Draught",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Insight",
+                        "class": "s",
+                        "solo": false
+                    },
+                    {
+                        "name": "Novice Mage",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Opportunist",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Radiant Orb",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Rolling Sparks",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Runed Hammer",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Summon Aid",
+                        "class": "s"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Bestial • Humanoid",
+                        "level": 1
+                    },
+                    {
+                        "name": "Virulent • Undead",
+                        "level": 2
+                    },
+                    {
+                        "name": "Behemoth • Giant",
+                        "level": 3
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Wraithlyn, Dragon General"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Worlds Collide",
+        "abbr": "WC",
+        "contents": [
+            {
+                "type": "Disease",
+                "cards": [
+                    {
+                        "name": "Disease"
+                    }
+                ]
+            },
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Dark Champion"
+                    },
+                    {
+                        "name": "Guardian of Virulence"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Bluefire"
+                    },
+                    {
+                        "name": "Clan"
+                    },
+                    {
+                        "name": "Dark"
+                    },
+                    {
+                        "name": "Divine"
+                    },
+                    {
+                        "name": "Gohlen"
+                    },
+                    {
+                        "name": "Harruli"
+                    },
+                    {
+                        "name": "Isri"
+                    },
+                    {
+                        "name": "Lorigg"
+                    },
+                    {
+                        "name": "Stoneguard"
+                    },
+                    {
+                        "name": "Tholis solo false"
+                    },
+                    {
+                        "name": "Woodfolk"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abyssal • Thunderspawn",
+                        "level": 1
+                    },
+                    {
+                        "name": "Doomknight • Humanoid",
+                        "level": 2
+                    },
+                    {
+                        "name": "Dragon • Chromatic",
+                        "level": 3
+                    },
+                    {
+                        "name": "Dragon • Humanoid",
+                        "level": 3
+                    },
+                    {
+                        "name": "Giant",
+                        "level": 2
+                    },
+                    {
+                        "name": "Ooze",
+                        "level": 1
+                    },
+                    {
+                        "name": "Spider • Animal",
+                        "level": 2
+                    },
+                    {
+                        "name": "Undead • Doom",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Spectral",
+                        "level": 3
+                    },
+                    {
+                        "name": "Undead • Spirit",
+                        "level": 2
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Last Doomknight"
+                    },
+                    {
+                        "name": "Void Apocalypse"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Ambrosia",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Blessed Hammer",
+                        "class": "w",
+                        "solo": false
+                    },
+                    {
+                        "name": "Border Guard",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Chalice Mace",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Chieftain's Drum",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Creeping Death",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Dredging Net",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Drill Sergeant",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Feast",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Flaming Sword",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Guardian Blade",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Guide",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Jondul Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Ritual of Cleansing",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Soulfire",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Spear",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Time Bend",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Town Guard",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Trader",
+                        "class": "v"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "set": "AD: Into the Abyss",
+        "abbr": "ItA",
+        "contents": [
+            {
+                "type": "Guardian",
+                "cards": [
+                    {
+                        "name": "Guardian of Strength"
+                    },
+                    {
+                        "name": "Guardian of Revenge"
+                    }
+                ]
+            },
+            {
+                "type": "Heroes",
+                "cards": [
+                    {
+                        "name": "Blind"
+                    },
+                    {
+                        "name": "Chalice"
+                    },
+                    {
+                        "name": "Grim"
+                    },
+                    {
+                        "name": "Outlands"
+                    },
+                    {
+                        "name": "Regian"
+                    },
+                    {
+                        "name": "Thornwood"
+                    },
+                    {
+                        "name": "Verdan"
+                    },
+                    {
+                        "name": "Veris"
+                    },
+                    {
+                        "name": "Xenomorph"
+                    }
+                ]
+            },
+            {
+                "type": "Monsters",
+                "cards": [
+                    {
+                        "name": "Abyssal • Elite",
+                        "level": 2
+                    },
+                    {
+                        "name": "Abyssal • Horde",
+                        "level": 1
+                    },
+                    {
+                        "name": "Abyssal • Malformed",
+                        "level": 2
+                    },
+                    {
+                        "name": "Doomknight • Death",
+                        "level": 3
+                    },
+                    {
+                        "name": "Elemental • Pain",
+                        "level": 3
+                    },
+                    {
+                        "name": "Undead • Lich",
+                        "level": 1
+                    },
+                    {
+                        "name": "Undead • Plague",
+                        "level": 2
+                    }
+                ]
+            },
+            {
+                "type": "Thunderstone",
+                "cards": [
+                    {
+                        "name": "Heart of Doom"
+                    },
+                    {
+                        "name": "Oblivion, Deathkeeper"
+                    }
+                ]
+            },
+            {
+                "type": "Village",
+                "cards": [
+                    {
+                        "name": "Augmentation Amulet",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Banish",
+                        "class": "s",
+                        "solo": false
+                    },
+                    {
+                        "name": "Bolt of Purity",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Cursed Mace",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Demon Vision",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Doomgate Squire",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Entrail Reader",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Fireball",
+                        "class": "s"
+                    },
+                    {
+                        "name": "Frost Giant Axe",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Icon of Inversion",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Lightstone Gem",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Polearm",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Reclusive Mystic",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Sage",
+                        "class": "v"
+                    },
+                    {
+                        "name": "Short Bow",
+                        "class": "w"
+                    },
+                    {
+                        "name": "Swamp Provisions",
+                        "class": "i"
+                    },
+                    {
+                        "name": "Toryn Gauntlet",
+                        "class": "w"
+                    }
+                ]
+            }
+        ]
+    }
+]
