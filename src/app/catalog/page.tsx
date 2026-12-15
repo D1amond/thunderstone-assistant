@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Catalog from "./catalog";
 
 export const metadata: Metadata = {
-  title: "Catalogue des cartes · Thunderstone",
-  description: "Explorez les cartes Thunderstone par extension, type et classe.",
+  title: "Card Catalog · Thunderstone",
+  description: "Browse Thunderstone cards by set, type, and class.",
 };
 
 export default function CatalogPage() {

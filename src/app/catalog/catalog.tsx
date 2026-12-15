@@ -37,16 +37,16 @@ interface Group {
 }
 
 const categories: Record<string, string> = {
-  Heroes: "Héros", Monsters: "Monstre", Thunderstone: "Thunderstone",
-  Treasure: "Trésor", Village: "Village", Disease: "Maladie",
-  Guardian: "Gardien", Basic: "Base", Special: "Spéciale", Setting: "Lieu",
+  Heroes: "Hero", Monsters: "Monster", Thunderstone: "Thunderstone",
+  Treasure: "Treasure", Village: "Village", Disease: "Disease",
+  Guardian: "Guardian", Basic: "Basic", Special: "Special", Setting: "Setting",
 };
 const stats = {
-  cost: "Coût", health: "Santé", strength: "Force", weight: "Poids", gold: "Or",
-  light: "Lumière", xp: "XP", vp: "PV", level: "Niveau", copies: "Exemplaires",
+  cost: "Cost", health: "Health", strength: "Strength", weight: "Weight", gold: "Gold",
+  light: "Light", xp: "XP", vp: "VP", level: "Level", copies: "Copies",
 } as const;
 const statKeys = Object.keys(stats) as (keyof typeof stats)[];
-const compare = (a: string, b: string) => a.localeCompare(b, "fr", { numeric: true });
+const compare = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’‘]/g, "'");
 const cards = data.flatMap(set => set.contents.flatMap((group: Group) => {
   const batches = [{ name: "", cards: group.cards ?? [] }, ...(group.families ?? [])];
@@ -106,10 +106,10 @@ function MultiFilter({ label, options, selected, onChange, getOptionLabel }: {
       value={selected}
       onChange={(_, values) => onChange(values)}
       getOptionLabel={getOptionLabel}
-      noOptionsText="Aucun résultat"
-      clearText="Effacer"
-      openText="Ouvrir"
-      closeText="Fermer"
+      noOptionsText="No results"
+      clearText="Clear"
+      openText="Open"
+      closeText="Close"
       renderInput={params => <TextField {...params} label={label} />}
     />
   );
@@ -179,7 +179,7 @@ function CatalogEntry({ entry, listView }: {
           direction={listView ? { xs: "column", sm: "row" } : "column"}
           sx={{ width: "100%", gap: 0.5, pr: 1, justifyContent: "space-between" }}
         >
-          <Typography component="span" variant={listView ? "subtitle1" : "h6"} lang="en">
+          <Typography component="span" variant={listView ? "subtitle1" : "h6"}>
             {entry.name}
           </Typography>
           <Typography component="span" variant="body2" sx={{ alignContent: "center" }}>
@@ -192,15 +192,15 @@ function CatalogEntry({ entry, listView }: {
           {entry.members.map(card => (
             <Stack key={card.id} spacing={1}>
               {entry.family ? (
-                <Typography component="h4" variant="subtitle1" lang="en">{card.name}</Typography>
+                <Typography component="h4" variant="subtitle1">{card.name}</Typography>
               ) : card.family && (
-                <Typography variant="body2">Famille · <span lang="en">{card.family}</span></Typography>
+                <Typography variant="body2">Family · {card.family}</Typography>
               )}
               {!!card.classes.length && (
-                <Typography variant="body2" lang="en">{card.classes.join(" · ")}</Typography>
+                <Typography variant="body2">{card.classes.join(" · ")}</Typography>
               )}
-              <Typography variant="body2" lang={card.text ? "en" : "fr"} sx={{ whiteSpace: "pre-line" }}>
-                {card.text || "Texte de carte indisponible."}
+              <Typography variant="body2" sx={{ whiteSpace: "pre-line" }}>
+                {card.text || "Card text unavailable."}
               </Typography>
               <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75 }}>
                 {statKeys.filter(key => card[key] !== undefined).map(key => (
@@ -246,54 +246,54 @@ export default function Catalog() {
     setter(value); setLimit(batchSize);
   }
   return (
-    <Container component="main" lang="fr" maxWidth="xl" sx={{ flex: 1, py: { xs: 2, md: 4 } }}>
+    <Container component="main" maxWidth="xl" sx={{ flex: 1, py: { xs: 2, md: 4 } }}>
       <Box component="header" sx={{ mb: 3 }}>
         <Typography variant="overline">Thunderstone</Typography>
-        <Typography variant="h4" component="h1">Catalogue des cartes</Typography>
+        <Typography variant="h4" component="h1">Card Catalog</Typography>
         <Typography variant="body2" sx={{ mt: 1 }}>
-          {cards.length} cartes · {sets.length} sets · {types.length} types
+          {cards.length} cards · {sets.length} sets · {types.length} types
         </Typography>
       </Box>
       <Stack direction={{ xs: "column", md: "row" }} sx={{ gap: 3, alignItems: { md: "flex-start" } }}>
         <Paper component="aside" variant="outlined" sx={{ p: 2, width: { md: 280 }, flexShrink: 0 }}>
           <Stack spacing={2.5}>
-            <Typography variant="h6" component="h2">Filtres</Typography>
+            <Typography variant="h6" component="h2">Filters</Typography>
             <MultiFilter label="Set" options={setNames} selected={selectedSets}
               onChange={values => update(setSets, values)} />
-            <MultiFilter label="Type de carte" options={types} getOptionLabel={typeLabel}
+            <MultiFilter label="Card type" options={types} getOptionLabel={typeLabel}
               selected={selectedTypes} onChange={values => update(setTypes, values)} />
-            <MultiFilter label="Classe" options={classes} selected={selectedClasses}
+            <MultiFilter label="Class" options={classes} selected={selectedClasses}
               onChange={values => update(setClasses, values)} />
             <Button onClick={reset} disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
-              Réinitialiser
+              Reset
             </Button>
           </Stack>
         </Paper>
-        <Stack component="section" aria-label="Résultats du catalogue" sx={{ flex: 1, minWidth: 0, gap: 2 }}>
+        <Stack component="section" aria-label="Catalog results" sx={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2 }}>
-            <TextField fullWidth type="search" label="Rechercher dans le catalogue"
-              placeholder="Carte, famille, effet…" value={query}
+            <TextField fullWidth type="search" label="Search the catalog"
+              placeholder="Card, family, effect…" value={query}
               onChange={event => update(setQuery, event.target.value)} />
-            <TextField select label="Trier les cartes" value={sort} sx={{ minWidth: 190 }}
+            <TextField select label="Sort by" value={sort} sx={{ minWidth: 190 }}
               onChange={event => update(setSort, event.target.value)}>
-              <MenuItem value="az">Nom (A–Z)</MenuItem>
-              <MenuItem value="za">Nom (Z–A)</MenuItem>
+              <MenuItem value="az">Name (A–Z)</MenuItem>
+              <MenuItem value="za">Name (Z–A)</MenuItem>
               <MenuItem value="set">Set (A–Z)</MenuItem>
-              <MenuItem value="cost">Coût croissant</MenuItem>
+              <MenuItem value="cost">Cost (low to high)</MenuItem>
             </TextField>
           </Stack>
           <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
             <Typography component="h2" variant="subtitle1" aria-live="polite" sx={{ mr: "auto" }}>
-              {matches.length} résultat{matches.length > 1 ? "s" : ""}
+              {matches.length} result{matches.length !== 1 ? "s" : ""}
             </Typography>
-            <FormControlLabel label="Regrouper par famille" control={
+            <FormControlLabel label="Group by family" control={
               <Switch checked={groupFamilies} onChange={event => update(setGroupFamilies, event.target.checked)} />
             } />
-            <ToggleButtonGroup exclusive size="small" aria-label="Mode d’affichage"
+            <ToggleButtonGroup exclusive size="small" aria-label="View mode"
               value={listView ? "list" : "grid"}
               onChange={(_, view) => { if (view) setListView(view === "list"); }}>
-              <ToggleButton value="grid">Tuiles</ToggleButton>
-              <ToggleButton value="list">Liste</ToggleButton>
+              <ToggleButton value="grid">Grid</ToggleButton>
+              <ToggleButton value="list">List</ToggleButton>
             </ToggleButtonGroup>
           </Stack>
           <Box sx={{
@@ -306,14 +306,14 @@ export default function Catalog() {
           </Box>
           {!matches.length && (
             <Stack sx={{ alignItems: "center", gap: 1, py: 4 }}>
-              <Typography variant="h6" component="h3">Aucune carte trouvée</Typography>
-              <Typography>Modifiez la recherche ou les filtres.</Typography>
-              <Button onClick={reset}>Afficher toutes les cartes</Button>
+              <Typography variant="h6" component="h3">No cards found</Typography>
+              <Typography>Try changing your search or filters.</Typography>
+              <Button onClick={reset}>Show all cards</Button>
             </Stack>
           )}
           {matches.length > limit && (
             <Button variant="outlined" sx={{ alignSelf: "center" }} onClick={() => setLimit(limit + batchSize)}>
-              Afficher plus de cartes
+              Show more cards
             </Button>
           )}
         </Stack>
