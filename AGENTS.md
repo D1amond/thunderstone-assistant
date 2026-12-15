@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Design and React
+
+Prioritize the use of MUI components, and the creation of reusable components over single-use elements.
+
 ## Game rules and randomizer changes
 
 Start with the [rules index](documentation/rules/README.md). Official rulebooks in [documentation/sources/](documentation/sources/) are the primary source of truth for their named editions and releases. For Towers of Ruin, use *Thunderstone Advance: Rules of Play* and observe its First Rule on printed p. 12 when card text conflicts with a general rule.

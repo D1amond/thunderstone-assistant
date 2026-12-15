@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import data from "../../../public/cards.json";
-import styles from "./catalog.module.css";
-import { Box, Chip } from "@mui/material";
+import {
+  Accordion, AccordionDetails, AccordionSummary, Autocomplete, Box, Button,
+  Chip, Container, Divider, FormControlLabel, MenuItem, Paper, ScopedCssBaseline,
+  Stack, SvgIcon, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography,
+} from "@mui/material";
 
 interface Card {
   name: string;
@@ -29,10 +32,10 @@ interface Group {
   families?: { name: string; cards: Card[] }[];
 }
 
-const categories: Record<string, [string, string]> = {
-  Heroes: ["Héros", "⚔"], Monsters: ["Monstre", "♜"], Thunderstone: ["Thunderstone", "◆"],
-  Treasure: ["Trésor", "✧"], Village: ["Village", "⚒"], Disease: ["Maladie", "✹"],
-  Guardian: ["Gardien", "♜"], Basic: ["Base", "◇"], Special: ["Spéciale", "✶"], Setting: ["Lieu", "⌖"],
+const categories: Record<string, string> = {
+  Heroes: "Héros", Monsters: "Monstre", Thunderstone: "Thunderstone",
+  Treasure: "Trésor", Village: "Village", Disease: "Maladie",
+  Guardian: "Gardien", Basic: "Base", Special: "Spéciale", Setting: "Lieu",
 };
 const stats = {
   cost: "Coût", health: "Santé", strength: "Force", weight: "Poids", gold: "Or",
@@ -46,11 +49,11 @@ const cards = data.flatMap(set => set.contents.flatMap((group: Group) => {
   return batches.flatMap(batch => batch.cards.map(card => {
     const classes = [card.class ?? []].flat().filter(Boolean);
     const search = normalize([card.name, card.text, batch.name, set.set, set.abbr,
-      group.type, categories[group.type]?.[0], ...classes].join(" "));
+      group.type, categories[group.type], ...classes].join(" "));
     return { ...card, classes, search, family: batch.name, type: group.type, set: set.set, abbr: set.abbr };
   }));
 })).map((card, id) => ({ ...card, id }));
-const types = [...new Set(cards.map(card => card.type))].sort((a,b) => compare(categories[a][0], categories[b][0]));
+const types = [...new Set(cards.map(card => card.type))].sort((a,b) => compare(categories[a], categories[b]));
 const classes = [...new Set(cards.flatMap(card => card.classes))].sort(compare);
 const sets = [...data].sort((a,b) => compare(a.set, b.set));
 const batchSize = 24;
@@ -80,48 +83,91 @@ const groupedEntries = [
   ...Array.from(families.values(), members => catalogueEntry(members, members[0].family)),
 ];
 
-interface FilterProps {
+const setNames = sets.map(set => set.set);
+const typeLabel = (type: string) => categories[type];
+
+function MultiFilter({ label, options, selected, onChange, getOptionLabel }: {
   label: string;
-  placeholder: string;
-  options: { value: string; label: string }[];
+  options: string[];
   selected: string[];
   onChange: (values: string[]) => void;
+  getOptionLabel?: (value: string) => string;
+}) {
+  return (
+    <Autocomplete
+      multiple
+      disableCloseOnSelect
+      size="small"
+      options={options}
+      value={selected}
+      onChange={(_, values) => onChange(values)}
+      getOptionLabel={getOptionLabel}
+      noOptionsText="Aucun résultat"
+      clearText="Effacer"
+      openText="Ouvrir"
+      closeText="Fermer"
+      renderInput={params => <TextField {...params} label={label} />}
+    />
+  );
 }
 
-function MultiFilter({ label, placeholder, options, selected, onChange }: FilterProps) {
-  const selectedOptions = options.filter(option => selected.includes(option.value));
-  const caption = selectedOptions.map(option => option.label).join(", ");
-  return <fieldset className={styles.multiFilter}>
-    <legend>{label}</legend>
-    <details>
-      <summary aria-label={`${label} — ${caption || placeholder}`}>
-        {selectedOptions.length > 0
-          ? <>
-            {selectedOptions.map(option =>
-              <Chip
-                key={option.value}
-                className={styles.selectedOption}
-                label={option.label}
-                size="small"
-                color="primary"
-                sx={{
-                  margin: "0 0.25rem 0.25rem 0",
-                }}
-              />
-            )}
-          </>
-          : placeholder
-        }
-      </summary>
-      <div className={styles.options}>
-        {options.map(option => <label key={option.value}>
-          <input type="checkbox" checked={selected.includes(option.value)} onChange={event =>
-            onChange(event.target.checked ? [...selected, option.value] : selected.filter(value => value !== option.value))} />
-          {option.label}
-        </label>)}
-      </div>
-    </details>
-  </fieldset>;
+function CatalogEntry({ entry, listView }: {
+  entry: ReturnType<typeof catalogueEntry>;
+  listView: boolean;
+}) {
+  return (
+    <Accordion
+      variant="outlined"
+      disableGutters
+      slotProps={{ transition: { unmountOnExit: true } }}
+      sx={{ minWidth: 0, overflowWrap: "anywhere", "&::before": { display: "none" } }}
+    >
+      <AccordionSummary
+        id={`entry-${entry.id}`}
+        aria-controls={`details-${entry.id}`}
+        expandIcon={<SvgIcon><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" /></SvgIcon>}
+      >
+        <Stack
+          component="span"
+          direction={listView ? { xs: "column", sm: "row" } : "column"}
+          sx={{ width: "100%", gap: 0.5, pr: 1, justifyContent: "space-between" }}
+        >
+          <Typography component="span" variant={listView ? "subtitle1" : "h6"} lang="en">
+            {entry.name}
+          </Typography>
+          <Typography component="span" variant="body2" sx={{ alignContent: "center" }}>
+            {typeLabel(entry.type)} · {entry.set.replace(/^AD: /, "")}
+          </Typography>
+        </Stack>
+      </AccordionSummary>
+      <AccordionDetails>
+        <Stack spacing={2} divider={<Divider />}>
+          {entry.members.map(card => (
+            <Stack key={card.id} spacing={1}>
+              {entry.family ? (
+                <Typography component="h4" variant="subtitle1" lang="en">{card.name}</Typography>
+              ) : card.family && (
+                <Typography variant="body2">Famille · <span lang="en">{card.family}</span></Typography>
+              )}
+              {!!card.classes.length && (
+                <Typography variant="body2" lang="en">{card.classes.join(" · ")}</Typography>
+              )}
+              <Typography variant="body2" lang={card.text ? "en" : "fr"} sx={{ whiteSpace: "pre-line" }}>
+                {card.text || "Texte de carte indisponible."}
+              </Typography>
+              <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75 }}>
+                {statKeys.filter(key => card[key] !== undefined).map(key => (
+                  <Chip key={key} size="small" label={`${stats[key]} · ${card[key]}`} />
+                ))}
+                {card.ambusher && <Chip size="small" label="Ambusher" />}
+                {card.doomladen && <Chip size="small" label="Doomladen" />}
+              </Stack>
+            </Stack>
+          ))}
+        </Stack>
+      </AccordionDetails>
+    </Accordion>
+  );
 }
 
 export default function Catalog() {
@@ -152,63 +198,81 @@ export default function Catalog() {
   function update<T,>(setter: (value: T) => void, value: T) {
     setter(value); setLimit(batchSize);
   }
-  return <div className={styles.page} lang="fr">
-    <header className={styles.header}><div className={styles.brand}><i aria-hidden="true">ϟ</i> THUNDERSTONE</div><span>Catalogue</span></header>
-    <main className={styles.main}>
-      <section className={styles.hero}>
-        <div className={styles.landscape} aria-hidden="true"><i /><b /></div>
-        <h1>Catalogue des cartes</h1>
-        <p><strong>{cards.length}</strong> cartes <em>◆</em> <strong>{sets.length}</strong> sets <em>◆</em> <strong>{types.length}</strong> types</p>
-      </section>
-      <div className={styles.shell}>
-        <aside className={styles.filters}>
-          <h2>Filtres</h2>
-          <MultiFilter label="Set" placeholder="Tous les sets" selected={selectedSets} options={sets.map(s => ({ value: s.set, label: s.set }))} onChange={values => update(setSets, values)} />
-          <MultiFilter label="Type de carte" placeholder="Tous les types" selected={selectedTypes} options={types.map(t => ({ value: t, label: categories[t][0] }))} onChange={values => update(setTypes, values)} />
-          <MultiFilter label="Classe" placeholder="Toutes les classes" selected={selectedClasses} options={classes.map(c => ({ value: c, label: c }))} onChange={values => update(setClasses, values)} />
-          <button disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)} onClick={reset}>Réinitialiser</button>
-        </aside>
-        <section className={styles.results} aria-label="Résultats du catalogue">
-          <div className={styles.toolbar}>
-            <label className={styles.search}><i aria-hidden="true" /><input aria-label="Rechercher dans le catalogue" type="search" placeholder="Rechercher une carte, une famille, un effet…" value={query} onChange={e => update(setQuery, e.target.value)} /></label>
-            <select aria-label="Trier les cartes" value={sort} onChange={e => update(setSort, e.target.value)}><option value="az">Nom (A–Z)</option><option value="za">Nom (Z–A)</option><option value="set">Set (A–Z)</option><option value="cost">Coût croissant</option></select>
-          </div>
-          <div className={styles.heading}>
-            <h2>Cartes</h2><span aria-live="polite">{matches.length} résultat{matches.length > 1 ? "s" : ""}</span>
-            <label className={styles.familyToggle}>
-              <input type="checkbox" role="switch" checked={groupFamilies}
-                onChange={event => update(setGroupFamilies, event.target.checked)} />
-              Regrouper par famille
-            </label>
-            <div className={styles.viewSwitch} role="group" aria-label="Mode d’affichage">
-              <button type="button" aria-pressed={!listView} onClick={() => setListView(false)}>Tuiles</button>
-              <button type="button" aria-pressed={listView} onClick={() => setListView(true)}>Liste</button>
-            </div>
-          </div>
-          <div className={listView ? styles.list : styles.grid}>{matches.slice(0, limit).map(entry =>
-            <article className={styles.card} data-type={entry.type} key={entry.id}>
-              {!listView && <>
-                <div className={styles.cardTop}><span>{categories[entry.type][0]}</span><i aria-hidden="true">{categories[entry.type][1]}</i></div>
-                <h3 lang="en">{entry.name}</h3><small>{entry.set.replace(/^AD: /, "")}</small>
-              </>}
-              <details><summary>{listView ? <>
-                <span className={styles.rowName} lang="en">{entry.name}</span>
-                <span className={styles.rowMeta}>{categories[entry.type][0]} · {entry.set.replace(/^AD: /, "")}</span>
-              </> : entry.family ? "Fiche de famille" : "Fiche de carte"}</summary><div className={styles.details}>
-                {entry.members.map(card => <div key={card.id} className={styles.member}>
-                {entry.family ? <h4 lang="en">{card.name}</h4> : card.family && <p>Famille · <span lang="en">{card.family}</span></p>}
-                {!!card.classes.length && <p lang="en">{card.classes.join(" · ")}</p>}
-                {card.text && <p lang="en">{card.text}</p>}
-                <dl>{statKeys.filter(k => card[k] !== undefined).map(k => <div key={k}><dt>{stats[k]}</dt><dd>{card[k]}</dd></div>)}</dl>
-                {card.ambusher && <p>Ambusher</p>}{card.doomladen && <p>Doomladen</p>}
-                {!card.text && <p>Texte de carte indisponible.</p>}
-                </div>)}
-              </div></details>
-            </article>)}</div>
-          {!matches.length && <div className={styles.empty}><h3>Aucune carte trouvée</h3><p>Modifiez la recherche ou les filtres.</p><button onClick={reset}>Afficher toutes les cartes</button></div>}
-          {matches.length > limit && <button className={styles.more} onClick={() => setLimit(limit + batchSize)}>Afficher plus de cartes</button>}
-        </section>
-      </div>
-    </main>
-  </div>;
+  return (
+    <ScopedCssBaseline lang="fr" sx={{ flex: 1 }}>
+      <Container component="main" maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
+        <Box component="header" sx={{ mb: 3 }}>
+          <Typography variant="overline">Thunderstone</Typography>
+          <Typography variant="h4" component="h1">Catalogue des cartes</Typography>
+          <Typography variant="body2" sx={{ mt: 1 }}>
+            {cards.length} cartes · {sets.length} sets · {types.length} types
+          </Typography>
+        </Box>
+        <Stack direction={{ xs: "column", md: "row" }} sx={{ gap: 3, alignItems: { md: "flex-start" } }}>
+          <Paper component="aside" variant="outlined" sx={{ p: 2, width: { md: 280 }, flexShrink: 0 }}>
+            <Stack spacing={2.5}>
+              <Typography variant="h6" component="h2">Filtres</Typography>
+              <MultiFilter label="Set" options={setNames} selected={selectedSets}
+                onChange={values => update(setSets, values)} />
+              <MultiFilter label="Type de carte" options={types} getOptionLabel={typeLabel}
+                selected={selectedTypes} onChange={values => update(setTypes, values)} />
+              <MultiFilter label="Classe" options={classes} selected={selectedClasses}
+                onChange={values => update(setClasses, values)} />
+              <Button onClick={reset} disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
+                Réinitialiser
+              </Button>
+            </Stack>
+          </Paper>
+          <Stack component="section" aria-label="Résultats du catalogue" sx={{ flex: 1, minWidth: 0, gap: 2 }}>
+            <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2 }}>
+              <TextField fullWidth type="search" label="Rechercher dans le catalogue"
+                placeholder="Carte, famille, effet…" value={query}
+                onChange={event => update(setQuery, event.target.value)} />
+              <TextField select label="Trier les cartes" value={sort} sx={{ minWidth: 190 }}
+                onChange={event => update(setSort, event.target.value)}>
+                <MenuItem value="az">Nom (A–Z)</MenuItem>
+                <MenuItem value="za">Nom (Z–A)</MenuItem>
+                <MenuItem value="set">Set (A–Z)</MenuItem>
+                <MenuItem value="cost">Coût croissant</MenuItem>
+              </TextField>
+            </Stack>
+            <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+              <Typography component="h2" variant="subtitle1" aria-live="polite" sx={{ mr: "auto" }}>
+                {matches.length} résultat{matches.length > 1 ? "s" : ""}
+              </Typography>
+              <FormControlLabel label="Regrouper par famille" control={
+                <Switch checked={groupFamilies} onChange={event => update(setGroupFamilies, event.target.checked)} />
+              } />
+              <ToggleButtonGroup exclusive size="small" aria-label="Mode d’affichage"
+                value={listView ? "list" : "grid"}
+                onChange={(_, view) => { if (view) setListView(view === "list"); }}>
+                <ToggleButton value="grid">Tuiles</ToggleButton>
+                <ToggleButton value="list">Liste</ToggleButton>
+              </ToggleButtonGroup>
+            </Stack>
+            <Box sx={{
+              display: "grid", alignItems: "start", gap: listView ? 1 : 2,
+              gridTemplateColumns: listView ? "1fr" : "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+            }}>
+              {matches.slice(0, limit).map(entry => (
+                <CatalogEntry key={entry.id} entry={entry} listView={listView} />
+              ))}
+            </Box>
+            {!matches.length && (
+              <Stack sx={{ alignItems: "center", gap: 1, py: 4 }}>
+                <Typography variant="h6" component="h3">Aucune carte trouvée</Typography>
+                <Typography>Modifiez la recherche ou les filtres.</Typography>
+                <Button onClick={reset}>Afficher toutes les cartes</Button>
+              </Stack>
+            )}
+            {matches.length > limit && (
+              <Button variant="outlined" sx={{ alignSelf: "center" }} onClick={() => setLimit(limit + batchSize)}>
+                Afficher plus de cartes
+              </Button>
+            )}
+          </Stack>
+        </Stack>
+      </Container>
+    </ScopedCssBaseline>
+  );
 }
