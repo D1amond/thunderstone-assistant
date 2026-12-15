@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { EB_Garamond } from "next/font/google";
 import { alpha, lighten, type Theme } from "@mui/material/styles";
 import data from "../../../public/cards.json";
 import {
@@ -8,6 +9,8 @@ import {
   Chip, Container, Divider, FormControlLabel, MenuItem, Paper,
   Stack, SvgIcon, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
+
+const cardFont = EB_Garamond({ subsets: ["latin"], fallback: ["Georgia", "serif"] });
 
 interface Card {
   name: string;
@@ -145,6 +148,15 @@ function CatalogEntry({ entry, listView }: {
           borderColor: color,
           borderRadius: 1,
           overflow: "hidden",
+          "& .MuiTypography-root, & .MuiChip-root": {
+            fontFamily: cardFont.style.fontFamily,
+            letterSpacing: "normal",
+          },
+          "& .MuiTypography-body2": { fontSize: "1rem" },
+          "& .MuiTypography-h6, & .MuiTypography-subtitle1": {
+            fontWeight: 600,
+            fontSize: listView ? "1.125rem" : "1.375rem",
+          },
           "&::before": { display: "none" },
           "& .MuiAccordionSummary-root": {
             bgcolor: color,
@@ -153,7 +165,7 @@ function CatalogEntry({ entry, listView }: {
             "&.Mui-focusVisible": { outline: "2px solid currentColor", outlineOffset: -4 },
           },
           "& .MuiAccordionSummary-expandIconWrapper": { color: "inherit" },
-          "& .MuiChip-root": { bgcolor: alpha(color, 0.12) },
+          "& .MuiChip-root": { bgcolor: alpha(color, 0.12), fontSize: "0.9375rem", fontWeight: 500 },
         };
       }}
     >
