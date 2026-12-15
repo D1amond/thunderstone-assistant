@@ -4,7 +4,7 @@ import { useState } from "react";
 import data from "../../../public/cards.json";
 import {
   Accordion, AccordionDetails, AccordionSummary, Autocomplete, Box, Button,
-  Chip, Container, Divider, FormControlLabel, MenuItem, Paper, ScopedCssBaseline,
+  Chip, Container, Divider, FormControlLabel, MenuItem, Paper,
   Stack, SvgIcon, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 
@@ -199,80 +199,78 @@ export default function Catalog() {
     setter(value); setLimit(batchSize);
   }
   return (
-    <ScopedCssBaseline lang="fr" sx={{ flex: 1 }}>
-      <Container component="main" maxWidth="xl" sx={{ py: { xs: 2, md: 4 } }}>
-        <Box component="header" sx={{ mb: 3 }}>
-          <Typography variant="overline">Thunderstone</Typography>
-          <Typography variant="h4" component="h1">Catalogue des cartes</Typography>
-          <Typography variant="body2" sx={{ mt: 1 }}>
-            {cards.length} cartes · {sets.length} sets · {types.length} types
-          </Typography>
-        </Box>
-        <Stack direction={{ xs: "column", md: "row" }} sx={{ gap: 3, alignItems: { md: "flex-start" } }}>
-          <Paper component="aside" variant="outlined" sx={{ p: 2, width: { md: 280 }, flexShrink: 0 }}>
-            <Stack spacing={2.5}>
-              <Typography variant="h6" component="h2">Filtres</Typography>
-              <MultiFilter label="Set" options={setNames} selected={selectedSets}
-                onChange={values => update(setSets, values)} />
-              <MultiFilter label="Type de carte" options={types} getOptionLabel={typeLabel}
-                selected={selectedTypes} onChange={values => update(setTypes, values)} />
-              <MultiFilter label="Classe" options={classes} selected={selectedClasses}
-                onChange={values => update(setClasses, values)} />
-              <Button onClick={reset} disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
-                Réinitialiser
-              </Button>
-            </Stack>
-          </Paper>
-          <Stack component="section" aria-label="Résultats du catalogue" sx={{ flex: 1, minWidth: 0, gap: 2 }}>
-            <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2 }}>
-              <TextField fullWidth type="search" label="Rechercher dans le catalogue"
-                placeholder="Carte, famille, effet…" value={query}
-                onChange={event => update(setQuery, event.target.value)} />
-              <TextField select label="Trier les cartes" value={sort} sx={{ minWidth: 190 }}
-                onChange={event => update(setSort, event.target.value)}>
-                <MenuItem value="az">Nom (A–Z)</MenuItem>
-                <MenuItem value="za">Nom (Z–A)</MenuItem>
-                <MenuItem value="set">Set (A–Z)</MenuItem>
-                <MenuItem value="cost">Coût croissant</MenuItem>
-              </TextField>
-            </Stack>
-            <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
-              <Typography component="h2" variant="subtitle1" aria-live="polite" sx={{ mr: "auto" }}>
-                {matches.length} résultat{matches.length > 1 ? "s" : ""}
-              </Typography>
-              <FormControlLabel label="Regrouper par famille" control={
-                <Switch checked={groupFamilies} onChange={event => update(setGroupFamilies, event.target.checked)} />
-              } />
-              <ToggleButtonGroup exclusive size="small" aria-label="Mode d’affichage"
-                value={listView ? "list" : "grid"}
-                onChange={(_, view) => { if (view) setListView(view === "list"); }}>
-                <ToggleButton value="grid">Tuiles</ToggleButton>
-                <ToggleButton value="list">Liste</ToggleButton>
-              </ToggleButtonGroup>
-            </Stack>
-            <Box sx={{
-              display: "grid", alignItems: "start", gap: listView ? 1 : 2,
-              gridTemplateColumns: listView ? "1fr" : "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-            }}>
-              {matches.slice(0, limit).map(entry => (
-                <CatalogEntry key={entry.id} entry={entry} listView={listView} />
-              ))}
-            </Box>
-            {!matches.length && (
-              <Stack sx={{ alignItems: "center", gap: 1, py: 4 }}>
-                <Typography variant="h6" component="h3">Aucune carte trouvée</Typography>
-                <Typography>Modifiez la recherche ou les filtres.</Typography>
-                <Button onClick={reset}>Afficher toutes les cartes</Button>
-              </Stack>
-            )}
-            {matches.length > limit && (
-              <Button variant="outlined" sx={{ alignSelf: "center" }} onClick={() => setLimit(limit + batchSize)}>
-                Afficher plus de cartes
-              </Button>
-            )}
+    <Container component="main" lang="fr" maxWidth="xl" sx={{ flex: 1, py: { xs: 2, md: 4 } }}>
+      <Box component="header" sx={{ mb: 3 }}>
+        <Typography variant="overline">Thunderstone</Typography>
+        <Typography variant="h4" component="h1">Catalogue des cartes</Typography>
+        <Typography variant="body2" sx={{ mt: 1 }}>
+          {cards.length} cartes · {sets.length} sets · {types.length} types
+        </Typography>
+      </Box>
+      <Stack direction={{ xs: "column", md: "row" }} sx={{ gap: 3, alignItems: { md: "flex-start" } }}>
+        <Paper component="aside" variant="outlined" sx={{ p: 2, width: { md: 280 }, flexShrink: 0 }}>
+          <Stack spacing={2.5}>
+            <Typography variant="h6" component="h2">Filtres</Typography>
+            <MultiFilter label="Set" options={setNames} selected={selectedSets}
+              onChange={values => update(setSets, values)} />
+            <MultiFilter label="Type de carte" options={types} getOptionLabel={typeLabel}
+              selected={selectedTypes} onChange={values => update(setTypes, values)} />
+            <MultiFilter label="Classe" options={classes} selected={selectedClasses}
+              onChange={values => update(setClasses, values)} />
+            <Button onClick={reset} disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
+              Réinitialiser
+            </Button>
           </Stack>
+        </Paper>
+        <Stack component="section" aria-label="Résultats du catalogue" sx={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2 }}>
+            <TextField fullWidth type="search" label="Rechercher dans le catalogue"
+              placeholder="Carte, famille, effet…" value={query}
+              onChange={event => update(setQuery, event.target.value)} />
+            <TextField select label="Trier les cartes" value={sort} sx={{ minWidth: 190 }}
+              onChange={event => update(setSort, event.target.value)}>
+              <MenuItem value="az">Nom (A–Z)</MenuItem>
+              <MenuItem value="za">Nom (Z–A)</MenuItem>
+              <MenuItem value="set">Set (A–Z)</MenuItem>
+              <MenuItem value="cost">Coût croissant</MenuItem>
+            </TextField>
+          </Stack>
+          <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+            <Typography component="h2" variant="subtitle1" aria-live="polite" sx={{ mr: "auto" }}>
+              {matches.length} résultat{matches.length > 1 ? "s" : ""}
+            </Typography>
+            <FormControlLabel label="Regrouper par famille" control={
+              <Switch checked={groupFamilies} onChange={event => update(setGroupFamilies, event.target.checked)} />
+            } />
+            <ToggleButtonGroup exclusive size="small" aria-label="Mode d’affichage"
+              value={listView ? "list" : "grid"}
+              onChange={(_, view) => { if (view) setListView(view === "list"); }}>
+              <ToggleButton value="grid">Tuiles</ToggleButton>
+              <ToggleButton value="list">Liste</ToggleButton>
+            </ToggleButtonGroup>
+          </Stack>
+          <Box sx={{
+            display: "grid", alignItems: "start", gap: listView ? 1 : 2,
+            gridTemplateColumns: listView ? "1fr" : "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+          }}>
+            {matches.slice(0, limit).map(entry => (
+              <CatalogEntry key={entry.id} entry={entry} listView={listView} />
+            ))}
+          </Box>
+          {!matches.length && (
+            <Stack sx={{ alignItems: "center", gap: 1, py: 4 }}>
+              <Typography variant="h6" component="h3">Aucune carte trouvée</Typography>
+              <Typography>Modifiez la recherche ou les filtres.</Typography>
+              <Button onClick={reset}>Afficher toutes les cartes</Button>
+            </Stack>
+          )}
+          {matches.length > limit && (
+            <Button variant="outlined" sx={{ alignSelf: "center" }} onClick={() => setLimit(limit + batchSize)}>
+              Afficher plus de cartes
+            </Button>
+          )}
         </Stack>
-      </Container>
-    </ScopedCssBaseline>
+      </Stack>
+    </Container>
   );
 }
