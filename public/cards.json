@@ -5084,7 +5084,7 @@
                                 "light": 0,
                                 "xp": 2,
                                 "vp": 0,
-                                "text": "Physical Attack +2\nDungeon: Gain +2 Physical Attack with at least 2 other heroes present."
+                                "text": "Physical Attack +2\nDungeon: Add Physical Attack +2 if two or more other heroes are present."
                             },
                             {
                                 "name": "Blackhand Assassin",
@@ -5096,7 +5096,7 @@
                                 "light": 0,
                                 "xp": 0,
                                 "vp": 2,
-                                "text": "Physical Attack +4\nDungeon: Gain +4 Physical Attack with at least 1 other hero present."
+                                "text": "Physical Attack +4\nDungeon: Add Physical Attack +4 if one or more other heroes are present."
                             }
                         ]
                     },
@@ -5113,7 +5113,7 @@
                                 "light": 0,
                                 "xp": 3,
                                 "vp": 0,
-                                "text": "Physical Attack +1\nVillage/Dungeon: Draw a card by destroying a disease."
+                                "text": "Physical Attack +1\nVillage/Dungeon: Destroy 1 disease to draw 1 card."
                             },
                             {
                                 "name": "Cathedral Priest",
@@ -5125,7 +5125,7 @@
                                 "light": 0,
                                 "xp": 2,
                                 "vp": 0,
-                                "text": "Physical Attack +3\nDungeon: Draw a card by destroying a card."
+                                "text": "Physical Attack +3\nDungeon: Destroy 1 card to draw 1 card."
                             },
                             {
                                 "name": "Cathedral Bishop",
@@ -5137,7 +5137,7 @@
                                 "light": 0,
                                 "xp": 0,
                                 "vp": 2,
-                                "text": "Physical Attack +5\nVillage/Dungeon: Destroy a card to give this hero +3 Magic Attack."
+                                "text": "Physical Attack +5\nVillage/Dungeon: Destroy 1 card to add Magic Attack +3 to this card."
                             }
                         ]
                     },
@@ -5166,7 +5166,7 @@
                                 "light": 0,
                                 "xp": 2,
                                 "vp": 0,
-                                "text": "Physical Attack +3\nDungeon: An equipped weapon grants +1 Physical Attack."
+                                "text": "Physical Attack +3\nDungeon: Add Physical Attack +1 while equipped with a weapon."
                             },
                             {
                                 "name": "Garrison Squire",
@@ -5178,7 +5178,7 @@
                                 "light": 0,
                                 "xp": 0,
                                 "vp": 2,
-                                "text": "Physical Attack +5\nDungeon: An equipped weapon grants +3 Physical Attack."
+                                "text": "Physical Attack +5\nDungeon: Add Physical Attack +3 while equipped with a weapon."
                             }
                         ]
                     },
@@ -5207,7 +5207,7 @@
                                 "light": 1,
                                 "xp": 2,
                                 "vp": 0,
-                                "text": "Magic Attack +2\nDungeon: Draw a card."
+                                "text": "Magic Attack +2\nDungeon: Draw 1 card."
                             },
                             {
                                 "name": "Tower Master",
@@ -5219,7 +5219,7 @@
                                 "light": 2,
                                 "xp": 0,
                                 "vp": 2,
-                                "text": "Magic Attack +3\nDungeon: Draw two cards."
+                                "text": "Magic Attack +3\nDungeon: Draw 2 card."
                             }
                         ]
                     },
@@ -5249,7 +5249,7 @@
                                 "light": 0,
                                 "xp": 2,
                                 "vp": 0,
-                                "text": "Physical Attack +3\nDungeon: Each monster revealed in your hand grants +1 Physical Attack."
+                                "text": "Physical Attack +3\nDungeon: Physical Attack +1 for each monster revealed in your hand."
                             },
                             {
                                 "name": "Wildwood Chieftain",
@@ -5261,7 +5261,7 @@
                                 "light": 0,
                                 "xp": 0,
                                 "vp": 2,
-                                "text": "Physical Attack +5\nDungeon: Each monster revealed in your hand grants +1 Physical Attack.\nSpoils: Move a monster other than a Guardian from the hall to the bottom of the dungeon deck, then refill the hall."
+                                "text": "Physical Attack +5\nDungeon: Physical Attack +1 for each monster revealed in your hand.\nSpoils: Place 1 non-Guardian monster from the hall on the bottom of the dungeon deck. Refill the hall."
                             }
                         ]
                     }
@@ -5301,7 +5301,7 @@
                         "weight": 0,
                         "light": 0,
                         "vp": 0,
-                        "text": "Village: Destroy a disease.\nDungeon: Destroy a disease, or destroy this card to give a hero +1 Physical Attack."
+                        "text": "Village: Destroy 1 disease.\nDungeon: Destroy 1 disease, or destroy this card to add Physical Attack +1 to one hero."
                     },
                     {
                         "name": "Insight",
@@ -5312,7 +5312,7 @@
                         "weight": 0,
                         "light": 0,
                         "vp": 0,
-                        "text": "Dungeon: Rearrange the hall, keeping Guardians in place. Then draw a card.",
+                        "text": "Dungeon: Rearrange the dungeon hall(you may not move Guardians). Draw 1 card.",
                         "solo": false
                     },
                     {
@@ -5324,7 +5324,7 @@
                         "weight": 0,
                         "light": 1,
                         "vp": 0,
-                        "text": "Village: Draw a card.\nDungeon: Magic Attack +1."
+                        "text": "Village: Draw 1 card.\nDungeon: Magic Attack +1."
                     },
                     {
                         "name": "Opportunist",
@@ -5335,7 +5335,7 @@
                         "weight": 0,
                         "light": 0,
                         "vp": 0,
-                        "text": "Village: Gain 2 gold by destroying a Regular, Torch, or Longspear. Discard this card.\nVillage: Gain 1 XP by destroying this card."
+                        "text": "Village: Destroy 1 Regular, Torch, or Longspear to gain 2 gold. Discard this card.\nVillage: Destroy this card to gain 1 XP."
                     },
                     {
                         "name": "Radiant Orb",
@@ -5379,7 +5379,7 @@
                         "weight": 0,
                         "light": 0,
                         "vp": 0,
-                        "text": "Dungeon: Reveal your top two cards. Take any heroes into your hand and discard the other revealed cards."
+                        "text": "Dungeon: Reveal the top 2 cards of your deck. Place any revealed heroes into your hand. Discard the rest of the revealed cards."
                     }
                 ]
             },
@@ -5408,7 +5408,7 @@
                                 "gold": 1,
                                 "xp": 1,
                                 "vp": 3,
-                                "text": "Trophy: Give a hero +2 Strength."
+                                "text": "Trophy: Add Strength +2 to one Hero."
                             },
                             {
                                 "name": "Ophidian Cutter",
@@ -5428,7 +5428,7 @@
                                 "gold": 2,
                                 "xp": 2,
                                 "vp": 3,
-                                "text": "Aftermath: Destroy a hero."
+                                "text": "Aftermath: Destroy 1 hero."
                             },
                             {
                                 "name": "Kobold Meddler",
@@ -5438,7 +5438,7 @@
                                 "gold": 1,
                                 "xp": 2,
                                 "vp": 4,
-                                "text": "Battle: Discard a weapon."
+                                "text": "Battle: Discard 1 weapon."
                             }
                         ]
                     },
@@ -5454,7 +5454,7 @@
                                 "gold": 2,
                                 "xp": 1,
                                 "vp": 3,
-                                "text": "Battle: Gain a disease."
+                                "text": "Battle: Gain 1 disease."
                             },
                             {
                                 "name": "Zombie Mob",
@@ -5464,7 +5464,7 @@
                                 "gold": 1,
                                 "xp": 2,
                                 "vp": 4,
-                                "text": "Battle: Gain a disease.\nBattle: Each undead revealed in your hand gives this monster +1 Health."
+                                "text": "Battle: Gain 1 disease.\nBattle: This card gains Health +1 for each undead revealed in your hand."
                             },
                             {
                                 "name": "Bloodbound",
@@ -5474,7 +5474,7 @@
                                 "gold": 2,
                                 "xp": 2,
                                 "vp": 4,
-                                "text": "Battle: Gain a disease.\nAftermath: Destroy a hero."
+                                "text": "Battle: gain 1 disease.\nAftermath: Destroy 1 hero."
                             },
                             {
                                 "name": "Vampiric Minion",
@@ -5494,7 +5494,7 @@
                                 "gold": 3,
                                 "xp": 2,
                                 "vp": 5,
-                                "text": "Battle: Gain two diseases."
+                                "text": "Battle: gain 2 diseases."
                             }
                         ]
                     },
@@ -5510,7 +5510,7 @@
                                 "gold": 2,
                                 "xp": 2,
                                 "vp": 5,
-                                "text": "Aftermath: Destroy a weapon."
+                                "text": "Aftermath: Destroy 1 weapon."
                             },
                             {
                                 "name": "Red Gronek",
@@ -5520,7 +5520,7 @@
                                 "gold": 2,
                                 "xp": 2,
                                 "vp": 5,
-                                "text": "Battle: Destroy an item."
+                                "text": "Battle: Destroy 1 item."
                             },
                             {
                                 "name": "Hulking Yeti",
@@ -5540,7 +5540,7 @@
                                 "gold": 3,
                                 "xp": 3,
                                 "vp": 6,
-                                "text": "Battle: Discard a village card."
+                                "text": "Battle: Discard 1 village card."
                             },
                             {
                                 "name": "Faceless Colossus",
@@ -5567,7 +5567,7 @@
                         "gold": 2,
                         "xp": 3,
                         "vp": 4,
-                        "text": "Battle: Discard 1 weapon, 1 spell, and 1 item (do as much of this as you can)."
+                        "text": "Battle: Discard 1 weapon, 1 spell, and 1 item(do as much of this as you can)."
                     }
                 ]
             },
@@ -5585,7 +5585,7 @@
                         "light": 0,
                         "xp": 2,
                         "vp": 0,
-                        "text": "Physical Attack +1\nDungeon: Draw a card if this hero has a polearm equipped."
+                        "text": "PhysicalAttack +1\nDungeon: If equipped with a polearm, draw a card."
                     },
                     {
                         "name": "Longspear",
@@ -5623,7 +5623,7 @@
                         "weight": 0,
                         "light": 0,
                         "vp": 1,
-                        "text": "Dungeon: Give a hero +2 Strength.\nSpoils: Gain 1 XP."
+                        "text": "Dungeon: One hero gains Strength +2.\nSpoils: Gain 1 XP."
                     }
                 ]
             }
