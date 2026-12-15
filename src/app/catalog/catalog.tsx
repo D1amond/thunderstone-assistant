@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { alpha, lighten, type Theme } from "@mui/material/styles";
 import data from "../../../public/cards.json";
 import {
   Accordion, AccordionDetails, AccordionSummary, Autocomplete, Box, Button,
@@ -111,16 +112,50 @@ function MultiFilter({ label, options, selected, onChange, getOptionLabel }: {
   );
 }
 
+type Entry = ReturnType<typeof catalogueEntry>;
+
+function frameKey({ type, name }: Entry): keyof Theme["palette"]["cardFrames"] {
+  switch (type) {
+    case "Heroes": return "hero";
+    case "Monsters":
+    case "Guardian":
+    case "Thunderstone": return "monster";
+    case "Village": return "village";
+    case "Basic": return name === "Regular" ? "hero" : "village";
+    case "Treasure": return "treasure";
+    default: return "special";
+  }
+}
+
 function CatalogEntry({ entry, listView }: {
-  entry: ReturnType<typeof catalogueEntry>;
+  entry: Entry;
   listView: boolean;
 }) {
+  const frame = frameKey(entry);
   return (
     <Accordion
       variant="outlined"
       disableGutters
       slotProps={{ transition: { unmountOnExit: true } }}
-      sx={{ minWidth: 0, overflowWrap: "anywhere", "&::before": { display: "none" } }}
+      sx={({ palette }) => {
+        const color = palette.cardFrames[frame];
+        return {
+          minWidth: 0,
+          overflowWrap: "anywhere",
+          borderColor: color,
+          borderRadius: 1,
+          overflow: "hidden",
+          "&::before": { display: "none" },
+          "& .MuiAccordionSummary-root": {
+            bgcolor: color,
+            color: palette.getContrastText(color),
+            "&:hover": { bgcolor: lighten(color, 0.08) },
+            "&.Mui-focusVisible": { outline: "2px solid currentColor", outlineOffset: -4 },
+          },
+          "& .MuiAccordionSummary-expandIconWrapper": { color: "inherit" },
+          "& .MuiChip-root": { bgcolor: alpha(color, 0.12) },
+        };
+      }}
     >
       <AccordionSummary
         id={`entry-${entry.id}`}

@@ -4,10 +4,30 @@ import type { ReactNode } from "react";
 import CssBaseline from "@mui/material/CssBaseline";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 
+// Median title-bar samples from Thunderstone Advance: Rules of Play
+// and the Caverns of Bane rulebook (printed page numbers).
+const cardFrames = {
+  hero: "#222b38", // Regular, Rules of Play p. 7
+  monster: "#44151d", // Ash Dragon, Rules of Play p. 5
+  village: "#152720", // Longspear, Rules of Play p. 7
+  special: "#342725", // Curse of Shame, Rules of Play p. 6
+  treasure: "#c39a56", // Treasure Hoard, Caverns of Bane p. 3
+};
+
+declare module "@mui/material/styles" {
+  interface Palette {
+    cardFrames: typeof cardFrames;
+  }
+  interface PaletteOptions {
+    cardFrames?: typeof cardFrames;
+  }
+}
+
 // Sampled from the covers and opening spreads in documentation/sources.
 const theme = createTheme({
   cssVariables: true,
   palette: {
+    cardFrames,
     // Rules of Play fire, Root of Corruption armor, Caverns of Bane gold.
     primary: { main: "#9c3125", light: "#dd5730", dark: "#5b2b22" },
     secondary: { main: "#2e4b57", light: "#758689", dark: "#173a48" },
