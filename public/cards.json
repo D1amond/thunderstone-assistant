@@ -1,6 +1,7 @@
 [
     {
-        "set": "AD: Caverns of Bane",
+        "set": "Caverns of Bane",
+        "advanced": true,
         "abbr": "CoB",
         "contents": [
             {
@@ -961,7 +962,8 @@
         ]
     },
     {
-        "set": "AD: Root of Corruption",
+        "set": "Root of Corruption",
+        "advanced": true,
         "abbr": "RoC",
         "contents": [
             {
@@ -1982,141 +1984,8 @@
         ]
     },
     {
-        "set": "Thornwood Siege",
-        "abbr": "TS",
-        "contents": [
-            {
-                "type": "Guardian",
-                "cards": [
-                    {
-                        "name": "Guardian of Virulence"
-                    }
-                ]
-            },
-            {
-                "type": "Heroes",
-                "cards": [
-                    {
-                        "name": "Krell"
-                    },
-                    {
-                        "name": "Lurker"
-                    },
-                    {
-                        "name": "Magehunter"
-                    },
-                    {
-                        "name": "Nightblade"
-                    },
-                    {
-                        "name": "Thornwood"
-                    },
-                    {
-                        "name": "Veris"
-                    },
-                    {
-                        "name": "Woodfolk"
-                    }
-                ]
-            },
-            {
-                "type": "Monsters",
-                "cards": [
-                    {
-                        "name": "Abyssal • Malformed",
-                        "level": 2
-                    },
-                    {
-                        "name": "Centaur",
-                        "level": 1
-                    },
-                    {
-                        "name": "Raider • Humanoid",
-                        "level": 2
-                    },
-                    {
-                        "name": "Siege",
-                        "level": 2
-                    },
-                    {
-                        "name": "Verminfolk • Animal",
-                        "level": 1
-                    }
-                ]
-            },
-            {
-                "type": "Thunderstone",
-                "cards": [
-                    {
-                        "name": "Stone of Blight"
-                    }
-                ]
-            },
-            {
-                "type": "Village",
-                "cards": [
-                    {
-                        "name": "Cursed Bow",
-                        "class": "w"
-                    },
-                    {
-                        "name": "Drill Sergeant",
-                        "class": "v"
-                    },
-                    {
-                        "name": "Elite Militia",
-                        "class": "i"
-                    },
-                    {
-                        "name": "Guiding Light",
-                        "class": "i"
-                    },
-                    {
-                        "name": "Highland Officer",
-                        "class": "v"
-                    },
-                    {
-                        "name": "Insight Blade",
-                        "class": "w"
-                    },
-                    {
-                        "name": "Plaguesmiter",
-                        "class": "w"
-                    },
-                    {
-                        "name": "Power Word Kill",
-                        "class": "s"
-                    },
-                    {
-                        "name": "Scroll of Chaos",
-                        "class": "i"
-                    },
-                    {
-                        "name": "Stalking Spell",
-                        "class": "s"
-                    },
-                    {
-                        "name": "Thieves Blade",
-                        "class": "w"
-                    },
-                    {
-                        "name": "Time Bend",
-                        "class": "s"
-                    },
-                    {
-                        "name": "Unicorn Steak",
-                        "class": "i"
-                    },
-                    {
-                        "name": "Village Mob",
-                        "class": "v"
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        "set": "AD: Towers of Ruin",
+        "set": "Towers of Ruin",
+        "advanced": true,
         "abbr": "ToR",
         "contents": [
             {
@@ -3576,7 +3445,8 @@
         ]
     },
     {
-        "set": "AD: Numenera",
+        "set": "Numenera",
+        "advanced": true,
         "abbr": "N",
         "contents": [
             {
@@ -5171,7 +5041,8 @@
         ]
     },
     {
-        "set": "AD: Starter Set",
+        "set": "Starter Set",
+        "advanced": true,
         "abbr": "SS",
         "contents": [
             {
@@ -5759,7 +5630,8 @@
         ]
     },
     {
-        "set": "AD: Worlds Collide",
+        "set": "Worlds Collide",
+        "advanced": true,
         "abbr": "WC",
         "contents": [
             {
@@ -7173,7 +7045,8 @@
         ]
     },
     {
-        "set": "AD: Into the Abyss",
+        "set": "Into the Abyss",
+        "advanced": true,
         "abbr": "ItA",
         "contents": [
             {
