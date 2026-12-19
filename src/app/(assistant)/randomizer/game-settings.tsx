@@ -1,61 +1,11 @@
 import {
-    Box, Button, Checkbox, FormControlLabel, FormGroup, SvgIcon, ToggleButton, ToggleButtonGroup, Typography,
+    Box, Button, Checkbox, FormControlLabel, SvgIcon, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import { BoardIcon, Choice, Field, SetupPanel } from "./controls";
+import SetChoices from "./set-choices";
 import {
-    baseSet, baseSets, expansionOptions, methods, soloDifficulties, supportsMethod, type Pool, type Releases, type Settings,
+    baseSet, expansionOptions, methods, soloDifficulties, supportsMethod, type Pool, type Releases, type Settings,
 } from "./setup";
-
-const toggleStyles = {
-    bgcolor: "#fffdf9", borderRadius: 1.5,
-    "& .MuiToggleButton-root": {
-        borderColor: "#cdbca7", color: "text.primary", py: 0.75, px: 0.5, minHeight: 42,
-        fontSize: { xs: 14, sm: 16, md: 14, lg: 16 }, textTransform: "none", gap: 0.75, lineHeight: 1.25,
-        "&.Mui-selected": { bgcolor: "cardFrames.hero", color: "background.paper" },
-        "&.Mui-selected:hover": { bgcolor: "secondary.main" },
-        "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "warning.light", outlineOffset: -4 },
-    },
-};
-
-function SetChoices({ releases, sets, onChange }: {
-    releases: Releases;
-    sets: string[];
-    onChange: (sets: string[]) => void;
-}) {
-    const base = baseSet(sets);
-    const groups = [
-        { label: "Base sets", values: baseSets.filter(abbr => releases[abbr]) },
-        { label: "Expansions", values: Object.keys(releases).filter(abbr => !baseSets.includes(abbr)) },
-    ];
-    return (
-        <Box sx={{ gridColumn: "1 / -1" }}>
-            {groups.map(({ label, values }) => (
-                <Box key={label} sx={{
-                    display: "grid", gridTemplateColumns: { xs: "1fr", lg: "110px 1fr" }, alignItems: "baseline",
-                }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600 }}>{label}</Typography>
-                    <FormGroup row aria-label={label} role="group" sx={{
-                        display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 174px), 1fr))",
-                    }}>
-                        {values.map(abbr => (
-                            <FormControlLabel key={abbr} label={releases[abbr]} sx={{ mr: 0 }}
-                                control={<Checkbox checked={sets.includes(abbr)}
-                                    onChange={(_, checked) => onChange(checked
-                                        ? [...sets, abbr] : sets.filter(set => set !== abbr))} />} />
-                        ))}
-                    </FormGroup>
-                </Box>
-            ))}
-            {!base ? (
-                <Typography role="status" variant="body2" color="error">Select at least one base set to randomize.</Typography>
-            ) : baseSets.some(abbr => abbr !== base && sets.includes(abbr)) && (
-                <Typography variant="body2" color="text.secondary">
-                    Use the board and basic supplies from {releases[base]}.
-                </Typography>
-            )}
-        </Box>
-    );
-}
 
 export default function GameSettings({ pool, options, change, reset, releases }: {
     pool: Pool;
@@ -100,7 +50,7 @@ export default function GameSettings({ pool, options, change, reset, releases }:
                 rowGap: 2.25, columnGap: { xs: 2, lg: 4 }, alignContent: "space-between",
             }}>
                 <Field label="Players" hint={starter ? "The Starter Set supports 2–5 players." : undefined}>
-                    <ToggleButtonGroup fullWidth exclusive aria-label="Players" sx={toggleStyles}
+                    <ToggleButtonGroup fullWidth exclusive aria-label="Players"
                         value={players} onChange={(_, value) => { if (value) change({ players: value }); }}>
                         {[1, 2, 3, 4, 5].map(count => (
                             <ToggleButton key={count} value={count} disabled={starter && count === 1}
@@ -111,7 +61,7 @@ export default function GameSettings({ pool, options, change, reset, releases }:
                     </ToggleButtonGroup>
                 </Field>
                 <Field label="Board side">
-                    <ToggleButtonGroup fullWidth exclusive aria-label="Board side" sx={toggleStyles}
+                    <ToggleButtonGroup fullWidth exclusive aria-label="Board side"
                         value={board} onChange={(_, value) => { if (value) change({ board: value }); }}>
                         {["Wilderness", "Dungeon"].map(side => (
                             <ToggleButton key={side} value={side} disabled={(siege || starter) && side === "Wilderness"}>

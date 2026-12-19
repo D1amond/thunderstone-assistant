@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Alert, Box, Button, Stack, SvgIcon, Typography } from "@mui/material";
+import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder from "./deck-placeholder";
 import GameSettings from "./game-settings";

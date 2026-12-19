@@ -100,7 +100,6 @@ function MultiFilter({ label, options, selected, onChange, getOptionLabel }: {
         <Autocomplete
             multiple
             disableCloseOnSelect
-            size="small"
             options={options}
             value={selected}
             onChange={(_, values) => onChange(values)}
@@ -222,7 +221,7 @@ export default function Catalog() {
     const [selectedTypes, setTypes] = useState<string[]>([]);
     const [selectedClasses, setClasses] = useState<string[]>([]);
     const [sort, setSort] = useState("az");
-    const [listView, setListView] = useState(false);
+    const [listView, setListView] = useState(true);
     const [groupFamilies, setGroupFamilies] = useState(true);
     const [limit, setLimit] = useState(batchSize);
     const words = normalize(query).trim().split(/\s+/);
@@ -248,7 +247,7 @@ export default function Catalog() {
         <>
             <Box component="header" sx={{ mb: 3 }}>
                 <PageHeader title="Card Catalog" />
-                <Typography variant="body2" sx={{ mt: 1 }}>
+                <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
                     {cards.length} cards · {sets.length} sets · {types.length} types
                 </Typography>
             </Box>
@@ -291,8 +290,8 @@ export default function Catalog() {
                             <ToggleButtonGroup exclusive size="small" aria-label="View mode"
                                 value={listView ? "list" : "grid"}
                                 onChange={(_, view) => { if (view) setListView(view === "list"); }}>
-                                <ToggleButton value="grid">Grid</ToggleButton>
                                 <ToggleButton value="list">List</ToggleButton>
+                                <ToggleButton value="grid">Grid</ToggleButton>
                             </ToggleButtonGroup>
                         </Stack>
                     </Paper>

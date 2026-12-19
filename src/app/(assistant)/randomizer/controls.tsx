@@ -1,6 +1,6 @@
 import { type ReactNode, useId } from "react";
 import {
-    Box, FormControl, FormLabel, MenuItem, Paper, Select, Stack, SvgIcon, Typography,
+    Box, FormControl, FormHelperText, FormLabel, MenuItem, Paper, Select, Stack, SvgIcon, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
 
@@ -52,11 +52,9 @@ export function SetupPanel({ title, icon, action, children }: {
 export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
     return (
         <Box sx={{ minWidth: 0 }}>
-            <FormLabel component="div" sx={{ fontSize: 14, fontWeight: 600, mb: 0.75, color: "text.primary" }}>
-                {label}
-            </FormLabel>
+            <FormLabel component="div">{label}</FormLabel>
             {children}
-            {hint && <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>{hint}</Typography>}
+            {hint && <FormHelperText>{hint}</FormHelperText>}
         </Box>
     );
 }
@@ -73,14 +71,13 @@ export function Choice<T extends string>({ label, value, values, onChange, descr
 }) {
     const id = useId();
     const select = (
-        <FormControl fullWidth size="small">
+        <FormControl fullWidth>
             <Select
                 id={id} displayEmpty value={value} inputProps={{ "aria-label": label }}
                 onChange={event => onChange(event.target.value as T)}
-                sx={{ bgcolor: "#fffdf9", borderRadius: 1.5, "& fieldset": { borderColor: "#cdbca7" } }}
             >
                 {values.map(option => (
-                    <MenuItem key={option} value={option} disabled={disabled?.(option)} sx={{ whiteSpace: "normal" }}>
+                    <MenuItem key={option} value={option} disabled={disabled?.(option)}>
                         {describe ? describe(option) : option}
                     </MenuItem>
                 ))}

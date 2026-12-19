@@ -23,6 +23,9 @@ declare module "@mui/material/styles" {
     }
 }
 
+const inputSurface = { backgroundColor: "#fffdf9", borderRadius: 6 };
+const inputBorder = "#cdbca7";
+
 // Sampled from the covers and opening spreads in documentation/sources.
 const theme = createTheme({
     cssVariables: true,
@@ -35,6 +38,68 @@ const theme = createTheme({
         background: { default: "#e9ddc3", paper: "#fbf8f2" },
         text: { primary: "#251c1c", secondary: "#55423c" },
         divider: "#c3a37b",
+    },
+    components: {
+        MuiFormControl: { defaultProps: { size: "small" } },
+        MuiAutocomplete: { defaultProps: { size: "small" } },
+        MuiFormLabel: {
+            styleOverrides: {
+                root: ({ theme }) => ({
+                    color: theme.palette.text.primary,
+                    fontSize: 14,
+                    fontWeight: 600,
+                    marginBottom: theme.spacing(0.75),
+                }),
+            },
+        },
+        MuiFormHelperText: {
+            styleOverrides: {
+                root: ({ theme }) => ({ ...theme.typography.body2, margin: theme.spacing(0.75, 0, 0) }),
+            },
+        },
+        // Keep outlined labels above the field and the outline continuous, even when focused.
+        MuiInputLabel: {
+            defaultProps: { shrink: true },
+            styleOverrides: {
+                outlined: { position: "static", transform: "none", maxWidth: "100%" },
+            },
+        },
+        MuiOutlinedInput: {
+            defaultProps: { notched: false },
+            styleOverrides: {
+                root: inputSurface,
+                notchedOutline: { borderColor: inputBorder },
+            },
+        },
+        MuiMenuItem: { styleOverrides: { root: { whiteSpace: "normal" } } },
+        MuiToggleButtonGroup: { styleOverrides: { root: inputSurface } },
+        MuiToggleButton: {
+            styleOverrides: {
+                root: ({ theme }) => ({
+                    borderColor: inputBorder,
+                    borderRadius: inputSurface.borderRadius,
+                    color: theme.palette.text.primary,
+                    minHeight: 42,
+                    padding: theme.spacing(0.75, 0.5),
+                    gap: theme.spacing(0.75),
+                    textTransform: "none",
+                    lineHeight: 1.25,
+                    fontSize: 14,
+                    [theme.breakpoints.between("sm", "md")]: { fontSize: 16 },
+                    [theme.breakpoints.up("lg")]: { fontSize: 16 },
+                    "&.Mui-selected": {
+                        backgroundColor: theme.palette.cardFrames.hero,
+                        color: theme.palette.background.paper,
+                        "&:hover": { backgroundColor: theme.palette.secondary.main },
+                    },
+                    "&.Mui-focusVisible": {
+                        outline: `2px solid ${theme.palette.warning.light}`,
+                        outlineOffset: -4,
+                    },
+                }),
+                sizeSmall: ({ theme }) => ({ paddingInline: theme.spacing(1.5) }),
+            },
+        },
     },
 });
 
