@@ -30,7 +30,17 @@ The app uses Next.js App Router, React, TypeScript and Material UI.
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build |
 
-### Cards and setup rules
+## Deploy to GitHub Pages
+
+1. In the repository, open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+2. Push the [deployment workflow](.github/workflows/deploy.yml) and app changes to `master`.
+3. Open **Actions → Deploy to GitHub Pages**. Follow the site link in the successful deployment. To redeploy manually, select **Run workflow** on `master`.
+
+Each push to `master` runs the randomizer tests, builds the static site and publishes only `out/`. GitHub supplies the site's base path to the build through `PAGES_BASE_PATH`. No custom secrets or `gh-pages` branch are needed.
+
+For regular local development, leave `PAGES_BASE_PATH` unset. This keeps `npm run dev` and `npm run build` followed by `npm start` at the domain root.
+
+## Cards and setup rules
 
 The [card catalog](public/cards.json) and [official scenarios](public/game-setups.json) supply the data used by the [randomizer](src/app/(assistant)/randomizer/setup.ts). The [tests](tests/randomizer.test.mjs) check that scenario cards resolve within the required sets.
 

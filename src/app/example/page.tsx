@@ -1,4 +1,6 @@
 import Image from "next/image";
+import nextLogo from "../../../public/next.svg";
+import vercelLogo from "../../../public/vercel.svg";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -7,11 +9,11 @@ export default function Home() {
             <main className={styles.main}>
                 <Image
                     className={styles.logo}
-                    src="/next.svg"
+                    src={nextLogo}
                     alt="Next.js logo"
                     width={100}
                     height={20}
-                    priority
+                    preload
                 />
                 <div className={styles.intro}>
                     <h1>
@@ -47,7 +49,7 @@ export default function Home() {
                     >
                         <Image
                             className={styles.logo}
-                            src="/vercel.svg"
+                            src={vercelLogo}
                             alt="Vercel logomark"
                             width={16}
                             height={14}
