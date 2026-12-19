@@ -1,10 +1,21 @@
 # Gap analysis and acceptance scenarios
 
-This is an implementation assessment of the current working tree. Page references identify the comparison rule in *Thunderstone Advance: Rules of Play* (Towers of Ruin). Proposed validations and examples below are engineering deductions.
+Page references identify the comparison rule in *Thunderstone Advance: Rules of Play* (Towers of Ruin) unless another book is named. Proposed validations and examples below are engineering deductions.
 
 ## What runs today
 
-Both the [home route](../../src/app/page.tsx) and [example route](../../src/app/example/page.tsx) render static Next.js starter content. The [layout](../../src/app/layout.tsx) supplies fonts, styles and page metadata. Neither route reads the catalogs. Inspection found no selection engine, state model, setup API, validation logic or randomizer tests in the project source. Consequently no official rule is enforced end to end and there is no observed generated game to classify as incorrect. The concrete discrepancies below are in configuration, names and representation.
+The [randomizer](../../src/app/(assistant)/page.tsx) builds a pool from the hero and monster families, village cards, Bearers, Guardians and treasure groups in [cards.json](../../public/cards.json). The [selection logic](../../src/app/(assistant)/randomizer/setup.ts) uses catalog levels and village classes. It does not read the generic counts in `options.json`. The ten [official setups](../../public/game-setups.json) preserve their printed selections independently of the random filters. Each record cites its book and printed pages.
+
+- The app defaults to two players on Wilderness with Towers of Ruin. Five players is a one-box supply limit (pp. 5, 7–9). The optional solo filter follows *Caverns of Bane*, p. 5.
+- Standard Nightmare draws three groups, with both eligible levels represented. This is an app choice where p. 38 leaves the split open. Random Dungeon ignores level distribution within the eligible pool and uses the standard Bearer packet (pp. 8, 10, 37–38).
+- The app offers 4-4-4 and Epic separately from solo. Epic provides physical setup instructions and draws only a Bearer (p. 37). Siege requires Root of Corruption and three to five players. Players use the six groups shown to assemble the physical deck (*Root of Corruption*, p. 5).
+- The result is a setup sheet. Players shuffle the actual cards and manage hall movement, combat and scoring. See [open questions](questions.md) for unresolved physical details and variant combinations.
+
+Run `node --test tests/randomizer.test.mjs` with a Node.js version that supports native TypeScript stripping for selection and scenario checks.
+
+## Original catalog assessment
+
+The following audit predates the current family-based catalog and randomizer. Its counts and discrepancies describe the earlier data.
 
 | Area | Evidence in the project | Assessment against the rulebook |
 |---|---|---|
@@ -36,7 +47,7 @@ Both the [home route](../../src/app/page.tsx) and [example route](../../src/app/
 | 4-4-4 on either board | Reserve exactly four level 2 and four level 3 cards with the Bearer. Supply enough level 1 for every opening rank. Do not equate the variant name with a requirement for four hall ranks. | pp. 28, 37 |
 | Optional synergies or restricted ownership | Missing Deepstrider does not invalidate the Map. Missing Horde components does prevent executing a Horde setup. For incomplete stock, identify the missing card/quantity instead of silently substituting another set. | pp. 5, 8–9, 21, 29, 31 |
 
-## Expansion catalog audit and acceptance cases
+## Original expansion catalog audit and acceptance cases
 
 Source references below use the printed pages of *Caverns of Bane* and *Root of Corruption*. The following are proposed checks on generated setups.
 

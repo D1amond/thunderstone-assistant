@@ -1,0 +1,105 @@
+[
+    {
+        "name": "First Game Setup",
+        "sets": ["ToR"],
+        "source": "Thunderstone Advance: Rules of Play, pp. 7–8",
+        "board": "Wilderness",
+        "heroes": ["Bhoidwood", "Criochan", "Drua", "Thundermage"],
+        "village": ["Battle-scarred Soldier", "Bounty Hunter", "Falcon Arbalest", "King Caelan's Writ", "Mass Teleport", "Moonstone", "Snakehead Flail", "Summon Storm"],
+        "monsters": ["Burnmarked • Fire", "Ogre • Humanoid", "Kobold • Humanoid"],
+        "bearer": "Stramst"
+    },
+    {
+        "name": "Tower of Corruption",
+        "sets": ["ToR"],
+        "source": "Thunderstone Advance: Rules of Play, p. 35",
+        "board": "Wilderness",
+        "heroes": ["Caliginite", "Deepstrider", "Sternnkin", "Whetmage"],
+        "village": ["Bandia's Wisdom", "Battle-scarred Soldier", "Dwarven Bear Hammer", "Filigree Amulet", "Innkeeper", "Longsword", "Snakehead Flail", "Veteran Trainer"],
+        "monsters": ["Undead • Skeleton", "Undead • Horde", "Undead • Treefolk"],
+        "bearer": "Stramst"
+    },
+    {
+        "name": "Tower of Compulsion",
+        "sets": ["ToR"],
+        "source": "Thunderstone Advance: Rules of Play, p. 35",
+        "board": "Dungeon",
+        "heroes": ["Aird", "Bhoidwood", "Thundermage", "Veilminder"],
+        "village": ["Battle-scarred Soldier", "Bounty Hunter", "Falcon Arbalest", "Innkeeper", "Longsword", "Mass Teleport", "Moonstone", "Summon Storm"],
+        "monsters": ["Kobold • Humanoid", "Corvaxis • Avian", "Ogre • Humanoid"],
+        "bearer": "Belac"
+    },
+    {
+        "name": "Tower of Contempt",
+        "sets": ["ToR"],
+        "source": "Thunderstone Advance: Rules of Play, p. 36",
+        "board": "Dungeon",
+        "heroes": ["Criochan", "Deepstrider", "Drua", "Glamercast"],
+        "village": ["Dancing Sword", "Innkeeper", "King Caelan's Writ", "Mass Teleport", "Pike", "Ranger's Wilderness Map", "Royal Summons", "Smuggler"],
+        "monsters": ["Burnmarked • Fire", "Dragon • Fire", "Djinni • Efreet"],
+        "bearer": "Orseg"
+    },
+    {
+        "name": "Goron’s Den",
+        "sets": ["ToR", "CoB"],
+        "source": "Thunderstone Advance: Caverns of Bane, p. 6",
+        "board": "Wilderness",
+        "heroes": ["Forcemage", "Skinshifter", "Spellsword", "Tuath"],
+        "village": ["Bloodhound", "Charm of Venery", "Filigree Amulet", "Innkeeper", "Longsword", "Mass Teleport", "Seedbomb", "Thorn Caltrops"],
+        "monsters": ["Chiroptid • Humanoid", "Troll • Humanoid", "Humanoid • Ogre"],
+        "bearer": "Goron Singlemind"
+    },
+    {
+        "name": "Ichor Pit",
+        "sets": ["ToR", "CoB"],
+        "source": "Thunderstone Advance: Caverns of Bane, p. 6",
+        "board": "Dungeon",
+        "heroes": ["Caliginite", "Disowned", "Skinshifter", "Sternnkin"],
+        "village": ["Animal Talisman", "Castellan", "Dancing Sword", "Dwarven Ale", "Historian", "Owl Eyes", "Pike", "Seedbomb"],
+        "monsters": ["Ooze • Cavern", "Undead • Soulstolen", "Worm • Vermin"],
+        "bearer": "Xobmokt, Ichor King",
+        "treasure": "Treasures of Caligin"
+    },
+    {
+        "name": "Halls of Black Flame",
+        "sets": ["ToR", "CoB"],
+        "source": "Thunderstone Advance: Caverns of Bane, p. 7",
+        "board": "Dungeon",
+        "heroes": ["Disowned", "Patternmage", "Rapparee", "Spellsword"],
+        "village": ["Animal Talisman", "Battle-scarred Soldier", "Bloodhound", "Dwarven Ale", "Force Blast", "Liveoak Staff", "Reckless Conjure", "Taproot Blade"],
+        "monsters": ["Elemental • Salamander", "Djinni • Efreet", "Doomknight • Undead"],
+        "bearer": "Mowtil, Djinni Lich"
+    },
+    {
+        "name": "Hard Choices",
+        "sets": ["ToR", "RoC"],
+        "source": "Thunderstone Advance: Root of Corruption, p. 10",
+        "board": "Dungeon",
+        "heroes": ["Honormain", "Profaned", "Silvertongue", "Whetmage"],
+        "village": ["Blood Debt", "Cursed Dagger", "Debased Wizard", "Hedge Witch", "Pike", "Rage of the Disowned", "Royal Summons", "Tincture of Victims"],
+        "monsters": ["Djinnbound • Corrupted", "Burnmarked • Fire", "Incarnate • Abyssal"],
+        "bearer": "King Caelan"
+    },
+    {
+        "name": "Monster Problems",
+        "sets": ["ToR", "RoC"],
+        "source": "Thunderstone Advance: Root of Corruption, p. 10",
+        "board": "Wilderness",
+        "heroes": ["Armsman", "Moonclaw", "Thundermage", "Veilminder"],
+        "village": ["Hedge Witch", "Labrys", "Liveoak Bow", "Maul", "Mind Control", "Moonstone", "Ranger's Wilderness Map", "Stablehand"],
+        "monsters": ["Summoner • Old World", "Gnoll • Humanoid", "Elemental • Earth"],
+        "guardian": "Archdruid",
+        "bearer": "Orseg"
+    },
+    {
+        "name": "Castle Hunt",
+        "sets": ["ToR", "RoC"],
+        "source": "Thunderstone Advance: Root of Corruption, p. 11",
+        "board": "Dungeon",
+        "heroes": ["Blademage", "Honormain", "Deepstrider", "Woodguard"],
+        "village": ["Battle-scarred Soldier", "Circle of Protection", "Elven Waybread", "Filigree Amulet", "Greatsword", "Hysterical Villager", "Maul", "Rage of the Disowned"],
+        "monsters": ["Djinnbound • Corrupted", "Royal Guard • Corrupted", "Undead • Treefolk"],
+        "bearer": "King Caelan",
+        "treasure": "Treasures of Dun Ordha"
+    }
+]
