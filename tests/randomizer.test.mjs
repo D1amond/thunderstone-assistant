@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import catalog from "../public/cards.json" with { type: "json" };
 import scenarios from "../public/game-setups.json" with { type: "json" };
-import { buildPool, catalogName, defaults, randomize, updateSettings } from "../src/app/(assistant)/randomizer/setup.ts";
+import {
+    baseSet, buildPool, catalogName, defaults, expansionOptions, randomize, updateSettings,
+} from "../src/app/(assistant)/randomizer/setup.ts";
 
 const pool = buildPool(catalog);
-const allSets = ["ToR", "CoB", "RoC"];
+const allSets = catalog.map(set => set.abbr);
 const lookup = name => pool.find(card => card.name === catalogName(name));
 const levels = setup => setup.monsters.map(name => lookup(name).level).sort();
 
@@ -44,20 +46,94 @@ test("printed scenarios resolve within their required sets, including the two Ca
     assert.equal(scenarios.find(s => s.name === "Castle Hunt").treasure, "Treasures of Dun Ordha");
 });
 
-test("standard draws use whole families, one group per level and distinct stacks within board limits", () => {
-    for (const sets of [["ToR"], ["ToR", "CoB"], ["ToR", "RoC"], allSets]) {
-        for (let i = 0; i < 50; i++) {
-            const setup = randomize(pool, { ...defaults, sets, players: i % 5 + 1 });
+test("each release contributes its complete stacks and Bearers exactly once", () => {
+    const counts = Object.fromEntries(allSets.map(set => [set,
+        ["Heroes", "Monsters", "Village", "Thunderstone"].map(type =>
+            pool.filter(card => card.set === set && card.type === type).length),
+    ]));
+    assert.deepEqual(counts, {
+        ToR: [11, 9, 19, 3], CoB: [7, 6, 13, 3], RoC: [7, 6, 15, 1], N: [13, 10, 21, 3],
+        SS: [5, 3, 10, 1], WC: [11, 10, 19, 2], ItA: [9, 7, 17, 2],
+    });
+    const heroes = pool.filter(card => card.type === "Heroes");
+    assert.equal(new Set(heroes.map(card => card.name)).size, heroes.length);
+    assert.equal(lookup("Bluefire").set, "WC");
+    assert.equal(lookup("Blind").set, "ItA");
+});
+
+test("standard draws respect ownership, monster levels and village limits for every set combination", () => {
+    for (let mask = 0; mask < 2 ** allSets.length; mask++) {
+        const sets = allSets.filter((_, index) => mask & (1 << index));
+        const hasBasics = catalog.some(set => sets.includes(set.abbr) && set.contents.some(c => c.type === "Basic"));
+        const options = updateSettings(pool, defaults, { sets });
+        if (!hasBasics) {
+            assert.throws(() => randomize(pool, options), /base set/);
+            continue;
+        }
+        for (let players = 1; players <= 5; players++) {
+            const setup = randomize(pool, updateSettings(pool, options, { players }));
+            assert.equal(lookup(setup.bearer)?.type, "Thunderstone");
             assert.equal(new Set(setup.heroes).size, 4);
             assert.equal(new Set(setup.village).size, 8);
             assert.deepEqual(levels(setup), [1, 2, 3]);
-            for (const name of [...setup.heroes, ...setup.monsters, ...setup.village, setup.bearer]) {
-                assert.ok(sets.includes(lookup(name).set));
+            for (const name of [...setup.heroes, ...setup.monsters, ...setup.village, setup.bearer, setup.treasure].filter(Boolean)) {
+                assert.ok(sets.includes(lookup(name).set), name);
             }
+            if (baseSet(sets) === "SS") continue;
             const slots = { Item: 2, Spell: 3, Villager: 3, Weapon: 3 };
             for (const name of setup.village) assert.ok(--slots[lookup(name).slot] >= 0);
         }
     }
+});
+
+test("Starter Set works alone and switches to the full board when a larger base is included", () => {
+    const starter = updateSettings(pool, defaults, { sets: ["SS"], players: 1 });
+    assert.equal(starter.players, 2);
+    assert.equal(starter.board, "Dungeon");
+    assert.equal(randomize(pool, starter).bearer, "Wraithlyn, Dragon General");
+    assert.throws(() => randomize(pool, { ...starter, players: 1 }));
+    assert.throws(() => randomize(pool, { ...starter, method: "Epic Thunderstone" }));
+    const mixed = updateSettings(pool, starter, { sets: ["SS", "WC"], players: 1, board: "Wilderness" });
+    assert.equal(mixed.players, 1);
+    assert.equal(randomize(pool, mixed).board, "Wilderness");
+});
+
+test("Numenera can draw or specify a setting alongside its treasure", () => {
+    const options = updateSettings(pool, defaults, { sets: ["N"], setting: "Random" });
+    const { settings } = expansionOptions(pool, options);
+    assert.equal(settings.length, 6);
+    assert.equal(options.treasure, "Draw");
+    const random = randomize(pool, options);
+    assert.ok(settings.some(card => card.name === random.setting));
+    const named = updateSettings(pool, options, { setting: "Amber Monolith", treasure: "Treasure of Numenera" });
+    const setup = randomize(pool, named);
+    assert.equal(setup.setting, named.setting);
+    assert.equal(setup.treasure, named.treasure);
+    assert.equal(setup.monsters.length, 3);
+    const cleared = updateSettings(pool, named, { sets: ["ToR"] });
+    assert.equal(cleared.setting, "");
+    assert.equal(cleared.treasure, "");
+    assert.throws(() => randomize(pool, { ...defaults, setting: named.setting }));
+});
+
+test("switching solo games to Numenera resets Nightmare and draws all three monster levels", () => {
+    const solo = { ...defaults, players: 1, difficulty: "Nightmare" };
+    const easy = updateSettings(pool, solo, { sets: ["N"] });
+    assert.equal(easy.difficulty, "Easy");
+    const hard = updateSettings(pool, easy, { difficulty: "Hard" });
+    assert.equal(hard.difficulty, "Hard");
+    assert.deepEqual(levels(randomize(pool, hard)), [1, 2, 3]);
+    assert.equal(updateSettings(pool, hard, { sets: ["ToR"] }).difficulty, "Solo Play");
+});
+
+test("Worlds Collide and Into the Abyss Guardians can be selected without Root of Corruption", () => {
+    const options = updateSettings(pool, defaults, { sets: ["WC", "ItA"], guardian: "Guardian of Revenge" });
+    const names = expansionOptions(pool, options).guardians.map(card => card.name);
+    assert.deepEqual(names.sort(), ["Dark Champion", "Guardian of Revenge", "Guardian of Strength", "Guardian of Virulence"]);
+    assert.equal(randomize(pool, options).guardian, "Guardian of Revenge");
+    assert.equal(updateSettings(pool, options, { sets: ["WC"] }).guardian, "");
+    assert.equal(updateSettings(pool, options, { method: "4-4-4" }).guardian, "");
+    assert.throws(() => randomize(pool, { ...defaults, guardian: "Dark Champion" }));
 });
 
 test("infeasible draws terminate and only unrestricted methods allow repeated levels or full rows", () => {
@@ -75,8 +151,7 @@ test("Nightmare uses levels 2 and 3 and the solo advice filter is optional", () 
     for (let i = 0; i < 30; i++) {
         const setup = randomize(pool, options);
         assert.deepEqual([...new Set(levels(setup))], [2, 3]);
-        assert.ok(!setup.heroes.some(name => ["Bhoidwood", "Deepstrider", "Tuath"].includes(name)));
-        assert.ok(!setup.village.includes("Ranger's Wilderness Map"));
+        for (const name of [...setup.heroes, ...setup.village]) assert.notEqual(lookup(name).solo, false, name);
     }
     const limited = pool.filter(card => card.type !== "Heroes" || scenarios[0].heroes.includes(card.name));
     assert.ok(randomize(limited, { ...options, soloAdvice: false }).heroes.includes("Bhoidwood"));
