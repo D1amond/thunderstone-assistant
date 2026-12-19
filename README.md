@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thunderstone Assistant
 
-## Getting Started
+Prepare a game of **Thunderstone Advance** with the cards you own. Generate a random setup, pick one of 10 official scenarios, or browse the card catalog. The assistant covers *Towers of Ruin* and the *Caverns of Bane* and *Root of Corruption* expansions.
 
-First, run the development server:
+## Prepare a game
 
-```bash
+- **First game.** On the home page, choose *First Game Setup* from the *Towers of Ruin* scenarios. Follow the displayed instructions to prepare the table.
+- **Random setup.** Select your expansions, player count, board side and setup method. For solo play, choose a difficulty. Select **Randomize** to see which cards to pull and how to assemble the decks.
+- **Card lookup.** Open **Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards.
+
+## Run locally
+
+Use Node.js 22.18 or later and npm to run both the app and the TypeScript tests. From the repository root, run
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the randomizer](http://localhost:3000) or [the catalog](http://localhost:3000/catalog).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app uses Next.js App Router, React, TypeScript and Material UI.
 
-## Learn More
+| Command | Purpose |
+| --- | --- |
+| `node --test tests/randomizer.test.mjs` | Check official scenarios and random selection logic |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
 
-To learn more about Next.js, take a look at the following resources:
+### Cards and setup rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The [card catalog](public/cards.json) and [official scenarios](public/game-setups.json) supply the data used by the [randomizer](src/app/(assistant)/randomizer/setup.ts). The [tests](tests/randomizer.test.mjs) check that scenario cards resolve within the required sets.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Before changing card data or selection logic, start with the [rules index](documentation/rules/README.md). Compare the [implementation gap analysis](documentation/rules/gap-analysis.md) with the relevant rulebook and record unresolved rulings in [open questions](documentation/rules/questions.md).
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
