@@ -1,0 +1,68 @@
+.stack,
+.shuffle,
+.card {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card:first-child {
+    box-shadow: 0 2px #ae9272, 0 4px #271e1b, 0 6px #ae9272, 0 9px #271e1b, 0 14px 14px #331a1438;
+}
+
+.shuffle {
+    animation: lift 900ms ease-in-out;
+}
+
+/* Fan out in two packets, then peel alternating cards off the top. */
+.shuffle .card {
+    --side: -1;
+    --split: translate(calc(var(--side) * 51%), calc(var(--index) * 1.1% - 7%)) rotate(calc(var(--side) * 7deg));
+    z-index: calc(-1 * var(--index));
+    animation:
+        split 230ms cubic-bezier(.3, 0, .2, 1) forwards,
+        interleave 210ms ease-out calc(250ms + var(--index) * 44ms) forwards;
+}
+
+.shuffle .card:not(:first-child) {
+    box-shadow: 0 1px #ae9272, 0 3px #271e1b, 0 7px 10px #23120e44;
+}
+
+.shuffle .card:nth-child(even) {
+    --side: 1;
+}
+
+@keyframes split {
+    to { transform: var(--split); }
+}
+
+@keyframes interleave {
+    0%, 100% { z-index: 1; }
+    from { transform: var(--split); }
+    65% { transform: translate(calc(var(--side) * -3%), -3%) rotate(calc(var(--side) * -2deg)); }
+    to { transform: none; }
+}
+
+@keyframes lift {
+    0%, 100% { transform: none; }
+    24%, 64% { transform: translate(var(--shift, 0%), -3%) scale(.83); }
+    86% { transform: translateY(-2%) scale(1.03); }
+    94% { transform: translateY(1%) scale(.99); }
+}
+
+/* Keep the outside packets on screen when the decks are near the edges. */
+@media (max-width: 760px) {
+    :first-child > .shuffle { --shift: 33%; }
+    :last-child > .shuffle { --shift: -33%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shuffle { animation: highlight 240ms ease-out; }
+    .shuffle .card { animation: none; }
+    .shuffle .card:not(:first-child) { display: none; }
+}
+
+@keyframes highlight {
+    50% { filter: brightness(1.4); }
+}

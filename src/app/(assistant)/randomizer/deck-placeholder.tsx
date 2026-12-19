@@ -1,5 +1,9 @@
-import { Box, Typography } from "@mui/material";
+"use client";
+
+import { useState } from "react";
+import { Box, ButtonBase, Typography } from "@mui/material";
 import { cardFont } from "../fonts";
+import styles from "./deck-placeholder.module.css";
 
 const decks = {
     hero: {
@@ -22,15 +26,15 @@ const decks = {
     },
 };
 
-// Static face-down stack. The parent owns the draw and can later coordinate the three decks.
-export default function DeckPlaceholder({ type }: { type: keyof typeof decks }) {
+type DeckType = keyof typeof decks;
+
+function CardBack({ type, index }: { type: DeckType; index: number }) {
     const { label, emblem } = decks[type];
     return (
-        <Box sx={{
-            width: "100%", position: "relative", aspectRatio: "5 / 7", borderRadius: "7% / 5%",
+        <Box component="span" className={styles.card} sx={{
+            "--index": index,
             bgcolor: `cardFrames.${type}`, color: "warning.light", border: "3px solid #211b1a",
             backgroundImage: "radial-gradient(ellipse at 50% 40%, #ffffff14, #0004)",
-            boxShadow: "0 2px #ae9272, 0 4px #271e1b, 0 6px #ae9272, 0 9px #271e1b, 0 14px 14px #331a1438",
         }}>
             <svg viewBox="0 0 150 210" width="100%" height="100%" preserveAspectRatio="none"
                 aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
@@ -50,12 +54,43 @@ export default function DeckPlaceholder({ type }: { type: keyof typeof decks }) 
                 </g>
             </svg>
             <Typography component="span" sx={{
-                position: "absolute", top: "73%", width: "100%", textAlign: "center", color: "#ffdfa4",
+                position: "absolute", left: 0, top: "73%", width: "100%", textAlign: "center", color: "#ffdfa4",
                 fontFamily: cardFont.style.fontFamily, fontSize: "clamp(10px, 3.2vw, 18px)", fontWeight: 600,
                 textTransform: "uppercase", letterSpacing: "0.06em",
             }}>
                 {label}
             </Typography>
         </Box>
+    );
+}
+
+export default function DeckPlaceholder({ type }: { type: DeckType }) {
+    const [shuffling, setShuffling] = useState(false);
+
+    return (
+        <ButtonBase
+            type="button"
+            disableRipple
+            aria-label={`Shuffle ${decks[type].label} deck`}
+            onClick={() => setShuffling(true)}
+            sx={{
+                width: "100%", aspectRatio: "5 / 7", borderRadius: "7% / 5%",
+                zIndex: shuffling ? 1 : "auto",
+                "&.Mui-focusVisible": { outline: "3px solid", outlineColor: "secondary.main", outlineOffset: 5 },
+                "@media (hover: hover)": { "&:hover": { filter: "brightness(1.12)" } },
+            }}
+        >
+            <span
+                aria-hidden="true"
+                className={shuffling ? styles.shuffle : styles.stack}
+                onAnimationEnd={event => {
+                    if (event.target === event.currentTarget) setShuffling(false);
+                }}
+            >
+                {Array.from({ length: shuffling ? 8 : 1 }, (_, index) => (
+                    <CardBack key={index} type={type} index={index} />
+                ))}
+            </span>
+        </ButtonBase>
     );
 }

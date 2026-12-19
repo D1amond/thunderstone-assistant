@@ -52,7 +52,7 @@ export default function Randomizer({ pool }: { pool: Pool }) {
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },
                 }}>
                     <Box sx={{
-                        display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                        display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", isolation: "isolate",
                         gap: { xs: "4vw", sm: "min(6vw, 84px)" }, width: "100%", maxWidth: 642,
                     }}>
                         <DeckPlaceholder type="hero" />
