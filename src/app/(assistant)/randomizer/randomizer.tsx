@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Alert, Box, Button, Stack, SvgIcon, Typography } from "@mui/material";
+import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder from "./deck-placeholder";
 import GameSettings from "./game-settings";
 import OfficialSetups from "./official-setups";
 import SetupDialog from "./setup-dialog";
-import { defaults, randomize, updateSettings, type Pool, type Setup } from "./setup";
+import { baseSet, defaults, randomize, updateSettings, type Pool, type Releases, type Setup } from "./setup";
+import PageHeader from "../page-header";
 
-export default function Randomizer({ pool }: { pool: Pool }) {
+export default function Randomizer({ pool, releases }: { pool: Pool; releases: Releases }) {
     const [options, setOptions] = useState(defaults);
     const [setup, setSetup] = useState<Setup>();
     const [error, setError] = useState("");
@@ -26,28 +27,14 @@ export default function Randomizer({ pool }: { pool: Pool }) {
 
     return (
         <>
-            <Stack direction="row" sx={{ alignItems: "center", mb: 2.5, gap: 2.5 }}>
-                <Typography component="h1" sx={{
-                    fontFamily: cardFont.style.fontFamily, fontWeight: 600, fontSize: { xs: 36, md: 44 }, lineHeight: 1.2,
-                }}>
-                    Randomizer
-                </Typography>
-                <Box aria-hidden sx={{
-                    flex: 1, height: "1px", bgcolor: "divider",
-                    "&::before, &::after": {
-                        content: '""', display: "block", width: 7, height: 7, bgcolor: "warning.main",
-                        transform: "translateY(-3px) rotate(45deg)", float: "left",
-                    },
-                    "&::after": { float: "right" },
-                }} />
-            </Stack>
+            <PageHeader title="Randomizer" />
             <Box component="form" onSubmit={event => { event.preventDefault(); draw(); }} sx={{
                 display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 2.15fr) minmax(320px, 1fr)" },
             }}>
-                <GameSettings pool={pool} options={options}
+                <GameSettings pool={pool} options={options} releases={releases}
                     change={values => { setOptions(updateSettings(pool, options, values)); setError(""); }}
                     reset={() => { setOptions(defaults); setError(""); }} />
-                <OfficialSetups open={setSetup} />
+                <OfficialSetups open={setSetup} releases={releases} />
                 <Stack sx={{
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },
                 }}>
@@ -59,7 +46,7 @@ export default function Randomizer({ pool }: { pool: Pool }) {
                         <DeckPlaceholder type="monster" />
                         <DeckPlaceholder type="village" />
                     </Box>
-                    <Button variant="contained" type="submit"
+                    <Button variant="contained" type="submit" disabled={!baseSet(options.sets)}
                         startIcon={
                             <SvgIcon viewBox="0 0 24 24">
                                 <path d="M3 6h3c4 0 7 12 11 12h4m-3-3 3 3-3 3M3 18h3c1.5 0 2.5-1.3 4-3.3m4-5.5C15.2 7.5 16 6 18 6h3m-3-3 3 3-3 3"
@@ -80,7 +67,8 @@ export default function Randomizer({ pool }: { pool: Pool }) {
                 </Stack>
             </Box>
             {setup && (
-                <SetupDialog setup={setup} pool={pool} options={options} close={() => setSetup(undefined)} redraw={draw} />
+                <SetupDialog setup={setup} pool={pool} releases={releases} options={options}
+                    close={() => setSetup(undefined)} redraw={draw} />
             )}
         </>
     );

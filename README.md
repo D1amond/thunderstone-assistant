@@ -1,11 +1,11 @@
 # Thunderstone Assistant
 
-Prepare a game of **Thunderstone Advance** with the cards you own. Generate a random setup, pick one of 10 official scenarios, or browse the card catalog. The assistant covers *Towers of Ruin* and the *Caverns of Bane* and *Root of Corruption* expansions.
+Prepare a game of **Thunderstone Advance** with the cards you own. Generate a random setup from any of the seven sets in the catalog, pick one of 10 official scenarios, or browse the cards.
 
 ## Prepare a game
 
 - **First game.** On the home page, choose *First Game Setup* from the *Towers of Ruin* scenarios. Follow the displayed instructions to prepare the table.
-- **Random setup.** Select your expansions, player count, board side and setup method. For solo play, choose a difficulty. Select **Randomize** to see which cards to pull and how to assemble the decks.
+- **Random setup.** Choose one or more base sets from *Towers of Ruin*, *Worlds Collide*, *Numenera* and *Starter Set*. Add any of *Caverns of Bane*, *Root of Corruption* and *Into the Abyss*. Choose the player count, board and setup method, then select **Randomize**. For mixed collections, the setup sheet shows each card's set and uses the first selected base in the order listed here for the board and basic supplies.
 - **Card lookup.** Open **Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards.
 
 ## Run locally

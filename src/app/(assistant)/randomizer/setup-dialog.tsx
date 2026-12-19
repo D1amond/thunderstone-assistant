@@ -3,15 +3,22 @@ import {
     DialogTitle, Stack, SvgIcon, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
-import { catalogName, releases, type Pool, type Settings, type Setup } from "./setup";
+import { baseSet, catalogName, type Pool, type Releases, type Settings, type Setup } from "./setup";
 
 function CardList({ title, names, pool, color, showSet }: {
-    title: string;
+    title: "Heroes" | "Monsters" | "Village";
     names: string[];
     pool: Pool;
     color: string;
     showSet: boolean;
 }) {
+    const rows = names.map(name => ({
+        name,
+        card: pool.find(entry => entry.type === title && entry.name === catalogName(name)),
+    }));
+    if (title === "Monsters") {
+        rows.sort((a, b) => (a.card?.level ?? Infinity) - (b.card?.level ?? Infinity));
+    }
     return (
         <Box>
             <Typography component="h3" sx={{
@@ -21,8 +28,7 @@ function CardList({ title, names, pool, color, showSet }: {
                 {title}
             </Typography>
             <Stack component="ul" sx={{ listStyle: "none", "& li + li": { borderTop: "1px solid #e8ddcc" } }}>
-                {names.map(name => {
-                    const card = pool.find(entry => entry.name === catalogName(name));
+                {rows.map(({ name, card }) => {
                     const detail = card?.level ? `Lv. ${card.level}` : card?.type === "Village" ? card.slot : "";
                     return (
                         <Stack component="li" direction="row" key={name}
@@ -39,14 +45,20 @@ function CardList({ title, names, pool, color, showSet }: {
     );
 }
 
-function TableSetup({ setup, settings }: { setup: Setup; settings: Settings }) {
+function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settings; cards: Pool }) {
     const { players, method, difficulty, soloAdvice } = settings;
-    const hard = players === 1 && difficulty !== "Solo Play";
+    const reducedStacks = players === 1 && (difficulty === "Warrior" || difficulty === "Nightmare");
     const ranks = setup.board === "Wilderness" ? 4 : 3;
     const siege = method === "Siege";
     const epic = method === "Epic Thunderstone";
     const files = players === 3 ? 4 : 5;
     const groups = setup.monsters.map(catalogName);
+    const base = baseSet(setup.sets);
+    const starterOpening = base === "SS" && method === "Standard" && setup.sets.length === 1;
+    const crystals = setup.village.includes("Unstable Crystals");
+    const upgrades = setup.sets.includes("ItA") ? cards.filter(card =>
+        card.type === "Heroes" && (card.set === "ItA" || card.set === "WC") && setup.heroes.includes(card.name)
+    ).map(card => card.name) : [];
     return (
         <Accordion variant="outlined" disableGutters defaultExpanded={epic} sx={{ "&::before": { display: "none" } }}>
             <AccordionSummary expandIcon={<SvgIcon><path d="M7 9l5 5 5-5 1.5 1.5L12 17l-6.5-6.5Z" /></SvgIcon>}>
@@ -55,23 +67,53 @@ function TableSetup({ setup, settings }: { setup: Setup; settings: Settings }) {
             <AccordionDetails>
                 <Stack component="ul" spacing={1} sx={{ pl: 2, typography: "body2" }}>
                     <li>Each player shuffles 6 Regular, 2 Longspear, 2 Torch and 2 Thunderstone Shards, then draws 6.</li>
-                    <li>Stock {players * 3} copies each of Regular, Longspear and Torch in the village. Set out XP and shuffle the curse and familiar decks separately.</li>
+                    {base === "ToR" ? (
+                        <li>Stock {players * 3} copies each of Regular, Longspear and Torch in the village. Set out XP and shuffle the curse and familiar decks separately.</li>
+                    ) : (
+                        <>
+                            {base !== "SS" && <li>Stock {players * 3} Regular, {players * 2} Longspear and {players} Torch in the village.</li>}
+                            {base === "N" ? (
+                                <li>Put the XP tokens in the bag.</li>
+                            ) : (
+                                <li>Set out the Disease stack and XP markers.</li>
+                            )}
+                        </>
+                    )}
+                    {setup.sets.includes("N") && <li>Set out Iron Wind if a monster randomizer calls for it.</li>}
+                    {setup.setting && <li>Set out {setup.setting} with a d20 and check when to roll.</li>}
                     {epic ? (
                         <>
                             <li>Shuffle all level 1 heroes into four equal stacks. Shuffle each village type separately into three equal weapon stacks and two each of items, spells and villagers. The book leaves leftover cards unspecified.</li>
                             <li>From the top, stack {4 * players} level 1 monsters, 10 level 2, then 6 level 3. Shuffle 4 more level 3 monsters with the Bearer for the bottom five.</li>
                         </>
                     ) : (
-                        <li>For each hero stack, place {hard ? "3 / 2 / 1" : "6 / 4 / 2"} cards in level order, level 1 on top. Use {hard ? 4 : 8} copies of each village card.</li>
+                        <li>
+                            Stack each hero family in level order, level 1 on top.
+                            {reducedStacks ? " Use 3 / 2 / 1 cards per stack." : !setup.heroes.includes("Isri") && " Use 6 / 4 / 2 cards for levels 1–3."}
+                            {" "}Use {reducedStacks ? 4 : 8} copies of each village card{crystals && !reducedStacks ? " except Unstable Crystals (16)" : ""}.
+                            {base === "SS" && !siege && " Arrange the village stacks in two rows of four."}
+                        </li>
+                    )}
+                    {!!upgrades.length && (
+                        <li>If using level 4, pull the matching Into the Abyss cards for {upgrades.join(", ")}.</li>
                     )}
                     {groups.includes("Undead • Horde") && (
                         <li>Use the ten Undead • Horde placeholders in the monster pool. Stack the Soulstolen separately, Health 4 on top through 13 on the bottom.</li>
+                    )}
+                    {groups.includes("Abyssal • Horde") && (
+                        <li>Use the ten Doomspawn placeholders in the monster pool. Keep the Doomspawn in a separate stack, Health 4 on top through 13 on the bottom.</li>
                     )}
                     {groups.includes("Summoner • Old World") && (
                         <li>Use ten Thrall Summoners in the monster pool. Keep the twelve different thralls in their own deck.</li>
                     )}
                     {setup.monsters.includes("Humanoid • Ogre") && <li>Look for Humanoid • Ogre under Ogre • Humanoid in Towers of Ruin.</li>}
-                    {setup.treasure && <li>Shuffle all six treasure cards into the monsters. When a treasure appears, keep dealing into its rank until a monster covers it.</li>}
+                    {setup.treasure && (
+                        <li>
+                            Shuffle all six treasure cards into the monsters.{" "}
+                            {base === "N" ? "During the opening deal, return any treasure to the bottom of the deck and draw again."
+                                : "When a treasure appears, keep dealing into its rank until a monster covers it."}
+                        </li>
+                    )}
                     {siege ? (
                         <>
                             <li>Use the Siege poster with {files} files. Place five XP tokens on each wall.</li>
@@ -82,22 +124,28 @@ function TableSetup({ setup, settings }: { setup: Setup; settings: Settings }) {
                         <li>Shuffle four random level 2 and four random level 3 monsters with the Bearer. Fill all {ranks} ranks with random level 1 monsters. We suggest placing the remaining shuffled monsters above the Bearer packet.</li>
                     ) : !epic && (
                         <li>
-                            Shuffle the selected groups together. Shuffle the Bearer into ten cards for the bottom packet.
+                            {starterOpening ? "Deal three random Bestial • Humanoid monsters face up. Shuffle the remaining 27 monsters together."
+                                : "Shuffle the selected groups together."}
+                            {" "}Shuffle the Bearer into ten cards for the bottom packet.
                             {setup.guardian && " Shuffle the Guardian into ten more cards and place them directly above that packet."}
                             {" "}Place the remaining cards on top.
                         </li>
                     )}
-                    {!siege && method !== "4-4-4" && (
-                        <li>{players === 1 && !hard ? "Leave the hall empty. Deal to rank " + ranks + " at the end of your first turn."
+                    {!starterOpening && !siege && method !== "4-4-4" && (
+                        <li>{players === 1 && !reducedStacks ? "Leave the hall empty. Deal to rank " + ranks + " at the end of your first turn."
                             : `Fill all ${ranks} ranks face up. Ignore Raid and Breach during setup.`}</li>
                     )}
-                    {players === 1 && <li>Do not use abilities that move monsters to the bottom of the deck.</li>}
-                    {players === 1 && soloAdvice && <li>Also leave Imp and Dire Wolf out of the familiar deck.</li>}
+                    {players === 1 && (base === "N" ? (
+                        <li>After a victory, {difficulty === "Hard" ? "refill the hall as usual" : "skip the turn-end monster draw"}.
+                            {" "}Consider leaving out cards that reorder the hall or move monsters to the bottom of the deck.</li>
+                    ) : <li>Do not use abilities that move monsters to the bottom of the deck.</li>)}
+                    {players === 1 && soloAdvice && base === "ToR" && <li>Also leave Imp and Dire Wolf out of the familiar deck.</li>}
                 </Stack>
                 <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1.5 }}>
-                    Thunderstone Advance: Rules of Play, pp. 7–10, 21, 28, 37–38
+                    {base === "ToR" ? "Thunderstone Advance: Rules of Play, pp. 7–10, 21, 28, 37–38"
+                        : "Setup adapted from the selected sets and Thunderstone Advance: Rules of Play, pp. 7–10, 21, 28, 37–38"}
                     {setup.sets.includes("CoB") && " · Caverns of Bane, pp. 2–3"}
-                    {soloAdvice && " · Caverns of Bane, p. 5"}
+                    {soloAdvice && base === "ToR" && " · Caverns of Bane, p. 5"}
                     {setup.sets.includes("RoC") && " · Root of Corruption, pp. 2–5, 9"}
                 </Typography>
             </AccordionDetails>
@@ -105,9 +153,10 @@ function TableSetup({ setup, settings }: { setup: Setup; settings: Settings }) {
     );
 }
 
-export default function SetupDialog({ setup, pool, options, close, redraw }: {
+export default function SetupDialog({ setup, pool, releases, options, close, redraw }: {
     setup: Setup;
     pool: Pool;
+    releases: Releases;
     options: Settings;
     close: () => void;
     redraw: () => void;
@@ -116,7 +165,9 @@ export default function SetupDialog({ setup, pool, options, close, redraw }: {
     const settings = setup.source
         ? { ...options, method: "Standard" as const, difficulty: "Solo Play" as const, soloAdvice: false }
         : options;
-    const players = settings.players === 1 ? settings.difficulty : `${settings.players} players`;
+    const players = settings.players === 1
+        ? settings.difficulty === "Solo Play" ? "Solo Play" : `Solo · ${settings.difficulty}`
+        : `${settings.players} players`;
     const cards = pool.filter(card => setup.sets.includes(card.set));
     const showSet = setup.sets.length > 1;
     const epic = settings.method === "Epic Thunderstone";
@@ -139,10 +190,13 @@ export default function SetupDialog({ setup, pool, options, close, redraw }: {
                     <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5 }} aria-live="polite">
                         {[
                             ["Thunderstone Bearer", setup.bearer], ["Guardian", setup.guardian], ["Treasure", setup.treasure],
+                            ["Setting", setup.setting],
                         ].map(([label, name]) => name && (
                             <Box key={label}>
                                 <Typography variant="caption" color="text.secondary">{label}</Typography>
-                                <Typography sx={{ fontWeight: 500 }}>{name}</Typography>
+                                <Typography sx={{ fontWeight: 500 }}>
+                                    {[name, showSet && cards.find(card => card.name === name)?.set].filter(Boolean).join(" · ")}
+                                </Typography>
                             </Box>
                         ))}
                     </Stack>
@@ -153,7 +207,7 @@ export default function SetupDialog({ setup, pool, options, close, redraw }: {
                             <CardList title="Village" names={setup.village} color="cardFrames.village" pool={cards} showSet={showSet} />
                         </Box>
                     )}
-                    <TableSetup setup={setup} settings={settings} />
+                    <TableSetup setup={setup} settings={settings} cards={cards} />
                 </Stack>
             </DialogContent>
             <DialogActions sx={{ px: 3, pb: 2 }}>

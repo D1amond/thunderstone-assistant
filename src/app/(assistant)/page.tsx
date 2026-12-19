@@ -9,5 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function RandomizerPage() {
-    return <Randomizer pool={buildPool(catalog)} />;
+    const releases = Object.fromEntries(catalog.map(({ abbr, set }) => [abbr, set]));
+    return <Randomizer pool={buildPool(catalog)} releases={releases} />;
 }

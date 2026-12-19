@@ -1,0 +1,108 @@
+import { Box, Checkbox, FormControlLabel, FormGroup, FormLabel, Typography } from "@mui/material";
+import type { StaticImageData } from "next/image";
+import towers from "../../../../documentation/sources/box-art/towers-of-ruin.webp";
+import worlds from "../../../../documentation/sources/box-art/worlds-collide.webp";
+import numenera from "../../../../documentation/sources/box-art/numenera.webp";
+import starter from "../../../../documentation/sources/box-art/starter-set.webp";
+import caverns from "../../../../documentation/sources/box-art/caverns-of-bane.webp";
+import root from "../../../../documentation/sources/box-art/root-of-corruption.webp";
+import abyss from "../../../../documentation/sources/box-art/into-the-abyss.webp";
+import { cardFont } from "../fonts";
+import { baseSet, baseSets, type Releases } from "./setup";
+
+// Frame the illustration between the printed title and the bottom of each box.
+const boxArt: Record<string, { image: StaticImageData; cropTop: number; centerX?: string }> = {
+    ToR: { image: towers, cropTop: 21 },
+    WC: { image: worlds, cropTop: 22 },
+    N: { image: numenera, cropTop: 25, centerX: "67%" },
+    SS: { image: starter, cropTop: 31 },
+    CoB: { image: caverns, cropTop: 25 },
+    RoC: { image: root, cropTop: 27 },
+    ItA: { image: abyss, cropTop: 30 },
+};
+
+function SetCheckbox({ abbr, label, checked, onChange }: {
+    abbr: string;
+    label: string;
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+}) {
+    const art = boxArt[abbr];
+    return (
+        <FormControlLabel
+            label={label}
+            control={
+                <Checkbox size="small" checked={checked} onChange={(_, value) => onChange(value)}
+                    sx={{ p: 0.75, "&.Mui-checked": { color: "warning.light" } }} />
+            }
+            sx={theme => ({
+                position: "relative", isolation: "isolate", overflow: "hidden",
+                m: 0, pl: 0.5, pr: 1, py: 0.75, minHeight: 64, borderRadius: 1.5,
+                border: "1px solid", borderColor: checked ? "warning.main" : "divider",
+                bgcolor: checked ? "cardFrames.hero" : "background.paper",
+                color: checked ? "background.paper" : "text.primary",
+                "& .MuiFormControlLabel-label": {
+                    fontFamily: cardFont.style.fontFamily, fontWeight: 600, lineHeight: 1.1,
+                    fontSize: "clamp(16px, 2.7cqi, 19px)", textWrap: "balance", maxWidth: "54%",
+                    textShadow: checked ? "0 1px 3px #000" : "none",
+                },
+                "&::before": checked && art ? {
+                    content: '""', position: "absolute", zIndex: -1, top: 0, left: art.centerX ?? "81%",
+                    width: "114%", minWidth: 180, aspectRatio: art.image.width / art.image.height,
+                    transform: `translate(-50%, -${art.cropTop}%)`,
+                    backgroundImage: `linear-gradient(90deg, ${theme.palette.cardFrames.hero}, #111823d9 30%, transparent 60%), url("${art.image.src}")`,
+                    backgroundSize: "cover",
+                } : {},
+                "&:hover": {
+                    borderColor: "warning.main", boxShadow: "0 2px 5px #4d2f1426",
+                    bgcolor: checked ? "cardFrames.hero" : "background.default",
+                },
+                "&:has(.Mui-focusVisible)": { outline: "3px solid", outlineColor: "secondary.main", outlineOffset: 2 },
+            })}
+        />
+    );
+}
+
+export default function SetChoices({ releases, sets, onChange }: {
+    releases: Releases;
+    sets: string[];
+    onChange: (sets: string[]) => void;
+}) {
+    const base = baseSet(sets);
+    const groups = [
+        { label: "Base sets", values: baseSets.filter(abbr => releases[abbr]) },
+        { label: "Expansions", values: Object.keys(releases).filter(abbr => !baseSets.includes(abbr)) },
+    ];
+    return (
+        <Box sx={{ gridColumn: "1 / -1", containerType: "inline-size", display: "grid", gap: 1.5 }}>
+            {groups.map(({ label, values }) => (
+                <Box key={label}>
+                    <FormLabel component="div">{label}</FormLabel>
+                    <FormGroup aria-label={label} role="group" sx={{
+                        display: "grid", gap: 1, gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                        "@container (width < 280px)": { gridTemplateColumns: "1fr" },
+                        [`@container (width < ${values.length * 148}px)`]: {
+                            "& > label:last-of-type:nth-of-type(odd)": { gridColumn: "1 / -1" },
+                        },
+                        [`@container (min-width: ${values.length * 148}px)`]: {
+                            gridTemplateColumns: `repeat(${values.length}, minmax(0, 1fr))`,
+                        },
+                    }}>
+                        {values.map(abbr => (
+                            <SetCheckbox key={abbr} abbr={abbr} label={releases[abbr]} checked={sets.includes(abbr)}
+                                onChange={checked => onChange(checked
+                                    ? [...sets, abbr] : sets.filter(set => set !== abbr))} />
+                        ))}
+                    </FormGroup>
+                </Box>
+            ))}
+            {!base ? (
+                <Typography role="status" variant="body2" color="error">Select at least one base set to randomize.</Typography>
+            ) : baseSets.some(abbr => abbr !== base && sets.includes(abbr)) && (
+                <Typography variant="body2" color="text.secondary">
+                    Use the board and basic supplies from {releases[base]}.
+                </Typography>
+            )}
+        </Box>
+    );
+}

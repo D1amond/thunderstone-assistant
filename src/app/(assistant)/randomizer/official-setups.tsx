@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Box, List, ListItemButton, ListItemText, SvgIcon, Typography } from "@mui/material";
 import scenarios from "../../../../public/game-setups.json";
 import { BoardIcon, Choice, SetupPanel } from "./controls";
-import { releases, type Setup } from "./setup";
+import type { Releases, Setup } from "./setup";
 
-export default function OfficialSetups({ open }: { open: (setup: Setup) => void }) {
+const books = [...new Set(scenarios.map(scenario => scenario.sets[scenario.sets.length - 1]))];
+
+export default function OfficialSetups({ open, releases }: { open: (setup: Setup) => void; releases: Releases }) {
     const [book, setBook] = useState("ToR");
     const setups = scenarios.filter(scenario => scenario.sets.at(-1) === book);
 
@@ -12,7 +14,7 @@ export default function OfficialSetups({ open }: { open: (setup: Setup) => void 
         <SetupPanel title="Official setups"
             icon={<path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2v15"
                 fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />}>
-            <Choice label="Rulebook" hideLabel value={book} values={Object.keys(releases)}
+            <Choice label="Rulebook" hideLabel value={book} values={books}
                 describe={abbr => releases[abbr]} onChange={setBook} />
             <List component="div" disablePadding sx={{ mt: 1, mb: -1 }}>
                 {setups.map(setup => (

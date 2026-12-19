@@ -1,28 +1,35 @@
-export const releases: Record<string, string> = {
-    ToR: "Towers of Ruin",
-    CoB: "Caverns of Bane",
-    RoC: "Root of Corruption",
-};
+export type Releases = Record<string, string>;
+
+// When several boxes contain basic cards, use one supply layout regardless of selection order.
+export const baseSets = ["ToR", "WC", "N", "SS"];
+export function baseSet(sets: string[]) {
+    return baseSets.find(abbr => sets.includes(abbr));
+}
 
 export const methods = ["Standard", "Random Dungeon", "4-4-4", "Epic Thunderstone", "Siege"] as const;
-export const difficulties = ["Solo Play", "Warrior", "Nightmare"] as const;
+type Difficulty = "Solo Play" | "Warrior" | "Nightmare" | "Easy" | "Hard";
 type Method = typeof methods[number];
+
+export function soloDifficulties(sets: string[]): Difficulty[] {
+    return baseSet(sets) === "N" ? ["Easy", "Hard"] : ["Solo Play", "Warrior", "Nightmare"];
+}
 
 export type Settings = {
     players: number;
     board: "Wilderness" | "Dungeon";
     sets: string[];
     method: Method;
-    difficulty: typeof difficulties[number];
+    difficulty: Difficulty;
     soloAdvice: boolean;
     unrestricted: boolean;
     treasure: string;
     guardian: string;
+    setting: string;
 };
 
 export const defaults: Settings = {
     players: 2, board: "Wilderness", sets: ["ToR"], method: "Standard",
-    difficulty: "Solo Play", soloAdvice: false, unrestricted: false, treasure: "", guardian: "",
+    difficulty: "Solo Play", soloAdvice: false, unrestricted: false, treasure: "", guardian: "", setting: "",
 };
 
 export type Setup = {
@@ -36,19 +43,24 @@ export type Setup = {
     bearer?: string;
     guardian?: string;
     treasure?: string;
+    setting?: string;
 };
 
-type Entry = { name: string; level?: number; class?: string[] | string };
+type Entry = { name: string; level?: number; class?: string[] | string; solo?: boolean; cards?: Entry[] };
 type Release = { abbr: string; contents: { type: string; families?: Entry[]; cards?: Entry[] }[] };
 
 // Only send setup information to the client. A family has one randomizer, irrespective of copies.
 export function buildPool(catalog: Release[]) {
-    const types = ["Heroes", "Village", "Monsters", "Thunderstone", "Treasure", "Guardian"];
-    return catalog.filter(set => set.abbr in releases).flatMap(set =>
+    const types = ["Heroes", "Village", "Monsters", "Thunderstone", "Treasure", "Guardian", "Setting"];
+    return catalog.flatMap(set =>
         set.contents.filter(group => types.includes(group.type)).flatMap(group =>
-            (group.families ?? group.cards ?? []).map(({ name, level, class: traits }) => ({
-                name, level, set: set.abbr, type: group.type, slot: Array.isArray(traits) ? traits[0] : traits,
-            }))
+            (group.families ?? group.cards ?? [])
+                // Into the Abyss also contains level 4 upgrades for eleven Worlds Collide families.
+                .filter(entry => group.type !== "Heroes" || !entry.cards ||
+                    entry.cards.some(card => card.class?.includes("Level1")))
+                .map(({ name, level, class: traits, solo }) => ({
+                    name, level, solo, set: set.abbr, type: group.type, slot: Array.isArray(traits) ? traits[0] : traits,
+                }))
         )
     );
 }
@@ -68,6 +80,7 @@ export function catalogName(name: string) {
 
 export function supportsMethod(method: Method, { players, sets }: Settings) {
     if (method === "Siege") return sets.includes("RoC") && players >= 3 && players <= 5;
+    if (method === "Epic Thunderstone" && baseSet(sets) === "SS") return false;
     if (method === "4-4-4" || method === "Epic Thunderstone") return players > 1;
     return true;
 }
@@ -76,29 +89,42 @@ export function expansionOptions(pool: Pool, options: Settings) {
     const cards = pool.filter(card => options.sets.includes(card.set));
     const ordinary = options.method === "Standard" || options.method === "Random Dungeon";
     const treasures = ordinary ? cards.filter(card => card.type === "Treasure") : [];
-    // Root of Corruption p. 3 allows earlier Bearers to fill the Guardian role.
-    const guardians = options.sets.includes("RoC") && (ordinary || options.method === "Siege")
-        ? cards.filter(card => card.type === "Guardian" || (card.type === "Thunderstone" && card.set !== "RoC"))
+    const settings = options.method === "Siege" ? [] : cards.filter(card => card.type === "Setting");
+    // Root of Corruption p. 3 allows Bearers from earlier sets to fill the Guardian role.
+    const guardians = ordinary || options.method === "Siege"
+        ? cards.filter(card => card.type === "Guardian" || (options.sets.includes("RoC") &&
+            card.type === "Thunderstone" && ["ToR", "CoB"].includes(card.set)))
         : [];
-    return { treasures, guardians };
+    return { treasures, guardians, settings };
+}
+
+function available(cards: Pool, choice: string, randomChoice?: string) {
+    if (!choice) return true;
+    return choice === randomChoice ? cards.length > 0 : cards.some(card => card.name === choice);
 }
 
 export function updateSettings(pool: Pool, current: Settings, changes: Partial<Settings>): Settings {
     const next = { ...current, ...changes };
+    const starter = baseSet(next.sets) === "SS";
+    if (starter && next.players === 1) next.players = 2;
     if (!supportsMethod(next.method, next)) next.method = "Standard";
-    if (next.method === "Siege") next.board = "Dungeon";
+    if (starter || next.method === "Siege") next.board = "Dungeon";
     if (next.method === "Siege" || next.method === "Epic Thunderstone") next.unrestricted = false;
     if (next.players > 1) {
         next.difficulty = "Solo Play";
         next.soloAdvice = false;
+    } else {
+        const difficulties = soloDifficulties(next.sets);
+        if (!difficulties.includes(next.difficulty)) next.difficulty = difficulties[0];
     }
-    const { treasures, guardians } = expansionOptions(pool, next);
+    const { treasures, guardians, settings } = expansionOptions(pool, next);
+    if (!available(settings, next.setting, "Random")) next.setting = "";
     if (!treasures.length) next.treasure = "";
-    else if ((!expansionOptions(pool, current).treasures.length && changes.treasure === undefined) ||
-        (next.treasure && next.treasure !== "Draw" && !treasures.some(card => card.name === next.treasure))) {
+    else if (!available(treasures, next.treasure, "Draw") ||
+        (changes.treasure === undefined && !expansionOptions(pool, current).treasures.length)) {
         next.treasure = "Draw";
     }
-    if (!guardians.some(card => card.name === next.guardian)) {
+    if (!available(guardians, next.guardian) || (next.method === "Siege" && !next.guardian)) {
         next.guardian = next.method === "Siege" ? "Archdruid" : "";
     }
     return next;
@@ -157,26 +183,35 @@ function drawOpposition(cards: Pool, options: Settings) {
     return { monsters, treasure };
 }
 
-// Optional selection advice from Caverns of Bane p. 5, distinct from the solo ability restriction.
-const soloOmissions = ["Bhoidwood", "Deepstrider", "Ranger's Wilderness Map", "Tuath"];
-
 export function randomize(pool: Pool, options: Settings): Setup {
-    const { method, sets, board, guardian } = options;
-    if (!supportsMethod(method, options) || options.players < 1 || options.players > 5) {
+    const { method, sets, board } = options;
+    const base = baseSet(sets);
+    if (!base) throw new Error("Select at least one base set.");
+    if (!supportsMethod(method, options) || options.players < (base === "SS" ? 2 : 1) || options.players > 5) {
         throw new Error("Check the player count and sets for this setup method.");
     }
     const cards = pool.filter(card => sets.includes(card.set) &&
-        !(options.players === 1 && options.soloAdvice && soloOmissions.includes(card.name)));
+        !(options.players === 1 && options.soloAdvice && card.solo === false));
     const siege = method === "Siege";
+    const guardian = options.guardian || (siege ? "Archdruid" : "");
+    const { settings, treasures, guardians } = expansionOptions(pool, options);
+    if (!available(guardians, guardian) || !available(treasures, options.treasure, "Draw") ||
+        !available(settings, options.setting, "Random")) {
+        throw new Error("Check the extra cards for the selected sets.");
+    }
+    const setting = options.setting === "Random" ? take(settings, 1, "settings")[0] : options.setting;
     const bearer = siege ? undefined : take(cards.filter(card =>
         card.type === "Thunderstone" && card.name !== guardian), 1, "Thunderstone Bearers")[0];
-    const setup = { name: method === "Standard" ? "Standard setup" : method, board, sets, bearer, guardian };
+    const setup = {
+        name: method === "Standard" ? "Standard setup" : method,
+        board: base === "SS" || siege ? "Dungeon" : board, sets, bearer, guardian, setting,
+    };
     // Epic uses the physical collection instead of named randomizers (Rules of Play p. 37).
     if (method === "Epic Thunderstone") return { ...setup, heroes: [], village: [], monsters: [] };
     return {
         ...setup,
         heroes: take(cards.filter(card => card.type === "Heroes"), 4, "heroes"),
-        village: drawVillage(cards.filter(card => card.type === "Village"), options.unrestricted),
+        village: drawVillage(cards.filter(card => card.type === "Village"), !siege && (base === "SS" || options.unrestricted)),
         ...drawOpposition(cards, options),
     };
 }

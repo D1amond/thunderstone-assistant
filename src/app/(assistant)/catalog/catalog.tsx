@@ -9,6 +9,7 @@ import {
     Chip, Divider, FormControlLabel, MenuItem, Paper,
     Stack, SvgIcon, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
+import PageHeader from "../page-header";
 
 interface Card {
     name: string;
@@ -99,7 +100,6 @@ function MultiFilter({ label, options, selected, onChange, getOptionLabel }: {
         <Autocomplete
             multiple
             disableCloseOnSelect
-            size="small"
             options={options}
             value={selected}
             onChange={(_, values) => onChange(values)}
@@ -221,7 +221,7 @@ export default function Catalog() {
     const [selectedTypes, setTypes] = useState<string[]>([]);
     const [selectedClasses, setClasses] = useState<string[]>([]);
     const [sort, setSort] = useState("az");
-    const [listView, setListView] = useState(false);
+    const [listView, setListView] = useState(true);
     const [groupFamilies, setGroupFamilies] = useState(true);
     const [limit, setLimit] = useState(batchSize);
     const words = normalize(query).trim().split(/\s+/);
@@ -246,8 +246,8 @@ export default function Catalog() {
     return (
         <>
             <Box component="header" sx={{ mb: 3 }}>
-                <Typography variant="h4" component="h1">Card Catalog</Typography>
-                <Typography variant="body2" sx={{ mt: 1 }}>
+                <PageHeader title="Card Catalog" />
+                <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
                     {cards.length} cards · {sets.length} sets · {types.length} types
                 </Typography>
             </Box>
@@ -267,32 +267,34 @@ export default function Catalog() {
                     </Stack>
                 </Paper>
                 <Stack component="section" aria-label="Catalog results" sx={{ flex: 1, minWidth: 0, gap: 2 }}>
-                    <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2 }}>
-                        <TextField fullWidth type="search" label="Search the catalog"
-                            placeholder="Card, family, effect…" value={query}
-                            onChange={event => update(setQuery, event.target.value)} />
-                        <TextField select label="Sort by" value={sort} sx={{ minWidth: 190 }}
-                            onChange={event => update(setSort, event.target.value)}>
-                            <MenuItem value="az">Name (A–Z)</MenuItem>
-                            <MenuItem value="za">Name (Z–A)</MenuItem>
-                            <MenuItem value="set">Set (A–Z)</MenuItem>
-                            <MenuItem value="cost">Cost (low to high)</MenuItem>
-                        </TextField>
-                    </Stack>
-                    <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
-                        <Typography component="h2" variant="subtitle1" aria-live="polite" sx={{ mr: "auto" }}>
-                            {matches.length} result{matches.length !== 1 ? "s" : ""}
-                        </Typography>
-                        <FormControlLabel label="Group by family" control={
-                            <Switch checked={groupFamilies} onChange={event => update(setGroupFamilies, event.target.checked)} />
-                        } />
-                        <ToggleButtonGroup exclusive size="small" aria-label="View mode"
-                            value={listView ? "list" : "grid"}
-                            onChange={(_, view) => { if (view) setListView(view === "list"); }}>
-                            <ToggleButton value="grid">Grid</ToggleButton>
-                            <ToggleButton value="list">List</ToggleButton>
-                        </ToggleButtonGroup>
-                    </Stack>
+                    <Paper variant="outlined" sx={{ p: 2, display: "grid", gap: 2 }}>
+                        <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2 }}>
+                            <TextField fullWidth type="search" label="Search the catalog"
+                                placeholder="Card, family, effect…" value={query}
+                                onChange={event => update(setQuery, event.target.value)} />
+                            <TextField select label="Sort by" value={sort} sx={{ minWidth: 190 }}
+                                onChange={event => update(setSort, event.target.value)}>
+                                <MenuItem value="az">Name (A–Z)</MenuItem>
+                                <MenuItem value="za">Name (Z–A)</MenuItem>
+                                <MenuItem value="set">Set (A–Z)</MenuItem>
+                                <MenuItem value="cost">Cost (low to high)</MenuItem>
+                            </TextField>
+                        </Stack>
+                        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+                            <Typography component="h2" variant="subtitle1" aria-live="polite" sx={{ mr: "auto" }}>
+                                {matches.length} result{matches.length !== 1 ? "s" : ""}
+                            </Typography>
+                            <FormControlLabel label="Group by family" control={
+                                <Switch checked={groupFamilies} onChange={event => update(setGroupFamilies, event.target.checked)} />
+                            } />
+                            <ToggleButtonGroup exclusive size="small" aria-label="View mode"
+                                value={listView ? "list" : "grid"}
+                                onChange={(_, view) => { if (view) setListView(view === "list"); }}>
+                                <ToggleButton value="list">List</ToggleButton>
+                                <ToggleButton value="grid">Grid</ToggleButton>
+                            </ToggleButtonGroup>
+                        </Stack>
+                    </Paper>
                     <Box sx={{
                         display: "grid", alignItems: "start", gap: listView ? 1 : 2,
                         gridTemplateColumns: listView ? "1fr" : "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
