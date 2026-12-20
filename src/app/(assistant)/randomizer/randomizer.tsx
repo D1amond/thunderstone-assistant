@@ -105,7 +105,7 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
             </Box>
             {setup && (
                 <SetupDialog setup={setup} pool={pool} releases={releases} options={options}
-                    close={() => setSetup(undefined)} redraw={locks => draw(false, locks)} />
+                    close={() => setSetup(undefined)} redraw={locks => draw(false, locks)} replace={setSetup} />
             )}
         </>
     );

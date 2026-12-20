@@ -1,10 +1,29 @@
 import { useState } from "react";
 import {
     Accordion, AccordionDetails, AccordionSummary, Box, Button, Dialog, DialogActions, DialogContent,
-    DialogTitle, ListItemButton, Stack, SvgIcon, Typography,
+    DialogTitle, IconButton, ListItemButton, Stack, SvgIcon, Tooltip, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
-import { baseSet, catalogName, type CardLocks, type Pool, type Releases, type Settings, type Setup } from "./setup";
+import {
+    baseSet, catalogName, prepareReroll, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup,
+} from "./setup";
+
+function RerollButton({ name, reroll, locked }: { name: string; reroll?: () => void; locked?: boolean }) {
+    const hint = locked ? "Unlock this card to reroll it" : reroll ? `Reroll ${name}` : "No eligible replacement";
+    return (
+        <Tooltip title={hint} describeChild>
+            <Box component="span" sx={{ display: "inline-flex" }}>
+                <IconButton aria-label={`Reroll ${name}`} disabled={locked || !reroll} onClick={reroll}
+                    color="secondary" sx={{ p: 1, "&.Mui-focusVisible": { outline: "2px solid" } }}>
+                    <SvgIcon fontSize="small">
+                        <path d="M20 12a8 8 0 1 1-2.34-5.66L20 9M20 4v5h-5"
+                            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                    </SvgIcon>
+                </IconButton>
+            </Box>
+        </Tooltip>
+    );
+}
 
 function LockIcon({ locked }: { locked: boolean }) {
     return (
@@ -18,7 +37,7 @@ function LockIcon({ locked }: { locked: boolean }) {
     );
 }
 
-function CardList({ title, names, pool, color, showSet, locked, toggle }: {
+function CardList({ title, names, pool, color, showSet, locked, toggle, reroll }: {
     title: "Heroes" | "Monsters" | "Village";
     names: string[];
     pool: Pool;
@@ -26,6 +45,7 @@ function CardList({ title, names, pool, color, showSet, locked, toggle }: {
     showSet: boolean;
     locked?: readonly (string | undefined)[];
     toggle?: (index: number) => void;
+    reroll: (index: number) => (() => void) | undefined;
 }) {
     const rows = names.map((name, index) => ({
         name, index,
@@ -48,24 +68,26 @@ function CardList({ title, names, pool, color, showSet, locked, toggle }: {
                     const pinned = !!locked?.[index];
                     const label = (
                         <>
-                            <Typography component="span" variant="body2" sx={{ flex: 1, fontWeight: pinned ? 600 : 400 }}>{name}</Typography>
+                            <Typography component="span" variant="body2" aria-live="polite"
+                                sx={{ flex: 1, overflowWrap: "anywhere", fontWeight: pinned ? 600 : 400 }}>{name}</Typography>
                             <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
                                 {[detail, showSet && card?.set].filter(Boolean).join(" · ")}
                             </Typography>
                         </>
                     );
                     return toggle ? (
-                        <li key={name}>
+                        <Stack component="li" direction="row" key={index} sx={{ alignItems: "center" }}>
                             <ListItemButton component="button" type="button" selected={pinned}
                                 aria-label={`Lock ${name}`} aria-pressed={pinned} onClick={() => toggle(index)}
                                 sx={{
-                                    width: "100%", minHeight: 42, gap: 0.75, px: 0.75, py: 0.75, borderRadius: 1,
+                                    minWidth: 0, minHeight: 42, gap: 0.75, px: 0.75, py: 0.75, borderRadius: 1,
                                     "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 },
                                 }}>
                                 <LockIcon locked={pinned} />
                                 {label}
                             </ListItemButton>
-                        </li>
+                            <RerollButton name={name} locked={pinned} reroll={pinned ? undefined : reroll(index)} />
+                        </Stack>
                     ) : (
                         <Stack component="li" direction="row" key={name}
                             sx={{ alignItems: "baseline", gap: 1, px: 0.75, py: 0.875 }}>
@@ -186,16 +208,22 @@ function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settin
     );
 }
 
-export default function SetupDialog({ setup, pool, releases, options, close, redraw }: {
+export default function SetupDialog({ setup, pool, releases, options, close, redraw, replace }: {
     setup: Setup;
     pool: Pool;
     releases: Releases;
     options: Settings;
     close: () => void;
     redraw: (locks: CardLocks) => void;
+    replace: (setup: Setup) => void;
 }) {
     const [locks, setLocks] = useState<CardLocks>({});
     const lockCount = Object.values(locks).flat().filter(Boolean).length;
+
+    function reroll(group: RerollGroup, index = 0) {
+        const draw = prepareReroll(pool, options, setup, group, index);
+        return draw && (() => replace(draw()));
+    }
 
     function listProps(group: keyof CardLocks) {
         const names = setup[group];
@@ -206,7 +234,10 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                 return { ...current, [group]: slots };
             });
         }
-        return { names, locked: locks[group], toggle: setup.source ? undefined : toggle, pool: cards, showSet };
+        return {
+            names, locked: locks[group], toggle: setup.source ? undefined : toggle, pool: cards, showSet,
+            reroll: (index: number) => reroll(group, index),
+        };
     }
 
     // Fixed setups supply their own board, cards and extras. Only carry over the player count.
@@ -219,6 +250,13 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     const cards = pool.filter(card => setup.sets.includes(card.set));
     const showSet = setup.sets.length > 1;
     const epic = settings.method === "Epic Thunderstone";
+    const redrawBearer = epic ? reroll("bearer") : undefined;
+    const extras = [
+        ["Thunderstone Bearer", setup.bearer, !epic && "bearer"],
+        ["Guardian", setup.guardian, false],
+        ["Treasure", setup.treasure, settings.treasure === "Draw" && "treasure"],
+        ["Setting", setup.setting, settings.setting === "Random" && "setting"],
+    ] as const;
 
     return (
         <Dialog open onClose={close} fullWidth maxWidth={epic ? "sm" : "md"} aria-labelledby="setup-title"
@@ -241,16 +279,16 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                         )}
                     </Box>
                     <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5 }} aria-live="polite">
-                        {[
-                            ["Thunderstone Bearer", setup.bearer], ["Guardian", setup.guardian], ["Treasure", setup.treasure],
-                            ["Setting", setup.setting],
-                        ].map(([label, name]) => name && (
-                            <Box key={label}>
-                                <Typography variant="caption" color="text.secondary">{label}</Typography>
-                                <Typography sx={{ fontWeight: 500 }}>
-                                    {[name, showSet && cards.find(card => card.name === name)?.set].filter(Boolean).join(" · ")}
-                                </Typography>
-                            </Box>
+                        {extras.map(([label, name, group]) => name && (
+                            <Stack key={label} direction="row" sx={{ alignItems: "center", gap: 0.5 }}>
+                                <Box>
+                                    <Typography variant="caption" color="text.secondary">{label}</Typography>
+                                    <Typography sx={{ fontWeight: 500 }}>
+                                        {[name, showSet && cards.find(card => card.name === name)?.set].filter(Boolean).join(" · ")}
+                                    </Typography>
+                                </Box>
+                                {!setup.source && group && <RerollButton name={name} reroll={reroll(group)} />}
+                            </Stack>
                         ))}
                     </Stack>
                     {!epic && (
@@ -259,7 +297,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                                 <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", minHeight: 32, mb: 1 }}>
                                     <Typography variant="body2" color="text.secondary" aria-live="polite">
                                         {lockCount ? `${lockCount} ${lockCount === 1 ? "card" : "cards"} locked`
-                                            : "Select cards to keep them when you randomize again."}
+                                            : "Select a card to lock it, or use the arrow to reroll just that card."}
                                     </Typography>
                                     {lockCount > 0 && <Button size="small" onClick={() => setLocks({})}>Unlock all</Button>}
                                 </Stack>
@@ -277,7 +315,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
             <DialogActions sx={{ px: 3, pb: 2 }}>
                 <Button onClick={close}>Close</Button>
                 {!setup.source && (
-                    <Button variant="contained" onClick={() => redraw(locks)}>
+                    <Button variant="contained" disabled={epic && !redrawBearer} onClick={epic ? redrawBearer : () => redraw(locks)}>
                         {epic ? "Redraw Bearer" : "Randomize again"}
                     </Button>
                 )}
