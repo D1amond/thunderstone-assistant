@@ -101,15 +101,17 @@ export function CardFlight({ flight, onFinish }: { flight: SetAnimation; onFinis
     );
 }
 
-export default function DeckPlaceholder({ type }: { type: DeckType }) {
-    const [shuffling, setShuffling] = useState(false);
+export default function DeckPlaceholder({ type, shuffleAll }: { type: DeckType; shuffleAll: boolean }) {
+    const [manualShuffle, setManualShuffle] = useState(false);
+    const shuffling = shuffleAll || manualShuffle;
 
     return (
         <ButtonBase
             type="button"
             disableRipple
             aria-label={`Shuffle ${decks[type].label} deck`}
-            onClick={() => setShuffling(true)}
+            disabled={shuffleAll}
+            onClick={() => setManualShuffle(true)}
             sx={{
                 width: "100%", aspectRatio: "5 / 7", borderRadius: "7% / 5%",
                 zIndex: shuffling ? 1 : "auto",
@@ -120,8 +122,9 @@ export default function DeckPlaceholder({ type }: { type: DeckType }) {
             <span
                 aria-hidden="true"
                 className={shuffling ? styles.shuffle : styles.stack}
+                data-together={shuffleAll}
                 onAnimationEnd={event => {
-                    if (event.target === event.currentTarget) setShuffling(false);
+                    if (event.target === event.currentTarget) setManualShuffle(false);
                 }}
             >
                 {Array.from({ length: shuffling ? 8 : 1 }, (_, index) => (

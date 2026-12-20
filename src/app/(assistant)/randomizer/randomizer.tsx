@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder, { CardFlight, deckTypes } from "./deck-placeholder";
@@ -14,12 +14,34 @@ import PageHeader from "../page-header";
 export default function Randomizer({ pool, releases }: { pool: Pool; releases: Releases }) {
     const [options, setOptions] = useState(defaults);
     const [flights, setFlights] = useState<SetAnimation[]>([]);
+    const decks = useRef<HTMLDivElement>(null);
+    const [pending, setPending] = useState<Setup>();
     const [setup, setSetup] = useState<Setup>();
     const [error, setError] = useState("");
+    const shuffling = !!pending;
+    const epic = options.method === "Epic Thunderstone";
 
-    function draw() {
+    useLayoutEffect(() => {
+        if (!pending) return;
+        // Wait for the actual shuffles, including the shorter reduced-motion highlights.
+        const animations = decks.current!.getAnimations({ subtree: true });
+        let active = true;
+        Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+            if (!active) return;
+            setPending(undefined);
+            setSetup(pending);
+        });
+        return () => { active = false; };
+    }, [pending]);
+
+    function draw(shuffle: boolean) {
+        if (pending) return;
         try {
-            setSetup(randomize(pool, options));
+            const result = randomize(pool, options);
+            if (shuffle) {
+                setFlights([]);
+                setPending(result);
+            } else setSetup(result);
             setError("");
         } catch (error) {
             setSetup(undefined);
@@ -30,33 +52,37 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
     return (
         <>
             <PageHeader title="Randomizer" />
-            <Box component="form" onSubmit={event => { event.preventDefault(); draw(); }} sx={{
+            <Box component="form" onSubmit={event => { event.preventDefault(); draw(!epic); }} sx={{
                 display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 2.15fr) minmax(320px, 1fr)" },
             }}>
                 <GameSettings pool={pool} options={options} releases={releases}
                     change={(values, animation) => {
+                        setPending(undefined);
                         setOptions(updateSettings(pool, options, values));
                         setError("");
                         if (animation) {
                             setFlights(current => [...current.filter(item => item.set !== animation.set), animation]);
                         } else if (values.sets) setFlights([]);
                     }}
-                    reset={() => { setOptions(defaults); setFlights([]); setError(""); }} />
-                <SetupBrowser open={setSetup} releases={releases} />
+                    reset={() => { setPending(undefined); setOptions(defaults); setFlights([]); setError(""); }} />
+                <SetupBrowser open={preset => { setPending(undefined); setSetup(preset); }} releases={releases} />
                 <Stack sx={{
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },
                 }}>
-                    <Box sx={{
+                    <Box ref={decks} sx={{
                         position: "relative", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", isolation: "isolate",
                         gap: { xs: "4vw", sm: "min(6vw, 84px)" }, width: "100%", maxWidth: 642,
                     }}>
-                        {deckTypes.map(type => <DeckPlaceholder key={type} type={type} />)}
+                        {/* Start all three together even if a single deck was already shuffling. */}
+                        {deckTypes.map(type => (
+                            <DeckPlaceholder key={shuffling ? `all-${type}` : type} type={type} shuffleAll={shuffling} />
+                        ))}
                         {flights.map(flight => (
                             <CardFlight key={`${flight.set}-${flight.kind}`} flight={flight}
                                 onFinish={() => setFlights(current => current.filter(item => item !== flight))} />
                         ))}
                     </Box>
-                    <Button variant="contained" type="submit" disabled={!baseSet(options.sets)}
+                    <Button variant="contained" type="submit" disabled={shuffling || !baseSet(options.sets)} aria-busy={shuffling}
                         startIcon={
                             <SvgIcon viewBox="0 0 24 24">
                                 <path d="M3 6h3c4 0 7 12 11 12h4m-3-3 3 3-3 3M3 18h3c1.5 0 2.5-1.3 4-3.3m4-5.5C15.2 7.5 16 6 18 6h3m-3-3 3 3-3 3"
@@ -69,16 +95,17 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
                             lineHeight: 1.5, borderRadius: 2, border: "2px solid", borderColor: "primary.dark",
                             boxShadow: "inset 0 0 0 2px #edbe74, 0 4px 8px #3e261533", color: "background.paper",
                             "& .MuiButton-startIcon svg": { fontSize: 25, color: "warning.light" },
+                            "&.Mui-disabled[aria-busy=true]": { bgcolor: "primary.dark", color: "background.paper" },
                             "&.Mui-focusVisible": { outline: "3px solid", outlineColor: "secondary.main", outlineOffset: 3 },
                         }}>
-                        {options.method === "Epic Thunderstone" ? "Prepare Epic setup" : "Randomize"}
+                        {shuffling ? "Shuffling…" : epic ? "Prepare Epic setup" : "Randomize"}
                     </Button>
                     {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
                 </Stack>
             </Box>
             {setup && (
                 <SetupDialog setup={setup} pool={pool} releases={releases} options={options}
-                    close={() => setSetup(undefined)} redraw={draw} />
+                    close={() => setSetup(undefined)} redraw={() => draw(false)} />
             )}
         </>
     );
