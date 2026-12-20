@@ -21,6 +21,17 @@ export function BoardIcon({ board }: { board: string }) {
     );
 }
 
+export function PanelFrame({ children }: { children: ReactNode }) {
+    return (
+        <Paper component="section" variant="outlined" sx={{
+            minWidth: 0, px: { xs: 2, lg: 3 }, py: { xs: 2, lg: 2.5 }, borderRadius: 2.5,
+            boxShadow: "0 3px 6px #4d2f1410", display: "flex", flexDirection: "column",
+        }}>
+            {children}
+        </Paper>
+    );
+}
+
 export function SetupPanel({ title, icon, action, children }: {
     title: string;
     icon: ReactNode;
@@ -28,10 +39,7 @@ export function SetupPanel({ title, icon, action, children }: {
     children: ReactNode;
 }) {
     return (
-        <Paper component="section" variant="outlined" sx={{
-            minWidth: 0, px: { xs: 2, lg: 3 }, py: { xs: 2, lg: 2.5 }, borderRadius: 2.5,
-            boxShadow: "0 3px 6px #4d2f1410", display: "flex", flexDirection: "column",
-        }}>
+        <PanelFrame>
             <Stack direction="row" sx={{
                 alignItems: "center", gap: { xs: 0.75, sm: 1.25 }, borderBottom: "1px solid", borderColor: "#dfcdb5",
                 pb: 1.5, mb: 2.25, minHeight: 48,
@@ -45,7 +53,7 @@ export function SetupPanel({ title, icon, action, children }: {
                 {action}
             </Stack>
             {children}
-        </Paper>
+        </PanelFrame>
     );
 }
 

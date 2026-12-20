@@ -161,7 +161,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     close: () => void;
     redraw: () => void;
 }) {
-    // A printed scenario supplies its own board, cards and extras. Only carry over the player count.
+    // Fixed setups supply their own board, cards and extras. Only carry over the player count.
     const settings = setup.source
         ? { ...options, method: "Standard" as const, difficulty: "Solo Play" as const, soloAdvice: false }
         : options;
@@ -186,6 +186,11 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                             {setup.sets.map(set => ` · ${releases[set]}${showSet ? " (" + set + ")" : ""}`)}
                         </Typography>
                         {setup.source && <Typography variant="caption" color="text.secondary">{setup.source}</Typography>}
+                        {setup.challenge && (
+                            <Typography variant="body2" sx={{ mt: 1 }}>
+                                <strong>{setup.challenge.difficulty}</strong> · {setup.challenge.story}
+                            </Typography>
+                        )}
                     </Box>
                     <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5 }} aria-live="polite">
                         {[

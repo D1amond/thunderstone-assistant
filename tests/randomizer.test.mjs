@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import catalog from "../public/cards.json" with { type: "json" };
 import scenarios from "../public/game-setups.json" with { type: "json" };
+import { challenges } from "../src/app/(assistant)/randomizer/challenges.ts";
 import {
     baseSet, buildPool, catalogName, defaults, expansionOptions, randomize, updateSettings,
 } from "../src/app/(assistant)/randomizer/setup.ts";
@@ -44,6 +45,31 @@ test("printed scenarios resolve within their required sets, including the two Ca
     assert.equal(scenarios.find(s => s.name === "Monster Problems").guardian, "Archdruid");
     assert.equal(scenarios.find(s => s.name === "Ichor Pit").treasure, "Treasures of Caligin");
     assert.equal(scenarios.find(s => s.name === "Castle Hunt").treasure, "Treasures of Dun Ordha");
+});
+
+test("The Ash Road uses playable Towers setups with progressively fewer village Light stacks", () => {
+    const towers = catalog.find(set => set.abbr === "ToR");
+    const light = towers.contents.find(group => group.type === "Village").cards
+        .filter(card => card.light > 0).map(card => card.name);
+    assert.deepEqual(challenges.map(setup => setup.challenge.difficulty), ["Easy", "Moderate", "Hard", "Expert"]);
+    assert.deepEqual(challenges.map(setup => setup.board), ["Wilderness", "Wilderness", "Dungeon", "Dungeon"]);
+    for (const [index, setup] of challenges.entries()) {
+        assert.deepEqual(setup.sets, ["ToR"]);
+        assert.deepEqual(levels(setup), [1, 2, 3]);
+        assert.equal(setup.village.filter(name => light.includes(name)).length, 4 - index);
+        const slots = { Item: 2, Spell: 3, Villager: 3, Weapon: 3 };
+        for (const name of setup.village) assert.ok(--slots[lookup(name).slot] >= 0, name);
+        for (const [type, names, count] of [
+            ["Heroes", setup.heroes, 4], ["Monsters", setup.monsters, 3],
+            ["Village", setup.village, 8], ["Thunderstone", [setup.bearer], 1],
+        ]) {
+            assert.equal(names.length, count);
+            assert.equal(new Set(names).size, count);
+            for (const name of names) {
+                assert.ok(pool.some(card => card.set === "ToR" && card.type === type && card.name === name), name);
+            }
+        }
+    }
 });
 
 test("each release contributes its complete stacks and Bearers exactly once", () => {

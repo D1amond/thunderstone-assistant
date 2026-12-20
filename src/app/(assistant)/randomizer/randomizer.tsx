@@ -5,7 +5,7 @@ import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder from "./deck-placeholder";
 import GameSettings from "./game-settings";
-import OfficialSetups from "./official-setups";
+import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
 import { baseSet, defaults, randomize, updateSettings, type Pool, type Releases, type Setup } from "./setup";
 import PageHeader from "../page-header";
@@ -34,7 +34,7 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
                 <GameSettings pool={pool} options={options} releases={releases}
                     change={values => { setOptions(updateSettings(pool, options, values)); setError(""); }}
                     reset={() => { setOptions(defaults); setError(""); }} />
-                <OfficialSetups open={setSetup} releases={releases} />
+                <SetupBrowser open={setSetup} releases={releases} />
                 <Stack sx={{
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },
                 }}>

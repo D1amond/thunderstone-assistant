@@ -35,6 +35,7 @@ export const defaults: Settings = {
 export type Setup = {
     name: string;
     source?: string;
+    challenge?: { difficulty: string; story: string };
     sets: string[];
     board: string;
     heroes: string[];
