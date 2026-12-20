@@ -11,6 +11,46 @@
     box-shadow: 0 2px #ae9272, 0 4px #271e1b, 0 6px #ae9272, 0 9px #271e1b, 0 14px 14px #331a1438;
 }
 
+.flight {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: inherit;
+    gap: inherit;
+    pointer-events: none;
+}
+
+.flight > span {
+    position: relative;
+    border-radius: 7% / 5%;
+}
+
+.flight .card {
+    --side: calc(var(--index) - 1);
+    box-shadow: 0 2px #ae9272, 0 4px #271e1b, 0 12px 18px #331a1459;
+    animation: deal 780ms cubic-bezier(.4, 0, .24, 1) calc(var(--order) * 55ms) both;
+}
+
+/* Travel to the deck while lifting and fanning out from the same point on the box. */
+@keyframes deal {
+    from {
+        opacity: 0;
+        translate: var(--from-x) var(--from-y);
+        transform: scale(.1);
+    }
+    12% { opacity: 1; }
+    32% {
+        transform: translate(calc(var(--side) * min(40%, 6vw)), -32%) rotate(calc(var(--side) * 14deg)) scale(.54);
+    }
+    84% {
+        translate: 0 0;
+        transform: translateY(-3%) scale(1.04);
+    }
+    94% { transform: translateY(1%) scale(.99); }
+    to { transform: none; }
+}
+
 .shuffle {
     animation: lift 900ms ease-in-out;
 }
@@ -54,7 +94,7 @@
 /* Keep the outside packets on screen when the decks are near the edges. */
 @media (max-width: 760px) {
     :first-child > .shuffle { --shift: 33%; }
-    :last-child > .shuffle { --shift: -33%; }
+    :last-of-type > .shuffle { --shift: -33%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

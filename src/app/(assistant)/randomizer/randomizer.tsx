@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
-import DeckPlaceholder from "./deck-placeholder";
+import DeckPlaceholder, { CardFlight, deckTypes } from "./deck-placeholder";
 import GameSettings from "./game-settings";
+import type { BoxOrigin } from "./set-choices";
 import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
 import { baseSet, defaults, randomize, updateSettings, type Pool, type Releases, type Setup } from "./setup";
@@ -12,6 +13,7 @@ import PageHeader from "../page-header";
 
 export default function Randomizer({ pool, releases }: { pool: Pool; releases: Releases }) {
     const [options, setOptions] = useState(defaults);
+    const [flights, setFlights] = useState<BoxOrigin[]>([]);
     const [setup, setSetup] = useState<Setup>();
     const [error, setError] = useState("");
 
@@ -32,19 +34,27 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
                 display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 2.15fr) minmax(320px, 1fr)" },
             }}>
                 <GameSettings pool={pool} options={options} releases={releases}
-                    change={values => { setOptions(updateSettings(pool, options, values)); setError(""); }}
-                    reset={() => { setOptions(defaults); setError(""); }} />
+                    change={(values, origin) => {
+                        setOptions(updateSettings(pool, options, values));
+                        setError("");
+                        const { sets } = values;
+                        if (origin) setFlights(current => [...current, origin]);
+                        else if (sets) setFlights(current => current.filter(flight => sets.includes(flight.set)));
+                    }}
+                    reset={() => { setOptions(defaults); setFlights([]); setError(""); }} />
                 <SetupBrowser open={setSetup} releases={releases} />
                 <Stack sx={{
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },
                 }}>
                     <Box sx={{
-                        display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", isolation: "isolate",
+                        position: "relative", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", isolation: "isolate",
                         gap: { xs: "4vw", sm: "min(6vw, 84px)" }, width: "100%", maxWidth: 642,
                     }}>
-                        <DeckPlaceholder type="hero" />
-                        <DeckPlaceholder type="monster" />
-                        <DeckPlaceholder type="village" />
+                        {deckTypes.map(type => <DeckPlaceholder key={type} type={type} />)}
+                        {flights.map(flight => (
+                            <CardFlight key={flight.set} origin={flight}
+                                onLand={() => setFlights(current => current.filter(item => item !== flight))} />
+                        ))}
                     </Box>
                     <Button variant="contained" type="submit" disabled={!baseSet(options.sets)}
                         startIcon={

@@ -11,23 +11,26 @@ import { cardFont } from "../fonts";
 import { baseSet, baseSets, type Releases } from "./setup";
 
 // Frame the illustration between the printed title and the bottom of each box.
-const boxArt: Record<string, { image: StaticImageData; cropTop: number; centerX?: string }> = {
+const boxArt: Record<string, { image: StaticImageData; cropTop: number; centerX?: number }> = {
     ToR: { image: towers, cropTop: 21 },
     WC: { image: worlds, cropTop: 22 },
-    N: { image: numenera, cropTop: 25, centerX: "67%" },
+    N: { image: numenera, cropTop: 25, centerX: 67 },
     SS: { image: starter, cropTop: 31 },
     CoB: { image: caverns, cropTop: 25 },
     RoC: { image: root, cropTop: 27 },
     ItA: { image: abyss, cropTop: 30 },
 };
 
+export type BoxOrigin = { set: string; x: number; y: number };
+
 function SetCheckbox({ abbr, label, checked, onChange }: {
     abbr: string;
     label: string;
     checked: boolean;
-    onChange: (checked: boolean) => void;
+    onChange: (checked: boolean, origin?: BoxOrigin) => void;
 }) {
     const art = boxArt[abbr];
+    const centerX = art?.centerX ?? 81;
     const highlighted = {
         bgcolor: "cardFrames.hero", color: "background.paper", borderColor: "warning.main",
         "& .MuiCheckbox-root:not(.Mui-checked)": { color: "background.paper" },
@@ -38,7 +41,15 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
         <FormControlLabel
             label={label}
             control={
-                <Checkbox size="small" checked={checked} onChange={(_, value) => onChange(value)}
+                <Checkbox size="small" checked={checked} onChange={(event, value) => {
+                    const box = event.target.labels?.[0];
+                    if (!value || !box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                        onChange(value);
+                        return;
+                    }
+                    const { left, top, width, height } = box.getBoundingClientRect();
+                    onChange(true, { set: abbr, x: left + width * centerX / 100, y: top + height / 2 });
+                }}
                     sx={{ p: 0.75, "&.Mui-checked": { color: "warning.light" } }} />
             }
             sx={{
@@ -51,7 +62,7 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
                     fontSize: "clamp(16px, 2.7cqi, 19px)", textWrap: "balance", maxWidth: "54%",
                 },
                 "&::before": art ? {
-                    content: '""', position: "absolute", zIndex: -1, top: 0, left: art.centerX ?? "81%",
+                    content: '""', position: "absolute", zIndex: -1, top: 0, left: `${centerX}%`,
                     width: "114%", minWidth: 180, aspectRatio: art.image.width / art.image.height,
                     translate: `-50% -${art.cropTop}%`, transformOrigin: `50% ${art.cropTop}%`,
                     backgroundImage: `url("${art.image.src}")`, backgroundSize: "cover",
@@ -74,7 +85,7 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
 export default function SetChoices({ releases, sets, onChange }: {
     releases: Releases;
     sets: string[];
-    onChange: (sets: string[]) => void;
+    onChange: (sets: string[], origin?: BoxOrigin) => void;
 }) {
     const base = baseSet(sets);
     const groups = [
@@ -98,8 +109,8 @@ export default function SetChoices({ releases, sets, onChange }: {
                     }}>
                         {values.map(abbr => (
                             <SetCheckbox key={abbr} abbr={abbr} label={releases[abbr]} checked={sets.includes(abbr)}
-                                onChange={checked => onChange(checked
-                                    ? [...sets, abbr] : sets.filter(set => set !== abbr))} />
+                                onChange={(checked, origin) => onChange(checked
+                                    ? [...sets, abbr] : sets.filter(set => set !== abbr), origin)} />
                         ))}
                     </FormGroup>
                 </Box>

@@ -2,7 +2,7 @@ import {
     Box, Button, Checkbox, FormControlLabel, SvgIcon, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import { BoardIcon, Choice, Field, SetupPanel } from "./controls";
-import SetChoices from "./set-choices";
+import SetChoices, { type BoxOrigin } from "./set-choices";
 import {
     baseSet, expansionOptions, methods, soloDifficulties, supportsMethod, type Pool, type Releases, type Settings,
 } from "./setup";
@@ -38,7 +38,7 @@ export default function GameSettings({ pool, options, change, reset, releases }:
     pool: Pool;
     options: Settings;
     releases: Releases;
-    change: (values: Partial<Settings>) => void;
+    change: (values: Partial<Settings>, origin?: BoxOrigin) => void;
     reset: () => void;
 }) {
     const { players, method, sets, board, difficulty } = options;
@@ -141,7 +141,7 @@ export default function GameSettings({ pool, options, change, reset, releases }:
                         values={["Board limits", "Unrestricted"]} onChange={value => change({ unrestricted: value === "Unrestricted" })}
                         hint={options.unrestricted ? "Eight stacks of any type." : "Up to 2 items and 3 of each other type."} />
                 )}
-                <SetChoices releases={releases} sets={sets} onChange={sets => change({ sets })} />
+                <SetChoices releases={releases} sets={sets} onChange={(sets, origin) => change({ sets }, origin)} />
                 {!!treasures.length && (
                     <Choice label="Treasure" value={options.treasure}
                         values={["", "Draw", ...treasures.map(card => card.name)]}

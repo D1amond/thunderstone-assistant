@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Box, ButtonBase, Typography } from "@mui/material";
 import { cardFont } from "../fonts";
+import type { BoxOrigin } from "./set-choices";
 import styles from "./deck-placeholder.module.css";
 
 const decks = {
@@ -27,6 +28,7 @@ const decks = {
 };
 
 type DeckType = keyof typeof decks;
+export const deckTypes = Object.keys(decks) as DeckType[];
 
 function CardBack({ type, index }: { type: DeckType; index: number }) {
     const { label, emblem } = decks[type];
@@ -61,6 +63,38 @@ function CardBack({ type, index }: { type: DeckType; index: number }) {
                 {label}
             </Typography>
         </Box>
+    );
+}
+
+export function CardFlight({ origin, onLand }: { origin: BoxOrigin; onLand: () => void }) {
+    const row = useRef<HTMLDivElement>(null);
+    const remaining = useRef(deckTypes.length);
+
+    useLayoutEffect(() => {
+        // Checking a set can add settings and move the decks. Measure the new layout before paint.
+        const slots = Array.from(row.current!.children, element => {
+            const { left, top, width, height } = element.getBoundingClientRect();
+            return { style: (element as HTMLElement).style, x: origin.x - left - width / 2, y: origin.y - top - height / 2 };
+        });
+        // Send the farthest card first so the others don't cross over it.
+        slots.sort((a, b) => Math.abs(b.x) - Math.abs(a.x));
+        slots.forEach(({ style, x, y }, order) => {
+            style.setProperty("--order", String(order));
+            style.setProperty("--from-x", `${x}px`);
+            style.setProperty("--from-y", `${y}px`);
+        });
+    }, [origin]);
+
+    return (
+        <div ref={row} aria-hidden="true" className={styles.flight} onAnimationEnd={() => {
+            if (--remaining.current === 0) onLand();
+        }}>
+            {deckTypes.map((type, index) => (
+                <span key={type}>
+                    <CardBack type={type} index={index} />
+                </span>
+            ))}
+        </div>
     );
 }
 
