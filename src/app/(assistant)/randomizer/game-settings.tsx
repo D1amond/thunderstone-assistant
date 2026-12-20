@@ -7,6 +7,33 @@ import {
     baseSet, expansionOptions, methods, soloDifficulties, supportsMethod, type Pool, type Releases, type Settings,
 } from "./setup";
 
+const meepleColors = ["#9c3125", "#2e4b57", "#b27a27", "#386348", "#704566"];
+
+const meeplePositions = [
+    [[6, 6]],
+    [[0, 6], [12, 6]],
+    [[6, 0], [0, 12], [12, 12]],
+    [[0, 0], [12, 0], [0, 12], [12, 12]],
+    [[3, 0], [15, 0], [-3, 12], [9, 12], [21, 12]],
+];
+
+function PlayerCountIcon({ count }: { count: number }) {
+    return (
+        <SvgIcon viewBox="-6 0 36 24" sx={{
+            width: 32, height: 18, mr: 0.5,
+            ".Mui-selected & path": {
+                stroke: "#fff", strokeWidth: 1.5, strokeLinejoin: "round", paintOrder: "stroke fill",
+            },
+        }}>
+            {meeplePositions[count - 1].map(([x, y], index) => (
+                <path key={`${x}-${y}`} transform={`translate(${x} ${y})`}
+                    fill={meepleColors[index]}
+                    d="M4 4a2.25 2.25 0 1 1 4 0l3.5 2v1.5H9l2 4H7.5L6 9l-1.5 2.5H1l2-4H.5V6Z" />
+            ))}
+        </SvgIcon>
+    );
+}
+
 export default function GameSettings({ pool, options, change, reset, releases }: {
     pool: Pool;
     options: Settings;
@@ -55,6 +82,7 @@ export default function GameSettings({ pool, options, change, reset, releases }:
                         {[1, 2, 3, 4, 5].map(count => (
                             <ToggleButton key={count} value={count} disabled={starter && count === 1}
                                 aria-label={count === 1 ? "1 player, solo" : `${count} players`}>
+                                <PlayerCountIcon count={count} />
                                 {count}
                             </ToggleButton>
                         ))}
