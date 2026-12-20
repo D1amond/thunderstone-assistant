@@ -112,6 +112,64 @@ test("standard draws respect ownership, monster levels and village limits for ev
     }
 });
 
+test("locks keep their slots and reserve monster levels and village spaces before a redraw", t => {
+    // Draw in catalog order so unlocked cards and the effect of releasing locks are predictable.
+    t.mock.method(Math, "random", () => 0.99999);
+    const locks = {
+        heroes: [undefined, "Aird", undefined, "Whetmage"],
+        monsters: [undefined, undefined, "Ogre • Humanoid"],
+        village: [undefined, "Longsword", "Pike", "Snakehead Flail"],
+    };
+    const setup = randomize(pool, defaults, locks);
+    assert.deepEqual(setup.heroes, ["Bhoidwood", "Aird", "Caliginite", "Whetmage"]);
+    assert.deepEqual(setup.monsters, ["Djinni • Efreet", "Kobold • Humanoid", "Ogre • Humanoid"]);
+    assert.deepEqual(setup.village.filter(name => lookup(name).slot === "Weapon"), locks.village.slice(1));
+    assert.equal(new Set(setup.village).size, 8);
+
+    const unlocked = randomize(pool, defaults);
+    assert.ok(!unlocked.heroes.includes("Whetmage"));
+    assert.ok(!unlocked.monsters.includes("Ogre • Humanoid"));
+    assert.ok(!unlocked.village.includes("Pike"));
+});
+
+test("partial and full locks preserve valid selections across setup methods", () => {
+    for (const changes of [
+        { method: "Random Dungeon", unrestricted: true },
+        { method: "4-4-4", board: "Dungeon" },
+        { method: "Siege", players: 4 },
+        { players: 1, difficulty: "Nightmare", soloAdvice: true },
+        { sets: ["SS"] },
+    ]) {
+        const options = updateSettings(pool, defaults, { sets: allSets, ...changes });
+        const first = randomize(pool, options);
+        const groups = ["heroes", "monsters", "village"];
+        for (const full of [false, true]) {
+            const locks = Object.fromEntries(groups.map(group =>
+                [group, first[group].map((name, i) => full || i % 2 === 0 ? name : undefined)]));
+            const next = randomize(pool, options, locks);
+            for (const group of groups) {
+                assert.equal(next[group].length, first[group].length);
+                assert.equal(new Set(next[group]).size, first[group].length);
+                locks[group].forEach((name, i) => {
+                    if (name) assert.equal(next[group][i], name);
+                });
+            }
+            if (options.method === "Siege") assert.deepEqual(levels(next), [1, 1, 2, 2, 3, 3]);
+            if (options.difficulty === "Nightmare") assert.deepEqual([...new Set(levels(next))], [2, 3]);
+        }
+    }
+});
+
+test("locks cannot bypass eligibility or create duplicates", () => {
+    const solo = { ...defaults, players: 1, soloAdvice: true };
+    assert.throws(() => randomize(pool, solo, { heroes: ["Bhoidwood"] }), /Cannot keep/);
+    assert.throws(() => randomize(pool, defaults, { heroes: ["Aird", "Aird"] }), /Cannot keep/);
+    const monsters = ["Ogre • Humanoid", "Burnmarked • Fire"];
+    assert.throws(() => randomize(pool, defaults, { monsters }), /Cannot keep/);
+    const dungeon = randomize(pool, { ...defaults, method: "Random Dungeon" }, { monsters });
+    assert.deepEqual(dungeon.monsters.slice(0, 2), monsters);
+});
+
 test("Starter Set works alone and switches to the full board when a larger base is included", () => {
     const starter = updateSettings(pool, defaults, { sets: ["SS"], players: 1 });
     assert.equal(starter.players, 2);

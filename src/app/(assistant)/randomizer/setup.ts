@@ -47,6 +47,10 @@ export type Setup = {
     setting?: string;
 };
 
+// Positions refer to the draw order, before the dialog sorts monsters by level.
+type LockedSlots = readonly (string | undefined)[];
+export type CardLocks = Partial<Record<"heroes" | "monsters" | "village", LockedSlots>>;
+
 type Entry = { name: string; level?: number; class?: string[] | string; solo?: boolean; cards?: Entry[] };
 type Release = { abbr: string; contents: { type: string; families?: Entry[]; cards?: Entry[] }[] };
 
@@ -140,20 +144,32 @@ function shuffle(cards: Pool) {
     return deck;
 }
 
-function take(deck: Pool, count: number, label: string, accept: (card: Card) => boolean = () => true) {
-    const names: string[] = [];
-    for (const card of shuffle(deck)) {
-        if (!accept(card)) continue;
-        names.push(card.name);
-        if (names.length === count) return names;
+function take(deck: Pool, count: number, label: string, locked: LockedSlots = [],
+    accept: (card: Card) => boolean = () => true) {
+    // Reserve levels and village spaces before drawing any replacements.
+    const names = Array<string>(count).fill("");
+    for (const [index, name] of locked.entries()) {
+        if (!name) continue;
+        const card = deck.find(entry => entry.name === name);
+        if (!card || index >= count || names.includes(name) || !accept(card)) {
+            throw new Error(`Cannot keep ${name} in this setup.`);
+        }
+        names[index] = name;
     }
-    throw new Error(`Not enough eligible ${label} in the selected sets.`);
+    for (const card of shuffle(deck)) {
+        const slot = names.indexOf("");
+        if (slot === -1) break;
+        if (names.includes(card.name) || !accept(card)) continue;
+        names[slot] = card.name;
+    }
+    if (names.includes("")) throw new Error(`Not enough eligible ${label} in the selected sets.`);
+    return names;
 }
 
 // Thunderstone Advance: Rules of Play pp. 8–9. Basic supplies already occupy their slots.
-function drawVillage(cards: Pool, unrestricted: boolean) {
+function drawVillage(cards: Pool, unrestricted: boolean, locked?: LockedSlots) {
     const spaces: Record<string, number> = { Item: 2, Weapon: 3, Spell: 3, Villager: 3 };
-    return take(cards, 8, "village stacks", ({ slot }) => {
+    return take(cards, 8, "village stacks", locked, ({ slot }) => {
         if (unrestricted) return true;
         if (!slot || !spaces[slot]) return false;
         spaces[slot]--;
@@ -161,14 +177,14 @@ function drawVillage(cards: Pool, unrestricted: boolean) {
     });
 }
 
-function drawOpposition(cards: Pool, options: Settings) {
+function drawOpposition(cards: Pool, options: Settings, locked?: LockedSlots) {
     const siege = options.method === "Siege";
     const nightmare = options.players === 1 && options.difficulty === "Nightmare";
     const deck = cards.filter(card => (card.type === "Monsters" && (!nightmare || card.level === 2 || card.level === 3))
         || (card.type === "Treasure" && options.treasure === "Draw"));
     const counts = [0, 0, 0, 0];
     let treasure = options.treasure === "Draw" ? "" : options.treasure;
-    const monsters = take(deck, siege ? 6 : 3, "monster groups", card => {
+    const monsters = take(deck, siege ? 6 : 3, "monster groups", locked, card => {
         // Caverns of Bane p. 3 and Root of Corruption p. 4. Treasure never takes a monster slot.
         if (card.type === "Treasure") {
             treasure ||= card.name;
@@ -184,7 +200,7 @@ function drawOpposition(cards: Pool, options: Settings) {
     return { monsters, treasure };
 }
 
-export function randomize(pool: Pool, options: Settings): Setup {
+export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}): Setup {
     const { method, sets, board } = options;
     const base = baseSet(sets);
     if (!base) throw new Error("Select at least one base set.");
@@ -211,8 +227,9 @@ export function randomize(pool: Pool, options: Settings): Setup {
     if (method === "Epic Thunderstone") return { ...setup, heroes: [], village: [], monsters: [] };
     return {
         ...setup,
-        heroes: take(cards.filter(card => card.type === "Heroes"), 4, "heroes"),
-        village: drawVillage(cards.filter(card => card.type === "Village"), !siege && (base === "SS" || options.unrestricted)),
-        ...drawOpposition(cards, options),
+        heroes: take(cards.filter(card => card.type === "Heroes"), 4, "heroes", locks.heroes),
+        village: drawVillage(cards.filter(card => card.type === "Village"),
+            !siege && (base === "SS" || options.unrestricted), locks.village),
+        ...drawOpposition(cards, options, locks.monsters),
     };
 }

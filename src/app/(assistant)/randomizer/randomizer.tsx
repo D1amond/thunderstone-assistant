@@ -8,7 +8,7 @@ import GameSettings from "./game-settings";
 import type { SetAnimation } from "./set-choices";
 import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
-import { baseSet, defaults, randomize, updateSettings, type Pool, type Releases, type Setup } from "./setup";
+import { baseSet, defaults, randomize, updateSettings, type CardLocks, type Pool, type Releases, type Setup } from "./setup";
 import PageHeader from "../page-header";
 
 export default function Randomizer({ pool, releases }: { pool: Pool; releases: Releases }) {
@@ -34,10 +34,10 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
         return () => { active = false; };
     }, [pending]);
 
-    function draw(shuffle: boolean) {
+    function draw(shuffle: boolean, locks?: CardLocks) {
         if (pending) return;
         try {
-            const result = randomize(pool, options);
+            const result = randomize(pool, options, locks);
             if (shuffle) {
                 setFlights([]);
                 setPending(result);
@@ -105,7 +105,7 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
             </Box>
             {setup && (
                 <SetupDialog setup={setup} pool={pool} releases={releases} options={options}
-                    close={() => setSetup(undefined)} redraw={() => draw(false)} />
+                    close={() => setSetup(undefined)} redraw={locks => draw(false, locks)} />
             )}
         </>
     );

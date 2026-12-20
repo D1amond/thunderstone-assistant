@@ -1,19 +1,34 @@
+import { useState } from "react";
 import {
     Accordion, AccordionDetails, AccordionSummary, Box, Button, Dialog, DialogActions, DialogContent,
-    DialogTitle, Stack, SvgIcon, Typography,
+    DialogTitle, ListItemButton, Stack, SvgIcon, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
-import { baseSet, catalogName, type Pool, type Releases, type Settings, type Setup } from "./setup";
+import { baseSet, catalogName, type CardLocks, type Pool, type Releases, type Settings, type Setup } from "./setup";
 
-function CardList({ title, names, pool, color, showSet }: {
+function LockIcon({ locked }: { locked: boolean }) {
+    return (
+        <SvgIcon sx={{ fontSize: 18, color: locked ? "primary.main" : "text.secondary" }}>
+            <path d={locked ? "M8 10V7a4 4 0 0 1 8 0v3" : "M8 10V7a4 4 0 0 1 8 0"}
+                fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="2"
+                fill={locked ? "currentColor" : "none"} />
+            <path d="M12 14v3" stroke={locked ? "white" : "currentColor"} strokeWidth="2" strokeLinecap="round" />
+        </SvgIcon>
+    );
+}
+
+function CardList({ title, names, pool, color, showSet, locked, toggle }: {
     title: "Heroes" | "Monsters" | "Village";
     names: string[];
     pool: Pool;
     color: string;
     showSet: boolean;
+    locked?: readonly (string | undefined)[];
+    toggle?: (index: number) => void;
 }) {
-    const rows = names.map(name => ({
-        name,
+    const rows = names.map((name, index) => ({
+        name, index,
         card: pool.find(entry => entry.type === title && entry.name === catalogName(name)),
     }));
     if (title === "Monsters") {
@@ -28,15 +43,33 @@ function CardList({ title, names, pool, color, showSet }: {
                 {title}
             </Typography>
             <Stack component="ul" sx={{ listStyle: "none", "& li + li": { borderTop: "1px solid #e8ddcc" } }}>
-                {rows.map(({ name, card }) => {
+                {rows.map(({ name, card, index }) => {
                     const detail = card?.level ? `Lv. ${card.level}` : card?.type === "Village" ? card.slot : "";
-                    return (
-                        <Stack component="li" direction="row" key={name}
-                            sx={{ justifyContent: "space-between", alignItems: "baseline", gap: 1, px: 0.75, py: 0.875 }}>
-                            <Typography variant="body2">{name}</Typography>
+                    const pinned = !!locked?.[index];
+                    const label = (
+                        <>
+                            <Typography component="span" variant="body2" sx={{ flex: 1, fontWeight: pinned ? 600 : 400 }}>{name}</Typography>
                             <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
                                 {[detail, showSet && card?.set].filter(Boolean).join(" · ")}
                             </Typography>
+                        </>
+                    );
+                    return toggle ? (
+                        <li key={name}>
+                            <ListItemButton component="button" type="button" selected={pinned}
+                                aria-label={`Lock ${name}`} aria-pressed={pinned} onClick={() => toggle(index)}
+                                sx={{
+                                    width: "100%", minHeight: 42, gap: 0.75, px: 0.75, py: 0.75, borderRadius: 1,
+                                    "&.Mui-focusVisible": { outline: "2px solid", outlineColor: "primary.main", outlineOffset: -2 },
+                                }}>
+                                <LockIcon locked={pinned} />
+                                {label}
+                            </ListItemButton>
+                        </li>
+                    ) : (
+                        <Stack component="li" direction="row" key={name}
+                            sx={{ alignItems: "baseline", gap: 1, px: 0.75, py: 0.875 }}>
+                            {label}
                         </Stack>
                     );
                 })}
@@ -159,8 +192,23 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     releases: Releases;
     options: Settings;
     close: () => void;
-    redraw: () => void;
+    redraw: (locks: CardLocks) => void;
 }) {
+    const [locks, setLocks] = useState<CardLocks>({});
+    const lockCount = Object.values(locks).flat().filter(Boolean).length;
+
+    function listProps(group: keyof CardLocks) {
+        const names = setup[group];
+        function toggle(index: number) {
+            setLocks(current => {
+                const slots = [...(current[group] ?? [])];
+                slots[index] = slots[index] ? undefined : names[index];
+                return { ...current, [group]: slots };
+            });
+        }
+        return { names, locked: locks[group], toggle: setup.source ? undefined : toggle, pool: cards, showSet };
+    }
+
     // Fixed setups supply their own board, cards and extras. Only carry over the player count.
     const settings = setup.source
         ? { ...options, method: "Standard" as const, difficulty: "Solo Play" as const, soloAdvice: false }
@@ -206,10 +254,21 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                         ))}
                     </Stack>
                     {!epic && (
-                        <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.1fr 1.2fr" } }}>
-                            <CardList title="Heroes" names={setup.heroes} color="cardFrames.hero" pool={cards} showSet={showSet} />
-                            <CardList title="Monsters" names={setup.monsters} color="cardFrames.monster" pool={cards} showSet={showSet} />
-                            <CardList title="Village" names={setup.village} color="cardFrames.village" pool={cards} showSet={showSet} />
+                        <Box>
+                            {!setup.source && (
+                                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", minHeight: 32, mb: 1 }}>
+                                    <Typography variant="body2" color="text.secondary" aria-live="polite">
+                                        {lockCount ? `${lockCount} ${lockCount === 1 ? "card" : "cards"} locked`
+                                            : "Select cards to keep them when you randomize again."}
+                                    </Typography>
+                                    {lockCount > 0 && <Button size="small" onClick={() => setLocks({})}>Unlock all</Button>}
+                                </Stack>
+                            )}
+                            <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "0.85fr 1.1fr 1.2fr" } }}>
+                                <CardList title="Heroes" color="cardFrames.hero" {...listProps("heroes")} />
+                                <CardList title="Monsters" color="cardFrames.monster" {...listProps("monsters")} />
+                                <CardList title="Village" color="cardFrames.village" {...listProps("village")} />
+                            </Box>
                         </Box>
                     )}
                     <TableSetup setup={setup} settings={settings} cards={cards} />
@@ -217,7 +276,11 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
             </DialogContent>
             <DialogActions sx={{ px: 3, pb: 2 }}>
                 <Button onClick={close}>Close</Button>
-                {!setup.source && <Button variant="contained" onClick={redraw}>{epic ? "Redraw Bearer" : "Randomize again"}</Button>}
+                {!setup.source && (
+                    <Button variant="contained" onClick={() => redraw(locks)}>
+                        {epic ? "Redraw Bearer" : "Randomize again"}
+                    </Button>
+                )}
             </DialogActions>
         </Dialog>
     );
