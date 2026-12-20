@@ -28,6 +28,12 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
     onChange: (checked: boolean) => void;
 }) {
     const art = boxArt[abbr];
+    const highlighted = {
+        bgcolor: "cardFrames.hero", color: "background.paper", borderColor: "warning.main",
+        "& .MuiCheckbox-root:not(.Mui-checked)": { color: "background.paper" },
+        "& .MuiFormControlLabel-label": { textShadow: "0 1px 3px #000" },
+        "&::before": { opacity: 1, filter: "grayscale(0)", scale: "1" },
+    };
     return (
         <FormControlLabel
             label={label}
@@ -35,30 +41,32 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
                 <Checkbox size="small" checked={checked} onChange={(_, value) => onChange(value)}
                     sx={{ p: 0.75, "&.Mui-checked": { color: "warning.light" } }} />
             }
-            sx={theme => ({
+            sx={{
                 position: "relative", isolation: "isolate", overflow: "hidden",
                 m: 0, pl: 0.5, pr: 1, py: 0.75, minHeight: 64, borderRadius: 1.5,
-                border: "1px solid", borderColor: checked ? "warning.main" : "divider",
-                bgcolor: checked ? "cardFrames.hero" : "background.paper",
-                color: checked ? "background.paper" : "text.primary",
+                border: "1px solid", borderColor: "divider",
+                bgcolor: "background.paper", color: "text.primary",
                 "& .MuiFormControlLabel-label": {
                     fontFamily: cardFont.style.fontFamily, fontWeight: 600, lineHeight: 1.1,
                     fontSize: "clamp(16px, 2.7cqi, 19px)", textWrap: "balance", maxWidth: "54%",
-                    textShadow: checked ? "0 1px 3px #000" : "none",
                 },
-                "&::before": checked && art ? {
+                "&::before": art ? {
                     content: '""', position: "absolute", zIndex: -1, top: 0, left: art.centerX ?? "81%",
                     width: "114%", minWidth: 180, aspectRatio: art.image.width / art.image.height,
-                    transform: `translate(-50%, -${art.cropTop}%)`,
-                    backgroundImage: `linear-gradient(90deg, ${theme.palette.cardFrames.hero}, #111823d9 30%, transparent 60%), url("${art.image.src}")`,
-                    backgroundSize: "cover",
+                    translate: `-50% -${art.cropTop}%`, transformOrigin: `50% ${art.cropTop}%`,
+                    backgroundImage: `url("${art.image.src}")`, backgroundSize: "cover",
+                    maskImage: "linear-gradient(90deg, transparent, #0002 30%, black 60%)",
+                    opacity: 0.44, filter: "grayscale(1)", scale: "0.82",
+                    "@media (prefers-reduced-motion: no-preference)": {
+                        transition: "scale 300ms ease-out, opacity 200ms ease, filter 200ms ease",
+                    },
                 } : {},
-                "&:hover": {
-                    borderColor: "warning.main", boxShadow: "0 2px 5px #4d2f1426",
-                    bgcolor: checked ? "cardFrames.hero" : "background.default",
+                "&:has(:checked), &:has(.Mui-focusVisible)": highlighted,
+                "@media (hover: hover)": {
+                    "&:hover": { ...highlighted, boxShadow: "0 2px 5px #4d2f1426" },
                 },
                 "&:has(.Mui-focusVisible)": { outline: "3px solid", outlineColor: "secondary.main", outlineOffset: 2 },
-            })}
+            }}
         />
     );
 }
