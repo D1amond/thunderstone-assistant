@@ -26,7 +26,7 @@
     border-radius: 7% / 5%;
 }
 
-.flight .card {
+.deal .card {
     --side: calc(var(--index) - 1);
     box-shadow: 0 2px #ae9272, 0 4px #271e1b, 0 12px 18px #331a1459;
     animation: deal 780ms cubic-bezier(.4, 0, .24, 1) calc(var(--order) * 55ms) both;
@@ -49,6 +49,52 @@
     }
     94% { transform: translateY(1%) scale(.99); }
     to { transform: none; }
+}
+
+.discard {
+    --drift: clamp(0px, 24vw - 158px, 90%);
+    --throw-x: 0%;
+    --throw-y: -141%;
+    --spin: -9deg;
+    animation: toss 1120ms linear 55ms both;
+}
+
+.discard:first-child {
+    --throw-x: calc(-1 * var(--drift));
+    --throw-y: -112%;
+    --spin: -32deg;
+    animation-delay: 0ms;
+}
+
+.discard:last-child {
+    --throw-x: var(--drift);
+    --throw-y: -117%;
+    --spin: 35deg;
+    animation-delay: 110ms;
+}
+
+.discard .card {
+    clip-path: var(--paper, none);
+    box-shadow: 0 2px #ae9272, 0 8px 12px #331a1459;
+}
+
+@keyframes toss {
+    from {
+        translate: 0 0;
+        transform: perspective(600px) rotate(0deg) rotateX(0deg) scale(1);
+        animation-timing-function: cubic-bezier(.2, .65, .4, 1);
+    }
+    44% {
+        translate: calc(var(--throw-x) * .7) var(--throw-y);
+        transform: perspective(600px) rotate(calc(var(--spin) * .56)) rotateX(20deg) scale(.82);
+        animation-timing-function: ease-in;
+    }
+    85% { opacity: 1; }
+    to {
+        translate: var(--throw-x) -68%;
+        transform: perspective(600px) rotate(var(--spin)) rotateX(-20deg) scale(.66);
+        opacity: 0;
+    }
 }
 
 .shuffle {

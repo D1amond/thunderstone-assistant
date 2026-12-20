@@ -5,7 +5,7 @@ import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder, { CardFlight, deckTypes } from "./deck-placeholder";
 import GameSettings from "./game-settings";
-import type { BoxOrigin } from "./set-choices";
+import type { SetAnimation } from "./set-choices";
 import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
 import { baseSet, defaults, randomize, updateSettings, type Pool, type Releases, type Setup } from "./setup";
@@ -13,7 +13,7 @@ import PageHeader from "../page-header";
 
 export default function Randomizer({ pool, releases }: { pool: Pool; releases: Releases }) {
     const [options, setOptions] = useState(defaults);
-    const [flights, setFlights] = useState<BoxOrigin[]>([]);
+    const [flights, setFlights] = useState<SetAnimation[]>([]);
     const [setup, setSetup] = useState<Setup>();
     const [error, setError] = useState("");
 
@@ -34,12 +34,12 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
                 display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 2.15fr) minmax(320px, 1fr)" },
             }}>
                 <GameSettings pool={pool} options={options} releases={releases}
-                    change={(values, origin) => {
+                    change={(values, animation) => {
                         setOptions(updateSettings(pool, options, values));
                         setError("");
-                        const { sets } = values;
-                        if (origin) setFlights(current => [...current, origin]);
-                        else if (sets) setFlights(current => current.filter(flight => sets.includes(flight.set)));
+                        if (animation) {
+                            setFlights(current => [...current.filter(item => item.set !== animation.set), animation]);
+                        } else if (values.sets) setFlights([]);
                     }}
                     reset={() => { setOptions(defaults); setFlights([]); setError(""); }} />
                 <SetupBrowser open={setSetup} releases={releases} />
@@ -52,8 +52,8 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
                     }}>
                         {deckTypes.map(type => <DeckPlaceholder key={type} type={type} />)}
                         {flights.map(flight => (
-                            <CardFlight key={flight.set} origin={flight}
-                                onLand={() => setFlights(current => current.filter(item => item !== flight))} />
+                            <CardFlight key={`${flight.set}-${flight.kind}`} flight={flight}
+                                onFinish={() => setFlights(current => current.filter(item => item !== flight))} />
                         ))}
                     </Box>
                     <Button variant="contained" type="submit" disabled={!baseSet(options.sets)}

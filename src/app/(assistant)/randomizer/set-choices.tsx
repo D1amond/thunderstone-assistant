@@ -21,16 +21,28 @@ const boxArt: Record<string, { image: StaticImageData; cropTop: number; centerX?
     ItA: { image: abyss, cropTop: 30 },
 };
 
-export type BoxOrigin = { set: string; x: number; y: number };
+export type SetAnimation =
+    | { set: string; kind: "deal"; x: number; y: number }
+    | { set: string; kind: "discard" };
 
 function SetCheckbox({ abbr, label, checked, onChange }: {
     abbr: string;
     label: string;
     checked: boolean;
-    onChange: (checked: boolean, origin?: BoxOrigin) => void;
+    onChange: (checked: boolean, animation?: SetAnimation) => void;
 }) {
     const art = boxArt[abbr];
     const centerX = art?.centerX ?? 81;
+
+    function animationFor(input: HTMLInputElement): SetAnimation | undefined {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!input.checked) return { set: abbr, kind: "discard" };
+        const box = input.labels?.[0];
+        if (!box) return;
+        const { left, top, width, height } = box.getBoundingClientRect();
+        return { set: abbr, kind: "deal", x: left + width * centerX / 100, y: top + height / 2 };
+    }
+
     const highlighted = {
         bgcolor: "cardFrames.hero", color: "background.paper", borderColor: "warning.main",
         "& .MuiCheckbox-root:not(.Mui-checked)": { color: "background.paper" },
@@ -41,15 +53,8 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
         <FormControlLabel
             label={label}
             control={
-                <Checkbox size="small" checked={checked} onChange={(event, value) => {
-                    const box = event.target.labels?.[0];
-                    if (!value || !box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                        onChange(value);
-                        return;
-                    }
-                    const { left, top, width, height } = box.getBoundingClientRect();
-                    onChange(true, { set: abbr, x: left + width * centerX / 100, y: top + height / 2 });
-                }}
+                <Checkbox size="small" checked={checked}
+                    onChange={({ target }) => onChange(target.checked, animationFor(target))}
                     sx={{ p: 0.75, "&.Mui-checked": { color: "warning.light" } }} />
             }
             sx={{
@@ -85,7 +90,7 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
 export default function SetChoices({ releases, sets, onChange }: {
     releases: Releases;
     sets: string[];
-    onChange: (sets: string[], origin?: BoxOrigin) => void;
+    onChange: (sets: string[], animation?: SetAnimation) => void;
 }) {
     const base = baseSet(sets);
     const groups = [
@@ -109,8 +114,8 @@ export default function SetChoices({ releases, sets, onChange }: {
                     }}>
                         {values.map(abbr => (
                             <SetCheckbox key={abbr} abbr={abbr} label={releases[abbr]} checked={sets.includes(abbr)}
-                                onChange={(checked, origin) => onChange(checked
-                                    ? [...sets, abbr] : sets.filter(set => set !== abbr), origin)} />
+                                onChange={(checked, animation) => onChange(checked
+                                    ? [...sets, abbr] : sets.filter(set => set !== abbr), animation)} />
                         ))}
                     </FormGroup>
                 </Box>
