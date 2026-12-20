@@ -4,7 +4,7 @@ import catalog from "../public/cards.json" with { type: "json" };
 import scenarios from "../public/game-setups.json" with { type: "json" };
 import { challenges } from "../src/app/(assistant)/randomizer/challenges.ts";
 import {
-    baseSet, buildPool, catalogName, defaults, expansionOptions, randomize, updateSettings,
+    baseSet, buildPool, catalogName, defaults, expansionOptions, prepareReroll, randomize, updateSettings,
 } from "../src/app/(assistant)/randomizer/setup.ts";
 
 const pool = buildPool(catalog);
@@ -168,6 +168,68 @@ test("locks cannot bypass eligibility or create duplicates", () => {
     assert.throws(() => randomize(pool, defaults, { monsters }), /Cannot keep/);
     const dungeon = randomize(pool, { ...defaults, method: "Random Dungeon" }, { monsters });
     assert.deepEqual(dungeon.monsters.slice(0, 2), monsters);
+});
+
+test("each individual reroll changes only the requested slot and keeps the setup valid", () => {
+    for (const changes of [
+        { sets: ["ToR"] },
+        { method: "4-4-4", board: "Dungeon" },
+        { method: "Siege", players: 3 },
+        { players: 1, difficulty: "Nightmare", soloAdvice: true },
+        { method: "Random Dungeon", players: 1, difficulty: "Nightmare" },
+    ]) {
+        const options = updateSettings(pool, defaults, { sets: allSets, ...changes });
+        const setup = randomize(pool, options);
+        const original = structuredClone(setup);
+        for (const group of ["heroes", "monsters", "village"]) {
+            for (const [index, name] of setup[group].entries()) {
+                const next = prepareReroll(pool, options, setup, group, index)();
+                const replacement = next[group][index];
+                assert.notEqual(replacement, name);
+                assert.ok(!original[group].includes(replacement));
+                assert.ok(options.sets.includes(lookup(replacement).set));
+                if (options.soloAdvice) assert.notEqual(lookup(replacement).solo, false);
+                assert.deepEqual(next, { ...original, [group]: original[group].with(index, replacement) });
+                const slots = { Item: 2, Spell: 3, Villager: 3, Weapon: 3 };
+                for (const stack of next.village) assert.ok(--slots[lookup(stack).slot] >= 0);
+                if (options.method === "Siege") assert.deepEqual(levels(next), [1, 1, 2, 2, 3, 3]);
+                else if (options.method === "Random Dungeon") assert.ok(levels(next).every(level => level > 1));
+                else if (options.difficulty === "Nightmare") assert.deepEqual([...new Set(levels(next))], [2, 3]);
+                else assert.deepEqual(levels(next), [1, 2, 3]);
+            }
+        }
+        assert.deepEqual(setup, original);
+    }
+});
+
+test("rerolling a random extra preserves the other extras and excludes the Guardian", t => {
+    t.mock.method(Math, "random", () => 0);
+    const options = updateSettings(pool, defaults, { sets: allSets, setting: "Random", guardian: "Belac" });
+    const setup = { ...randomize(pool, options), treasure: "Treasures of Caligin" };
+    for (const group of ["bearer", "treasure", "setting"]) {
+        const next = prepareReroll(pool, options, setup, group)();
+        assert.notEqual(next[group], setup[group]);
+        assert.equal(lookup(next[group]).type, lookup(setup[group]).type);
+        assert.notEqual(next.bearer, setup.guardian);
+        assert.deepEqual(next, { ...setup, [group]: next[group] });
+    }
+    const next = prepareReroll(pool, options, setup, "monsters", 1)();
+    assert.equal(next.treasure, setup.treasure);
+    const fixed = { ...options, treasure: setup.treasure, setting: setup.setting };
+    assert.equal(prepareReroll(pool, fixed, setup, "treasure"), undefined);
+    assert.equal(prepareReroll(pool, fixed, setup, "setting"), undefined);
+});
+
+test("fixed scenarios and exhausted pools have no reroll action", () => {
+    for (const preset of [...scenarios, ...challenges]) {
+        assert.equal(prepareReroll(pool, defaults, preset, "heroes", 1), undefined);
+    }
+    const options = updateSettings(pool, defaults, { sets: ["SS"] });
+    const setup = randomize(pool, options);
+    assert.equal(prepareReroll(pool, options, setup, "bearer"), undefined);
+    assert.equal(prepareReroll(pool, options, setup, "monsters", 2), undefined);
+    const next = prepareReroll(pool, options, setup, "heroes", 3)();
+    assert.ok(!setup.heroes.includes(next.heroes[3]));
 });
 
 test("Starter Set works alone and switches to the full board when a larger base is included", () => {

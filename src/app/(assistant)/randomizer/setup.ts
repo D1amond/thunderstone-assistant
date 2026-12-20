@@ -145,59 +145,104 @@ function shuffle(cards: Pool) {
 }
 
 function take(deck: Pool, count: number, label: string, locked: LockedSlots = [],
-    accept: (card: Card) => boolean = () => true) {
+    accept: (card: Card, chosen: Pool) => boolean = () => true) {
     // Reserve levels and village spaces before drawing any replacements.
     const names = Array<string>(count).fill("");
+    const chosen: Pool = [];
+    function place(card: Card, index: number) {
+        if (names.includes(card.name) || !accept(card, chosen)) return false;
+        names[index] = card.name;
+        chosen.push(card);
+        return true;
+    }
     for (const [index, name] of locked.entries()) {
         if (!name) continue;
         const card = deck.find(entry => entry.name === name);
-        if (!card || index >= count || names.includes(name) || !accept(card)) {
+        if (!card || index >= count || !place(card, index)) {
             throw new Error(`Cannot keep ${name} in this setup.`);
         }
-        names[index] = name;
     }
     for (const card of shuffle(deck)) {
         const slot = names.indexOf("");
         if (slot === -1) break;
-        if (names.includes(card.name) || !accept(card)) continue;
-        names[slot] = card.name;
+        place(card, slot);
     }
     if (names.includes("")) throw new Error(`Not enough eligible ${label} in the selected sets.`);
     return names;
 }
 
+function eligibleCards(pool: Pool, options: Settings) {
+    const nightmare = options.players === 1 && options.difficulty === "Nightmare";
+    return pool.filter(card => options.sets.includes(card.set) &&
+        !(options.players === 1 && options.soloAdvice && card.solo === false) &&
+        !(nightmare && card.type === "Monsters" && card.level !== 2 && card.level !== 3));
+}
+
 // Thunderstone Advance: Rules of Play pp. 8–9. Basic supplies already occupy their slots.
-function drawVillage(cards: Pool, unrestricted: boolean, locked?: LockedSlots) {
-    const spaces: Record<string, number> = { Item: 2, Weapon: 3, Spell: 3, Villager: 3 };
-    return take(cards, 8, "village stacks", locked, ({ slot }) => {
-        if (unrestricted) return true;
-        if (!slot || !spaces[slot]) return false;
-        spaces[slot]--;
-        return true;
-    });
+const villageSpaces: Record<string, number> = { Item: 2, Weapon: 3, Spell: 3, Villager: 3 };
+
+function fits(card: Card, chosen: Pool, options: Settings) {
+    const siege = options.method === "Siege";
+    if (card.type === "Village") {
+        if (!siege && (baseSet(options.sets) === "SS" || options.unrestricted)) return true;
+        return !!card.slot && chosen.filter(other => other.slot === card.slot).length < villageSpaces[card.slot];
+    }
+    if (card.type === "Monsters" && options.method !== "Random Dungeon") {
+        // Rules of Play p. 38 doesn't specify a Nightmare split. Keep three groups with both levels.
+        const nightmare = options.players === 1 && options.difficulty === "Nightmare";
+        const limit = siege || nightmare ? 2 : 1;
+        return !!card.level && card.level <= 3 && chosen.filter(other => other.level === card.level).length < limit;
+    }
+    return true;
 }
 
 function drawOpposition(cards: Pool, options: Settings, locked?: LockedSlots) {
     const siege = options.method === "Siege";
-    const nightmare = options.players === 1 && options.difficulty === "Nightmare";
-    const deck = cards.filter(card => (card.type === "Monsters" && (!nightmare || card.level === 2 || card.level === 3))
+    const deck = cards.filter(card => card.type === "Monsters"
         || (card.type === "Treasure" && options.treasure === "Draw"));
-    const counts = [0, 0, 0, 0];
     let treasure = options.treasure === "Draw" ? "" : options.treasure;
-    const monsters = take(deck, siege ? 6 : 3, "monster groups", locked, card => {
+    const monsters = take(deck, siege ? 6 : 3, "monster groups", locked, (card, chosen) => {
         // Caverns of Bane p. 3 and Root of Corruption p. 4. Treasure never takes a monster slot.
         if (card.type === "Treasure") {
             treasure ||= card.name;
             return false;
         }
-        if (options.method === "Random Dungeon") return true;
-        // Rules of Play p. 38 doesn't specify a Nightmare split. Keep three groups with both levels.
-        const limit = siege || nightmare ? 2 : 1;
-        if (!card.level || card.level > 3 || counts[card.level] >= limit) return false;
-        counts[card.level]++;
-        return true;
+        return fits(card, chosen, options);
     });
     return { monsters, treasure };
+}
+
+const rerollTypes = {
+    heroes: "Heroes", monsters: "Monsters", village: "Village",
+    bearer: "Thunderstone", treasure: "Treasure", setting: "Setting",
+};
+export type RerollGroup = keyof typeof rerollTypes;
+
+// Find alternatives while rendering so unavailable actions can be disabled.
+// Only sample one when the player actually requests a reroll.
+export function prepareReroll(pool: Pool, options: Settings, setup: Setup,
+    group: RerollGroup, index = 0): (() => Setup) | undefined {
+    if (setup.source || (group === "treasure" && options.treasure !== "Draw") ||
+        (group === "setting" && options.setting !== "Random")) return;
+
+    const value = setup[group];
+    const names = Array.isArray(value) ? value : [value];
+    const current = names[index];
+    if (!current) return;
+
+    const deck = eligibleCards(pool, options).filter(card => card.type === rerollTypes[group]);
+    const kept = deck.filter(card => card.name !== current && names.includes(card.name));
+    const choices = deck.filter(card => !names.includes(card.name) &&
+        !(group === "bearer" && card.name === setup.guardian) && fits(card, kept, options));
+    if (!choices.length) return;
+
+    return () => {
+        const replacement = choices[Math.floor(Math.random() * choices.length)].name;
+        const updated = Array.isArray(value)
+            ? value.map((name, i) => i === index ? replacement : name)
+            : replacement;
+        return { ...setup, [group]: updated };
+    };
 }
 
 export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}): Setup {
@@ -207,8 +252,7 @@ export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}):
     if (!supportsMethod(method, options) || options.players < (base === "SS" ? 2 : 1) || options.players > 5) {
         throw new Error("Check the player count and sets for this setup method.");
     }
-    const cards = pool.filter(card => sets.includes(card.set) &&
-        !(options.players === 1 && options.soloAdvice && card.solo === false));
+    const cards = eligibleCards(pool, options);
     const siege = method === "Siege";
     const guardian = options.guardian || (siege ? "Archdruid" : "");
     const { settings, treasures, guardians } = expansionOptions(pool, options);
@@ -228,8 +272,8 @@ export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}):
     return {
         ...setup,
         heroes: take(cards.filter(card => card.type === "Heroes"), 4, "heroes", locks.heroes),
-        village: drawVillage(cards.filter(card => card.type === "Village"),
-            !siege && (base === "SS" || options.unrestricted), locks.village),
+        village: take(cards.filter(card => card.type === "Village"), 8, "village stacks", locks.village,
+            (card, chosen) => fits(card, chosen, options)),
         ...drawOpposition(cards, options, locks.monsters),
     };
 }

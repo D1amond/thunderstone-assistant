@@ -7,6 +7,7 @@ Prepare a game of **Thunderstone Advance** with the cards you own. Generate a ra
 - **First game.** On the home page, choose *First Game Setup* from the *Towers of Ruin* scenarios. Follow the displayed instructions to prepare the table.
 - **Random setup.** Choose one or more base sets from *Towers of Ruin*, *Worlds Collide*, *Numenera* and *Starter Set*. Add any of *Caverns of Bane*, *Root of Corruption* and *Into the Abyss*. Choose the player count, board and setup method, then select **Randomize**. For mixed collections, the setup sheet shows each card's set and uses the first selected base in the order listed here for the board and basic supplies.
 - **Lock cards.** In a random setup, select any hero, monster group or village card to keep it across draws. Choose **Randomize again** to redraw the rest. Select a locked card to release it, or choose **Unlock all**. Closing the dialog clears all locks.
+- **Reroll one card.** Select the circular arrow beside a random draw to replace just that card. The arrow is disabled for locked cards and when no other eligible card fits. Manually chosen extras and fixed scenarios stay as selected.
 - **Card lookup.** Open **Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards.
 
 ## Run locally
