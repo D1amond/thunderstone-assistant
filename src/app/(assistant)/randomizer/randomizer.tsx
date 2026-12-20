@@ -8,11 +8,12 @@ import GameSettings from "./game-settings";
 import type { SetAnimation } from "./set-choices";
 import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
-import { baseSet, defaults, randomize, updateSettings, type CardLocks, type Pool, type Releases, type Setup } from "./setup";
+import { baseSet, randomize, type CardLocks, type Setup } from "./setup";
 import PageHeader from "../page-header";
+import { usePreferences } from "../preferences";
 
-export default function Randomizer({ pool, releases }: { pool: Pool; releases: Releases }) {
-    const [options, setOptions] = useState(defaults);
+export default function Randomizer() {
+    const { pool, releases, options, owned, changeOptions, resetOptions } = usePreferences();
     const [flights, setFlights] = useState<SetAnimation[]>([]);
     const decks = useRef<HTMLDivElement>(null);
     const [pending, setPending] = useState<Setup>();
@@ -55,16 +56,16 @@ export default function Randomizer({ pool, releases }: { pool: Pool; releases: R
             <Box component="form" onSubmit={event => { event.preventDefault(); draw(!epic); }} sx={{
                 display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 2.15fr) minmax(320px, 1fr)" },
             }}>
-                <GameSettings pool={pool} options={options} releases={releases}
+                <GameSettings pool={pool} options={options} releases={releases} owned={owned}
                     change={(values, animation) => {
                         setPending(undefined);
-                        setOptions(updateSettings(pool, options, values));
+                        changeOptions(values);
                         setError("");
                         if (animation) {
                             setFlights(current => [...current.filter(item => item.set !== animation.set), animation]);
                         } else if (values.sets) setFlights([]);
                     }}
-                    reset={() => { setPending(undefined); setOptions(defaults); setFlights([]); setError(""); }} />
+                    reset={() => { setPending(undefined); resetOptions(); setFlights([]); setError(""); }} />
                 <SetupBrowser open={preset => { setPending(undefined); setSetup(preset); }} releases={releases} />
                 <Stack sx={{
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },

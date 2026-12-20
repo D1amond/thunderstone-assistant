@@ -25,10 +25,11 @@ export type SetAnimation =
     | { set: string; kind: "deal"; x: number; y: number }
     | { set: string; kind: "discard" };
 
-function SetCheckbox({ abbr, label, checked, onChange }: {
+function SetCheckbox({ abbr, label, checked, collection, onChange }: {
     abbr: string;
     label: string;
     checked: boolean;
+    collection: boolean;
     onChange: (checked: boolean, animation?: SetAnimation) => void;
 }) {
     const art = boxArt[abbr];
@@ -54,17 +55,18 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
             label={label}
             control={
                 <Checkbox size="small" checked={checked}
-                    onChange={({ target }) => onChange(target.checked, animationFor(target))}
+                    onChange={({ target }) => onChange(target.checked, collection ? undefined : animationFor(target))}
                     sx={{ p: 0.75, "&.Mui-checked": { color: "warning.light" } }} />
             }
             sx={{
                 position: "relative", isolation: "isolate", overflow: "hidden",
-                m: 0, pl: 0.5, pr: 1, py: 0.75, minHeight: 64, borderRadius: 1.5,
+                m: 0, pl: 0.5, pr: 1, py: 0.75, minHeight: collection ? "clamp(80px, 10cqi, 136px)" : 64, borderRadius: 1.5,
                 border: "1px solid", borderColor: "divider",
                 bgcolor: "background.paper", color: "text.primary",
                 "& .MuiFormControlLabel-label": {
                     fontFamily: cardFont.style.fontFamily, fontWeight: 600, lineHeight: 1.1,
-                    fontSize: "clamp(16px, 2.7cqi, 19px)", textWrap: "balance", maxWidth: "54%",
+                    fontSize: collection ? "clamp(16px, 2cqi, 24px)" : "clamp(16px, 2.7cqi, 19px)",
+                    textWrap: "balance", maxWidth: "54%",
                 },
                 "&::before": art ? {
                     content: '""', position: "absolute", zIndex: -1, top: 0, left: `${centerX}%`,
@@ -87,9 +89,10 @@ function SetCheckbox({ abbr, label, checked, onChange }: {
     );
 }
 
-export default function SetChoices({ releases, sets, onChange }: {
+export default function SetChoices({ releases, sets, onChange, collection = false }: {
     releases: Releases;
     sets: string[];
+    collection?: boolean;
     onChange: (sets: string[], animation?: SetAnimation) => void;
 }) {
     const base = baseSet(sets);
@@ -101,7 +104,10 @@ export default function SetChoices({ releases, sets, onChange }: {
         <Box sx={{ gridColumn: "1 / -1", containerType: "inline-size", display: "grid", gap: 1.5 }}>
             {groups.map(({ label, values }) => (
                 <Box key={label}>
-                    <FormLabel component="div">{label}</FormLabel>
+                    <FormLabel component="div">
+                        {label}
+                        {collection && ` · ${values.filter(id => sets.includes(id)).length} of ${values.length}`}
+                    </FormLabel>
                     <FormGroup aria-label={label} role="group" sx={{
                         display: "grid", gap: 1, gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                         "@container (width < 280px)": { gridTemplateColumns: "1fr" },
@@ -113,20 +119,20 @@ export default function SetChoices({ releases, sets, onChange }: {
                         },
                     }}>
                         {values.map(abbr => (
-                            <SetCheckbox key={abbr} abbr={abbr} label={releases[abbr]} checked={sets.includes(abbr)}
+                            <SetCheckbox key={abbr} abbr={abbr} label={releases[abbr]} checked={sets.includes(abbr)} collection={collection}
                                 onChange={(checked, animation) => onChange(checked
                                     ? [...sets, abbr] : sets.filter(set => set !== abbr), animation)} />
                         ))}
                     </FormGroup>
                 </Box>
             ))}
-            {!base ? (
+            {!collection && (!base ? (
                 <Typography role="status" variant="body2" color="error">Select at least one base set to randomize.</Typography>
             ) : baseSets.some(abbr => abbr !== base && sets.includes(abbr)) && (
                 <Typography variant="body2" color="text.secondary">
                     Use the board and basic supplies from {releases[base]}.
                 </Typography>
-            )}
+            ))}
         </Box>
     );
 }

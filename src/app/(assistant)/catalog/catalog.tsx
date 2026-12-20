@@ -10,6 +10,7 @@ import {
     Stack, SvgIcon, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import PageHeader from "../page-header";
+import { usePreferences } from "../preferences";
 
 interface Card {
     name: string;
@@ -67,7 +68,7 @@ function catalogueEntry(members: CatalogCard[], family: string) {
     const first = members[0];
     return {
         id: family ? `family-${first.id}` : first.id,
-        name: family || first.name, family, type: first.type, set: first.set, members,
+        name: family || first.name, family, type: first.type, set: first.set, abbr: first.abbr, members,
         cost: Math.min(...members.map(card => card.cost ?? Infinity)),
     };
 }
@@ -216,6 +217,8 @@ function CatalogEntry({ entry, listView }: {
 }
 
 export default function Catalog() {
+    const { owned } = usePreferences();
+    const [ownedOnly, setOwnedOnly] = useState(false);
     const [query, setQuery] = useState("");
     const [selectedSets, setSets] = useState<string[]>([]);
     const [selectedTypes, setTypes] = useState<string[]>([]);
@@ -226,7 +229,8 @@ export default function Catalog() {
     const [limit, setLimit] = useState(batchSize);
     const words = normalize(query).trim().split(/\s+/);
     const entries = groupFamilies ? groupedEntries : individualEntries;
-    const matches = entries.filter(entry => (!selectedSets.length || selectedSets.includes(entry.set))
+    const matches = entries.filter(entry => (!ownedOnly || !owned.length || owned.includes(entry.abbr))
+        && (!selectedSets.length || selectedSets.includes(entry.set))
         && (!selectedTypes.length || selectedTypes.includes(entry.type))
         && entry.members.some(card => (!selectedClasses.length || card.classes.some(trait => selectedClasses.includes(trait)))
             && words.every(word => card.search.includes(word))));
@@ -238,7 +242,7 @@ export default function Catalog() {
         return name;
     });
     function reset() {
-        setSets([]); setTypes([]); setClasses([]); setQuery(""); setLimit(batchSize);
+        setSets([]); setTypes([]); setClasses([]); setQuery(""); setLimit(batchSize); setOwnedOnly(false);
     }
     function update<T,>(setter: (value: T) => void, value: T) {
         setter(value); setLimit(batchSize);
@@ -255,13 +259,18 @@ export default function Catalog() {
                 <Paper component="aside" variant="outlined" sx={{ p: 2, width: { md: 280 }, flexShrink: 0 }}>
                     <Stack spacing={2.5}>
                         <Typography variant="h6" component="h2">Filters</Typography>
+                        {owned.length > 0 && (
+                            <FormControlLabel label="My collection only" control={
+                                <Switch checked={ownedOnly} onChange={event => update(setOwnedOnly, event.target.checked)} />
+                            } />
+                        )}
                         <MultiFilter label="Set" options={setNames} selected={selectedSets}
                             onChange={values => update(setSets, values)} />
                         <MultiFilter label="Card type" options={types} getOptionLabel={typeLabel}
                             selected={selectedTypes} onChange={values => update(setTypes, values)} />
                         <MultiFilter label="Class" options={classes} selected={selectedClasses}
                             onChange={values => update(setClasses, values)} />
-                        <Button onClick={reset} disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
+                        <Button onClick={reset} disabled={!(ownedOnly || query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
                             Reset
                         </Button>
                     </Stack>
