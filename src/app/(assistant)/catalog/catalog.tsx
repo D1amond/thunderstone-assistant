@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { alpha, lighten, type Theme } from "@mui/material/styles";
 import data from "../../../../public/cards.json";
 import { cardFont } from "../fonts";
@@ -10,6 +10,7 @@ import {
     Stack, SvgIcon, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import PageHeader from "../page-header";
+import { usePreferences } from "../preferences";
 
 interface Card {
     name: string;
@@ -56,18 +57,32 @@ const cards = data.flatMap(set => set.contents.flatMap((group: Group) => {
         return { ...card, classes, search, family: batch.name, type: group.type, set: set.set, abbr: set.abbr };
     }));
 })).map((card, id) => ({ ...card, id }));
-const types = [...new Set(cards.map(card => card.type))].sort((a,b) => compare(categories[a], categories[b]));
-const classes = [...new Set(cards.flatMap(card => card.classes))].sort(compare);
-const sets = [...data].sort((a,b) => compare(a.set, b.set));
 const batchSize = 24;
 
 type CatalogCard = (typeof cards)[number];
+
+function filterOptions(scope: CatalogCard[]) {
+    return {
+        sets: [...new Set(scope.map(card => card.set))].sort(compare),
+        types: [...new Set(scope.map(card => card.type))].sort((a, b) => compare(categories[a], categories[b])),
+        classes: [...new Set(scope.flatMap(card => card.classes))].sort(compare),
+    };
+}
+
+const allOptions = filterOptions(cards);
+
+// Keep unavailable selections out of both the displayed chips and the result query.
+function useFilter(options: string[]) {
+    const [values, setValues] = useState<string[]>([]);
+    const selected = useMemo(() => values.filter(value => options.includes(value)), [values, options]);
+    return [selected, setValues] as const;
+}
 
 function catalogueEntry(members: CatalogCard[], family: string) {
     const first = members[0];
     return {
         id: family ? `family-${first.id}` : first.id,
-        name: family || first.name, family, type: first.type, set: first.set, members,
+        name: family || first.name, family, type: first.type, set: first.set, abbr: first.abbr, members,
         cost: Math.min(...members.map(card => card.cost ?? Infinity)),
     };
 }
@@ -86,7 +101,6 @@ const groupedEntries = [
     ...Array.from(families.values(), members => catalogueEntry(members, members[0].family)),
 ];
 
-const setNames = sets.map(set => set.set);
 const typeLabel = (type: string) => categories[type];
 
 function MultiFilter({ label, options, selected, onChange, getOptionLabel }: {
@@ -216,17 +230,24 @@ function CatalogEntry({ entry, listView }: {
 }
 
 export default function Catalog() {
+    const { owned } = usePreferences();
+    const [ownedOnly, setOwnedOnly] = useState(false);
+    const restrictToOwned = ownedOnly && owned.length > 0;
+    const { sets, types, classes } = useMemo(() => restrictToOwned
+        ? filterOptions(cards.filter(card => owned.includes(card.abbr)))
+        : allOptions, [restrictToOwned, owned]);
     const [query, setQuery] = useState("");
-    const [selectedSets, setSets] = useState<string[]>([]);
-    const [selectedTypes, setTypes] = useState<string[]>([]);
-    const [selectedClasses, setClasses] = useState<string[]>([]);
+    const [selectedSets, setSets] = useFilter(sets);
+    const [selectedTypes, setTypes] = useFilter(types);
+    const [selectedClasses, setClasses] = useFilter(classes);
     const [sort, setSort] = useState("az");
     const [listView, setListView] = useState(true);
     const [groupFamilies, setGroupFamilies] = useState(true);
     const [limit, setLimit] = useState(batchSize);
     const words = normalize(query).trim().split(/\s+/);
     const entries = groupFamilies ? groupedEntries : individualEntries;
-    const matches = entries.filter(entry => (!selectedSets.length || selectedSets.includes(entry.set))
+    const matches = entries.filter(entry => (!restrictToOwned || owned.includes(entry.abbr))
+        && (!selectedSets.length || selectedSets.includes(entry.set))
         && (!selectedTypes.length || selectedTypes.includes(entry.type))
         && entry.members.some(card => (!selectedClasses.length || card.classes.some(trait => selectedClasses.includes(trait)))
             && words.every(word => card.search.includes(word))));
@@ -238,7 +259,7 @@ export default function Catalog() {
         return name;
     });
     function reset() {
-        setSets([]); setTypes([]); setClasses([]); setQuery(""); setLimit(batchSize);
+        setSets([]); setTypes([]); setClasses([]); setQuery(""); setLimit(batchSize); setOwnedOnly(false);
     }
     function update<T,>(setter: (value: T) => void, value: T) {
         setter(value); setLimit(batchSize);
@@ -248,20 +269,25 @@ export default function Catalog() {
             <Box component="header" sx={{ mb: 3 }}>
                 <PageHeader title="Card Catalog" />
                 <Typography variant="body2" sx={{ mt: 1, color: "text.secondary" }}>
-                    {cards.length} cards · {sets.length} sets · {types.length} types
+                    {cards.length} cards · {allOptions.sets.length} sets · {allOptions.types.length} types
                 </Typography>
             </Box>
             <Stack direction={{ xs: "column", md: "row" }} sx={{ gap: 3, alignItems: { md: "flex-start" } }}>
                 <Paper component="aside" variant="outlined" sx={{ p: 2, width: { md: 280 }, flexShrink: 0 }}>
                     <Stack spacing={2.5}>
                         <Typography variant="h6" component="h2">Filters</Typography>
-                        <MultiFilter label="Set" options={setNames} selected={selectedSets}
+                        {owned.length > 0 && (
+                            <FormControlLabel label="My collection only" control={
+                                <Switch checked={ownedOnly} onChange={event => update(setOwnedOnly, event.target.checked)} />
+                            } />
+                        )}
+                        <MultiFilter label="Set" options={sets} selected={selectedSets}
                             onChange={values => update(setSets, values)} />
                         <MultiFilter label="Card type" options={types} getOptionLabel={typeLabel}
                             selected={selectedTypes} onChange={values => update(setTypes, values)} />
                         <MultiFilter label="Class" options={classes} selected={selectedClasses}
                             onChange={values => update(setClasses, values)} />
-                        <Button onClick={reset} disabled={!(query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
+                        <Button onClick={reset} disabled={!(ownedOnly || query || selectedSets.length || selectedTypes.length || selectedClasses.length)}>
                             Reset
                         </Button>
                     </Stack>

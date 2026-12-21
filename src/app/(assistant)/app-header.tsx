@@ -8,6 +8,7 @@ import { cardFont } from "./fonts";
 const pages = [
     { segment: null, label: "Randomizer" },
     { segment: "catalog", label: "Card Catalog" },
+    { segment: "collection", label: "My Collection" },
 ];
 
 export default function AppHeader() {
@@ -17,7 +18,7 @@ export default function AppHeader() {
         <AppBar position="static" elevation={0} sx={{ bgcolor: "cardFrames.hero", color: "background.paper" }}>
             <Container maxWidth="xl" sx={{
                 display: "flex",
-                flexDirection: { xs: "column", sm: "row" },
+                flexDirection: { xs: "column", md: "row" },
                 alignItems: "center",
                 justifyContent: "space-between",
             }}>
@@ -40,8 +41,9 @@ export default function AppHeader() {
                             aria-current={activeSegment === segment ? "page" : undefined}
                             color="inherit"
                             sx={{
-                                flex: 1, minHeight: 48, px: 2, borderRadius: 0,
-                                typography: "subtitle1", fontWeight: 500, whiteSpace: "nowrap",
+                                flex: 1, minWidth: 0, minHeight: 48, px: { xs: 0.5, sm: 2 }, borderRadius: 0,
+                                typography: "subtitle1", fontWeight: 500, textTransform: "none",
+                                fontSize: { xs: "clamp(12px, 3.7vw, 16px)", sm: 16 }, whiteSpace: "nowrap",
                                 "&[aria-current]": { color: "warning.light", boxShadow: "inset 0 -3px currentColor" },
                                 "&.Mui-focusVisible": { outline: "2px solid currentColor", outlineOffset: -4 },
                             }}

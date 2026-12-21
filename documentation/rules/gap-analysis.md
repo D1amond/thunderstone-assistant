@@ -6,14 +6,15 @@ Page references identify the comparison rule in *Thunderstone Advance: Rules of 
 
 The [randomizer](../../src/app/(assistant)/page.tsx) builds a pool from the hero and monster families, village cards, Bearers, Guardians, treasure groups and settings in [cards.json](../../public/cards.json). The [selection logic](../../src/app/(assistant)/randomizer/setup.ts) uses catalog levels and village classes. It does not read the generic counts in `options.json`. The ten [official setups](../../public/game-setups.json) preserve their printed selections independently of the random filters. Each record cites its book and printed pages.
 
-- The app defaults to two players on Wilderness with Towers of Ruin. Five players is a one-box supply limit for Towers (pp. 5, 7–9). The optional solo filter uses catalog `solo: false` flags. *Caverns of Bane*, p. 5 supports the Towers and Caverns omissions, including the reminder about Imp and Dire Wolf.
+- On first use the app defaults to two players on Wilderness with Towers of Ruin. Five players is a one-box supply limit for Towers (pp. 5, 7–9). The optional solo filter uses catalog `solo: false` flags. *Caverns of Bane*, p. 5 supports the Towers and Caverns omissions, including the reminder about Imp and Dire Wolf.
+- The browser stores owned sets and randomizer settings separately within the same preferences record. Editing the collection or resetting the randomizer selects all owned boxes, falling back to Towers of Ruin for an empty collection. Players can change the active sets independently. Only the active selection affects random draws.
 - All seven sets contribute cards. The app requires a box with basics. When several are selected it takes board, supply and solo defaults from the first available in this order — Towers of Ruin, Worlds Collide, Numenera, Starter Set. This priority and applying variants across sets are implementation choices. See [additional release questions](questions.md#additional-releases) for source limits.
 - Only families with a level 1 hero enter the draw. The eleven standalone level 4 cards in Into the Abyss can supplement matching Worlds Collide families. Numenera adds a choice of setting and treasure. Worlds Collide and Into the Abyss each add two Guardians.
 - Standard Nightmare draws three groups, with both eligible levels represented. This is an app choice where p. 38 leaves the split open. Random Dungeon ignores level distribution within the eligible pool and uses the standard Bearer packet (pp. 8, 10, 37–38).
 - The app offers 4-4-4 and Epic separately from solo. Epic provides physical setup instructions and skips the hero, village and monster draws (p. 37). Siege requires Root of Corruption and three to five players. Players use the six groups shown to assemble the physical deck (*Root of Corruption*, p. 5).
 - The result is a setup sheet. Players shuffle the actual cards and manage hall movement, combat and scoring. See [open questions](questions.md) for unresolved physical details and variant combinations.
 
-Run `node --test tests/randomizer.test.mjs` with a Node.js version that supports native TypeScript stripping for selection and scenario checks.
+Run `node --test` with a Node.js version that supports native TypeScript stripping for selection, scenario and persistence checks.
 
 ## Original catalog assessment
 

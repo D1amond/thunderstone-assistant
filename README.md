@@ -4,11 +4,14 @@ Prepare a game of **Thunderstone Advance** with the cards you own. Generate a ra
 
 ## Prepare a game
 
+- **My Collection.** Open `/collection` to mark the base sets and expansions you own. Editing the collection selects those boxes in the randomizer. Change the selection for an individual game without changing ownership. **Use my sets** restores the collection, while **Reset** also resets the other game settings. With an empty collection, the default is Towers of Ruin.
 - **First game.** On the home page, choose *First Game Setup* from the *Towers of Ruin* scenarios. Follow the displayed instructions to prepare the table.
 - **Random setup.** Choose one or more base sets from *Towers of Ruin*, *Worlds Collide*, *Numenera* and *Starter Set*. Add any of *Caverns of Bane*, *Root of Corruption* and *Into the Abyss*. Choose the player count, board and setup method, then select **Randomize**. For mixed collections, the setup sheet shows each card's set and uses the first selected base in the order listed here for the board and basic supplies.
 - **Lock cards.** In a random setup, select any hero, monster group or village card to keep it across draws. Choose **Randomize again** to redraw the rest. Select a locked card to release it, or choose **Unlock all**. Closing the dialog clears all locks.
 - **Reroll one card.** Select the circular arrow beside a random draw to replace just that card. The arrow is disabled for locked cards and when no other eligible card fits. Manually chosen extras and fixed scenarios stay as selected.
-- **Card lookup.** Open **Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards.
+- **Card lookup.** Open **Card Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards. Turn on **My collection only** to see cards from your boxes.
+
+The app saves your collection and randomizer settings in this browser’s local storage without an account. Clearing site data removes them. If storage is unavailable, edits last until you reload or close the tab. Generated setups and locks are temporary.
 
 ## Run locally
 
@@ -27,7 +30,7 @@ The app uses Next.js App Router, React, TypeScript and Material UI.
 
 | Command | Purpose |
 | --- | --- |
-| `node --test tests/randomizer.test.mjs` | Check official scenarios and random selection logic |
+| `node --test` | Check official scenarios, random selection, collections and local storage |
 | `npm run lint` | Run ESLint |
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build |
@@ -38,7 +41,7 @@ The app uses Next.js App Router, React, TypeScript and Material UI.
 2. Push the [deployment workflow](.github/workflows/deploy.yml) and app changes to `master`.
 3. Open **Actions → Deploy to GitHub Pages**. Follow the site link in the successful deployment. To redeploy manually, select **Run workflow** on `master`.
 
-Each push to `master` runs the randomizer tests, builds the static site and publishes only `out/`. GitHub supplies the site's base path to the build through `PAGES_BASE_PATH`. No custom secrets or `gh-pages` branch are needed.
+Each push to `master` runs the tests, builds the static site and publishes only `out/`. GitHub supplies the site's base path to the build through `PAGES_BASE_PATH`. No custom secrets or `gh-pages` branch are needed.
 
 For regular local development, leave `PAGES_BASE_PATH` unset. This keeps `npm run dev` and `npm run build` followed by `npm start` at the domain root.
 

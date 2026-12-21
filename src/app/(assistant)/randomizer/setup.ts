@@ -135,6 +135,45 @@ export function updateSettings(pool: Pool, current: Settings, changes: Partial<S
     return next;
 }
 
+export type Preferences = { owned: string[]; options: Settings };
+
+export function applyCollection(pool: Pool, owned: string[], current = defaults): Preferences {
+    const options = updateSettings(pool, current, { sets: owned.length ? owned : defaults.sets });
+    return { owned, options };
+}
+
+// Saved values can outlive a catalog release or a change to the setup rules.
+export function restorePreferences(pool: Pool, data: unknown): Preferences {
+    const known = new Set(pool.map(card => card.set));
+    function sets(value: unknown, fallback: string[] = []) {
+        if (!Array.isArray(value)) return fallback;
+        const valid = value.filter((id): id is string => typeof id === "string" && known.has(id));
+        return value.length && !valid.length ? fallback : [...new Set(valid)];
+    }
+
+    const saved = data && typeof data === "object" ? data as Record<string, unknown> : {};
+    const owned = sets(saved.owned);
+    const { options: initial } = applyCollection(pool, owned);
+    if (!saved.options || typeof saved.options !== "object") return { owned, options: initial };
+
+    const values = saved.options as Record<string, unknown>;
+    const selected = sets(values.sets, initial.sets);
+    const method = methods.find(value => value === values.method) ?? initial.method;
+    const players = typeof values.players === "number" && Number.isInteger(values.players) &&
+        values.players >= 1 && values.players <= 5 ? values.players : initial.players;
+    const options = updateSettings(pool, initial, {
+        sets: selected, players, method,
+        board: values.board === "Dungeon" || values.board === "Wilderness" ? values.board : initial.board,
+        difficulty: soloDifficulties(selected).find(value => value === values.difficulty) ?? initial.difficulty,
+        soloAdvice: values.soloAdvice === true,
+        unrestricted: values.unrestricted === true,
+        guardian: typeof values.guardian === "string" ? values.guardian : "",
+        setting: typeof values.setting === "string" ? values.setting : "",
+        treasure: typeof values.treasure === "string" ? values.treasure : initial.treasure,
+    });
+    return { owned, options };
+}
+
 function shuffle(cards: Pool) {
     const deck = [...cards];
     for (let i = deck.length - 1; i > 0; i--) {

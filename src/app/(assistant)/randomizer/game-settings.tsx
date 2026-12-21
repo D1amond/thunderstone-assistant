@@ -1,5 +1,5 @@
 import {
-    Box, Button, Checkbox, FormControlLabel, SvgIcon, ToggleButton, ToggleButtonGroup, Typography,
+    Box, Button, Checkbox, FormControlLabel, Stack, SvgIcon, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import { BoardIcon, Choice, Field, SetupPanel } from "./controls";
 import SetChoices, { type SetAnimation } from "./set-choices";
@@ -34,14 +34,17 @@ function PlayerCountIcon({ count }: { count: number }) {
     );
 }
 
-export default function GameSettings({ pool, options, change, reset, releases }: {
+export default function GameSettings({ pool, options, change, reset, releases, owned }: {
     pool: Pool;
     options: Settings;
     releases: Releases;
+    owned: string[];
     change: (values: Partial<Settings>, animation?: SetAnimation) => void;
     reset: () => void;
 }) {
     const { players, method, sets, board, difficulty } = options;
+    const included = sets.filter(set => owned.includes(set)).length;
+    const outside = sets.length - included;
     const solo = players === 1;
     const siege = method === "Siege";
     const epic = method === "Epic Thunderstone";
@@ -141,7 +144,21 @@ export default function GameSettings({ pool, options, change, reset, releases }:
                         values={["Board limits", "Unrestricted"]} onChange={value => change({ unrestricted: value === "Unrestricted" })}
                         hint={options.unrestricted ? "Eight stacks of any type." : "Up to 2 items and 3 of each other type."} />
                 )}
-                <SetChoices releases={releases} sets={sets} onChange={(sets, animation) => change({ sets }, animation)} />
+                <Stack spacing={1} sx={{ gridColumn: "1 / -1" }}>
+                    {owned.length > 0 && (
+                        <Stack direction="row" sx={{ gap: 1, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                            <Typography role="status" variant="body2" color="text.secondary">
+                                Using {included} of {owned.length} owned {owned.length === 1 ? "set" : "sets"}
+                                {outside > 0 && ` · ${outside} outside your collection`}
+                            </Typography>
+                            <Button size="small" disabled={!outside && included === owned.length}
+                                onClick={() => change({ sets: owned })} sx={{ textTransform: "none" }}>
+                                Use my sets
+                            </Button>
+                        </Stack>
+                    )}
+                    <SetChoices releases={releases} sets={sets} onChange={(sets, animation) => change({ sets }, animation)} />
+                </Stack>
                 {!!treasures.length && (
                     <Choice label="Treasure" value={options.treasure}
                         values={["", "Draw", ...treasures.map(card => card.name)]}
