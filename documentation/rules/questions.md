@@ -1,30 +1,53 @@
-# Questions requiring human verification
+# Rules verification record
 
-All page references cite *Thunderstone Advance: Rules of Play* (Towers of Ruin). These entries record the limits of the supplied evidence. They are not additional game rules.
+**Resolved** entries have direct evidence. **Provisional** entries describe what the assistant currently does where the sources leave a choice. **Open questions** need a physical component or an official ruling. Page references use *Thunderstone Advance: Rules of Play* (Towers of Ruin) unless another book is named. CoB and RoC refer to [Thunderstone Advance: Caverns of Bane](../sources/caverns-of-bane-rulebook.pdf) and [Thunderstone Advance: Root of Corruption](../sources/root-of-corruption-rulebook.pdf).
 
-| Question | What the supplied source establishes | Evidence needed to close it |
+## Resolved
+
+| Topic | Finding | Evidence |
 |---|---|---|
-| What are the printed levels of all nine groups, and which Efreet spelling is on the randomizer? | The card face on p. 8 explicitly labels Dragon • Fire level 3. The full inventory on p. 5 omits levels and uses Djinn • Efreet; Tower of Contempt on p. 36 uses Djinni • Efreet. | Check all nine physical randomizers. Retain both printed spellings with their provenance. |
-| Does the box officially specify a player range? | The inventory supports five identical starting allocations and there are five Basic Deck dividers. Solo is explicit. The supplied rule text does not state a multiplayer maximum. (pp. 5–8, 38) | Verify box or Learn to Play booklet before prescribing a published range. |
-| How should Nightmare allocate group counts? | Nightmare adds “only level 2 and level 3 monsters” to Warrior. A standard draw requires one of each of three levels. No replacement for the level 1 group or ratio is given. (pp. 8, 38) | Verify number of groups, mix and resulting deck size against an official clarification. |
-| Does Warrior change the fixed basic supplies? | Warrior’s example of half hero stacks lists levels 1–3. It also specifies four per village stack. Normal basics have separate quantities, yet the lexicon includes basic cards in “Village Stack.” Solo's normal basic supply is three of each. (pp. 8–9, 34, 38) | Verify the intended Warrior/Nightmare quantities of Regular, Longspear and Torch. Preserve the separate normal quantities pending confirmation. |
-| How exactly do gaps move at solo turn end? | New cards enter the highest rank, with movement toward rank 1. Removing any monster prevents a rank 1 escape that turn. The text gives no illustrated transition for every interior or multiple-gap state. Warrior also starts full despite the ordinary first-turn procedure assuming an empty hall. (p. 38) | Verify an interior gap with occupied rank 1, multiple removals, and a full Warrior hall on turn one. |
-| How does solo restriction apply to alternative destinations on one ability? | The ban mentions abilities moving monsters to deck bottom and names Deepstrider, whose glossary offers top or bottom. A catalog-wide card ban is absent. (pp. 29, 38) | Confirm whether a top-only choice can use the same ability, and how it applies to mixed instructions on other cards. |
-| Where do all variant packets go, and can variants be combined? | The 4-4-4 recipe forms a nine-card Bearer packet and shuffles the remaining monsters. It never explicitly places the remaining pile above that packet. Random Dungeon says “near the bottom”; standard setup gives an exact packet. Epic gives exact strata but no rule for unequal stack sizes, insufficient components or managing higher-level hero reserves. (pp. 8, 10, 37) | Confirm packet assembly, non-divisible Epic stacks and any combination precedence, especially 4-4-4 with empty-hall solo or Nightmare. |
-| How should source summaries be reconciled? | Page 12 calls curses infinite and refers to village stacks; pp. 9 and 23 place curses outside the village and give an explicit empty-deck and return procedure. Page 10 summarizes the end as a Bearer defeat; p. 24 explicitly includes escape to rank 1. Page 40 puts starting draws and special supplies earlier in setup than pp. 7–9 and lists Spoils after monster placement/XP, while p. 20 discusses Spoils before placement. | Use the detailed procedures for setup and record any timing-sensitive ruling separately. Verify XP/Spoils timing if implementing play. |
-| What happens after all named tiebreaks? | Page 24 checks Bearer possession and then XP; no further rule is given for remaining tied players. | Confirm whether such a tie is shared or broken by another method. |
+| Towers of Ruin player count | **1–5 players**. Use Solo Thunderstone at one player and ordinary multiplayer at 2–5. The component totals independently support five allocations. | Owner’s direct check of the physical Towers of Ruin box. See pp. 5, 7–9 for supplies and p. 38 for solo. Other releases need their own evidence. |
+| Siege player count | 3–5 players. Three players use four files. Four or five players use five. | RoC p. 5 |
+| Multiplayer end condition | Either defeating the Bearer or the Bearer reaching rank 1 ends the game at turn end. | The detailed rule on p. 24 includes the escape condition omitted from the overview on p. 10. |
+| Regular and Trophies | Regular is a hero by frame color. Prepare and Rest do not activate Trophies or require a hand reveal. | CoB p. 5 corrects pp. 17, 21–22. See the [Phoenix ruling](card-rulings.md). |
+| Ordinary Guardian placement | A single Guardian goes into a second eleven-card packet above the Bearer packet. | RoC p. 3 supplements the base procedure on pp. 8, 23. |
+
+## Provisional
+
+| Decision | Current interpretation | Still to verify |
+|---|---|---|
+| Warrior and Nightmare basics | Keep three each of Regular, Longspear and Torch. The app reduces the selected heroes and village cards. | Does “4 cards in each village stack” include the separately counted basics? Compare pp. 8–9, 34, 38. |
+| Nightmare opposition | Standard selects three groups covering levels 2 and 3. Random Dungeon allows either eligible level to repeat without requiring both. | Page 38 excludes level 1 but gives no group count, ratio or deck size to replace the p. 8 procedure. |
+| Variant packets | For 4-4-4 the app suggests putting the remaining shuffled cards above the nine-card Bearer packet. Random Dungeon uses the standard bottom eleven. | Page 37 omits the last stacking step for 4-4-4 and says only “near the bottom” for Random Dungeon. Compare pp. 8, 10. |
+| Setup order | The [table guide](setup.md#prepare-the-table) follows pp. 7–9 for special supplies and the opening hand. The app groups the opening draw with deck preparation as on p. 40. | The quick reference also places special supplies earlier. Check whether any card makes these different orders matter. |
+| Curses | The guide follows pp. 9, 23. Keep curses outside the village, skip unavailable draws and return destroyed curses to the bottom of their deck. | Page 12 describes an infinite supply in village stacks. Retain the conflicting wording pending clarification. |
+| Printed labels | The app maps two Caverns labels to the corresponding Towers groups for [component lookup](expansions.md#printed-names-and-catalog-lookup). | Check the physical dividers and randomizers for the alternate labels in CoB p. 6 and Towers p. 5. |
+| Treasure in the opening hall | With Towers as the base, the app covers treasure with a monster during the initial deal. | CoB p. 3 and RoC p. 4 describe refilling. Confirm opening placement and mixed-set precedence. |
+
+## Open questions
+
+| Topic | Evidence and missing ruling |
+|---|---|
+| Monster levels and spelling | The p. 8 randomizer shows Dragon • Fire at level 3. Page 5 omits levels and uses Djinn • Efreet. Page 36 uses Djinni • Efreet. Check the other eight levels and the Efreet randomizer spelling against the physical cards. |
+| Solo movement | Page 38 protects rank 1 when a monster is removed. Verify how to move around an interior gap, multiple gaps or a full Warrior or Nightmare hall at the end of turn one. |
+| Solo abilities | Can an ability offering top or bottom still be used if the player chooses only the top? Page 38 names Deepstrider, whose glossary entry offers both destinations on p. 29. |
+| Epic stacks | How should players handle the [two surplus level 1 heroes](variants.md#epic-thunderstone), other unequal stacks, insufficient stock and higher-level reserves? (pp. 5, 37) |
+| Variant combinations | Which rule takes precedence when variants conflict? In particular, 4-4-4 needs a level 1 opening hall, while Solo Play starts empty and Nightmare excludes level 1. (pp. 37–38) |
+| Spoils timing | Pages 15 and 40 place monster gain and XP before Spoils. Page 20 discusses Spoils before placement and XP. Can newly earned XP be used during those Spoils? |
+| Multiplayer ties | Page 24 checks Bearer possession and then XP. Is a remaining tie shared or broken another way? |
+
+### Expansion verification
+
+- **Guardians.** RoC p. 3 permits multiple Guardians in rank 0. How are several Guardian packets assembled?
+- **Siege.** Does overrun damage replace individual assaults? How are the two tokens for a full rank distributed? RoC pp. 5–8 also leave the final cleanup trigger, tied score and combinations with treasure unclear. The stated 3–5 player range excludes solo Siege.
+- **Treasure.** How should a final treasure be handled if there is no monster left to cover it? (CoB p. 3 and RoC p. 4)
+- **Thralls.** RoC p. 9 directs players to take the top thrall. How is the summoned monster deck initially ordered?
 
 ## Visual and reference limits
 
 - All 40 PDF pages rendered. The cover is unnumbered. Printed numbers 2–40 match PDF positions. The p. 6 boards overlap, obscuring part of the rear board. The enlarged front board, occupied example on p. 9, rank figure on p. 18 and explicit p. 28 comparison support the layout and side differences in [standard setup](setup.md).
 - The p. 11 card callouts distinguish level, Health, Strength, Weight, XP, cost, gold, Light and VP. Small card reproductions throughout the glossary are illustrations of particular printings. Fine-print card text and icon values across the entire physical set cannot be reliably reconstructed from these illustrations. The p. 5 list identifies groups and counts, but gives no complete familiar/curse manifest by individual name and no full level-by-level hero faces.
 - The p. 7 scenario cross-reference begins at p. 34, which is still the lexicon. Page 10 points to variants on p. 36, which is still Tower of Contempt. The actual scenario tables are on pp. 35–36 and the variants begin on p. 37.
-
-## Expansion verification
-
-*Root of Corruption* p. 3 resolves ordinary Guardian placement. It allows multiple Guardians in rank 0 without giving a packet recipe for several Guardians. Page 6 does not explicitly say whether overrun damage replaces individual assaults or how to distribute the two tokens for a full rank. Page 8 omits a tied Siege score. Pages 5?8 give neither a precise final cleanup trigger nor a rule for combining Siege with solo or treasure. Verify before automating these outcomes.
-
-*Caverns of Bane* p. 6 prints Humanoid • Ogre and Undead • Soulstolen where the Towers inventory lists Ogre • Humanoid and Undead • Horde (Towers p. 5). Preserve the printed labels and verify aliases. Neither treasure procedure specifies the outcome when the final reveal is treasure with no following monster (CoB p. 3, RoC p. 4). RoC p. 9 describes drawing the top thrall but gives no explicit initial ordering procedure.
 
 ## Additional releases
 
