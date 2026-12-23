@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
     Accordion, AccordionDetails, AccordionSummary, Box, Button, Dialog, DialogActions, DialogContent,
-    DialogTitle, IconButton, ListItemButton, Stack, SvgIcon, ToggleButton, ToggleButtonGroup, Tooltip, Typography,
+    DialogTitle, IconButton, ListItemButton, Snackbar, Stack, SvgIcon, ToggleButton, ToggleButtonGroup, Tooltip, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
 import { CardHeading } from "./controls";
@@ -10,8 +10,41 @@ import { SpecialPreparation } from "./special-preparation";
 import TableBoard from "./table-board";
 import { keepTableChecks, tableCards, type TableChecks } from "./table-cards";
 import {
-    prepareReroll, setupSheet, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup, type SetupSheet,
+    prepareReroll, setupSheet, type CardLocks, type Pool, type RandomSetup, type Releases,
+    type RerollGroup, type Settings, type Setup, type SetupSheet,
 } from "./setup";
+
+function SetupSeed({ seed }: { seed: string }) {
+    const [message, setMessage] = useState("");
+
+    async function copy() {
+        try {
+            await navigator.clipboard.writeText(seed);
+            setMessage("Seed copied");
+        } catch {
+            setMessage("Select the seed to copy it manually.");
+        }
+    }
+
+    return (
+        <Stack direction="row" sx={{ alignItems: "center", gap: 0.75, minWidth: 0 }}>
+            <Typography variant="body2" color="text.secondary">Seed</Typography>
+            <Typography component="code" variant="body2" aria-live="polite" sx={{
+                fontFamily: "monospace", userSelect: "all", whiteSpace: "pre-wrap", overflowWrap: "anywhere",
+                maxHeight: "3em", overflowY: "auto",
+            }}>{seed}</Typography>
+            <Tooltip title="Copy seed">
+                <IconButton aria-label="Copy seed" color="secondary" size="small" onClick={copy}>
+                    <SvgIcon fontSize="small">
+                        <path d="M8 8h12v13H8zM16 5V3H4v13h1"
+                            fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                    </SvgIcon>
+                </IconButton>
+            </Tooltip>
+            <Snackbar open={!!message} message={message} autoHideDuration={2500} onClose={() => setMessage("")} />
+        </Stack>
+    );
+}
 
 function RerollButton({ name, reroll, locked }: { name: string; reroll?: () => void; locked?: boolean }) {
     const hint = locked ? "Unlock this card to reroll it" : reroll ? `Reroll ${name}` : "No eligible replacement";
@@ -187,7 +220,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     options: Settings;
     close: () => void;
     redraw: (locks: CardLocks) => void;
-    replace: (setup: Setup) => void;
+    replace: (setup: RandomSetup) => void;
 }) {
     const [locks, setLocks] = useState<CardLocks>({});
     const [view, setView] = useState<"setup" | "checklist" | "board">("setup");
@@ -260,6 +293,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                 }}>
                     {preparing ? "Prepare Table" : setup.name}
                 </DialogTitle>
+                {!preparing && setup.seed && <SetupSeed seed={setup.seed} />}
                 {preparing && (
                     <ToggleButtonGroup exclusive size="small" aria-label="Preparation view" value={view}
                         onChange={(_, next) => { if (next) setView(next); }}>

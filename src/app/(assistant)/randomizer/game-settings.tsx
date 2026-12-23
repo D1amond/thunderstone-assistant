@@ -1,7 +1,8 @@
 import {
-    Box, Button, Checkbox, FormControlLabel, Stack, SvgIcon, ToggleButton, ToggleButtonGroup, Typography,
+    Box, Button, Checkbox, FormControlLabel, InputAdornment, Stack, SvgIcon, TextField, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import { BoardIcon, Choice, Field, SetupPanel } from "./controls";
+import { generateSeed } from "./seed";
 import SetChoices, { type SetAnimation } from "./set-choices";
 import {
     baseSet, expansionOptions, methods, soloDifficulties, supportsMethod, type Pool, type Releases, type Settings,
@@ -34,11 +35,13 @@ function PlayerCountIcon({ count }: { count: number }) {
     );
 }
 
-export default function GameSettings({ pool, options, change, reset, releases, owned }: {
+export default function GameSettings({ pool, options, change, reset, releases, owned, seed, changeSeed }: {
     pool: Pool;
     options: Settings;
     releases: Releases;
     owned: string[];
+    seed: string;
+    changeSeed: (value: string) => void;
     change: (values: Partial<Settings>, animation?: SetAnimation) => void;
     reset: () => void;
 }) {
@@ -175,6 +178,22 @@ export default function GameSettings({ pool, options, change, reset, releases, o
                         values={["", "Random", ...settings.map(card => card.name)]}
                         describe={value => value || "None"} onChange={setting => change({ setting })} />
                 )}
+                <TextField label="Seed" value={seed} placeholder="Random" autoComplete="off"
+                    onChange={event => changeSeed(event.target.value)}
+                    helperText="Use the same seed and settings to replay a setup."
+                    slotProps={{
+                        htmlInput: { spellCheck: false, autoCapitalize: "off" },
+                        input: {
+                            endAdornment: (
+                                <InputAdornment position="end">
+                                    <Button size="small" onClick={() => changeSeed(generateSeed())}
+                                        sx={{ textTransform: "none", whiteSpace: "nowrap", mr: -1 }}>
+                                        New seed
+                                    </Button>
+                                </InputAdornment>
+                            ),
+                        },
+                    }} />
             </Box>
         </SetupPanel>
     );

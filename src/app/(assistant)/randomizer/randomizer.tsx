@@ -5,6 +5,7 @@ import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder, { CardFlight, deckTypes } from "./deck-placeholder";
 import GameSettings from "./game-settings";
+import { generateSeed } from "./seed";
 import type { SetAnimation } from "./set-choices";
 import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
@@ -18,6 +19,7 @@ export default function Randomizer() {
     const decks = useRef<HTMLDivElement>(null);
     const [pending, setPending] = useState<Setup>();
     const [setup, setSetup] = useState<Setup>();
+    const [seed, setSeed] = useState(() => typeof window === "undefined" ? "" : generateSeed());
     const [error, setError] = useState("");
     const shuffling = !!pending;
     const epic = options.method === "Epic Thunderstone";
@@ -35,10 +37,11 @@ export default function Randomizer() {
         return () => { active = false; };
     }, [pending]);
 
-    function draw(shuffle: boolean, locks?: CardLocks) {
+    function draw(shuffle: boolean, requestedSeed: string, locks?: CardLocks) {
         if (pending) return;
         try {
-            const result = randomize(pool, options, locks);
+            const result = randomize(pool, options, locks, requestedSeed);
+            setSeed(result.seed);
             if (shuffle) {
                 setFlights([]);
                 setPending(result);
@@ -53,10 +56,11 @@ export default function Randomizer() {
     return (
         <>
             <PageHeader title="Randomizer" />
-            <Box component="form" onSubmit={event => { event.preventDefault(); draw(!epic); }} sx={{
+            <Box component="form" onSubmit={event => { event.preventDefault(); draw(!epic, seed); }} sx={{
                 display: "grid", gap: 3, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 2.15fr) minmax(320px, 1fr)" },
             }}>
                 <GameSettings pool={pool} options={options} releases={releases} owned={owned}
+                    seed={seed} changeSeed={value => { setPending(undefined); setSeed(value); setError(""); }}
                     change={(values, animation) => {
                         setPending(undefined);
                         changeOptions(values);
@@ -65,7 +69,7 @@ export default function Randomizer() {
                             setFlights(current => [...current.filter(item => item.set !== animation.set), animation]);
                         } else if (values.sets) setFlights([]);
                     }}
-                    reset={() => { setPending(undefined); resetOptions(); setFlights([]); setError(""); }} />
+                    reset={() => { setPending(undefined); resetOptions(); setSeed(generateSeed()); setFlights([]); setError(""); }} />
                 <SetupBrowser open={preset => { setPending(undefined); setSetup(preset); }} releases={releases} />
                 <Stack sx={{
                     gridColumn: "1 / -1", gridRow: { xs: 2, md: "auto" }, alignItems: "center", pt: { xs: 0, md: 2 },
@@ -106,7 +110,8 @@ export default function Randomizer() {
             </Box>
             {setup && (
                 <SetupDialog setup={setup} pool={pool} releases={releases} options={options}
-                    close={() => setSetup(undefined)} redraw={locks => draw(false, locks)} replace={setSetup} />
+                    close={() => setSetup(undefined)} redraw={locks => draw(false, generateSeed(), locks)}
+                    replace={next => { setSetup(next); setSeed(next.seed); }} />
             )}
         </>
     );

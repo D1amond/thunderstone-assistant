@@ -1,3 +1,5 @@
+import { drawSeed, rerollSeed, seededRandom } from "./seed.ts";
+
 export type Releases = Record<string, string>;
 
 // When several boxes contain basic cards, use one supply layout regardless of selection order.
@@ -34,6 +36,7 @@ export const defaults: Settings = {
 
 export type Setup = {
     name: string;
+    seed?: string;
     source?: string;
     challenge?: { difficulty: string; story: string };
     sets: string[];
@@ -46,6 +49,8 @@ export type Setup = {
     treasure?: string;
     setting?: string;
 };
+
+export type RandomSetup = Setup & { seed: string };
 
 // Positions refer to the draw order, before the dialog sorts monsters by level.
 type LockedSlots = readonly (string | undefined)[];
@@ -181,16 +186,16 @@ export function restorePreferences(pool: Pool, data: unknown): Preferences {
     return { owned, options };
 }
 
-function shuffle(cards: Pool) {
+function shuffle(cards: Pool, random: () => number) {
     const deck = [...cards];
     for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
     }
     return deck;
 }
 
-function take(deck: Pool, count: number, label: string, locked: LockedSlots = [],
+function take(random: () => number, deck: Pool, count: number, label: string, locked: LockedSlots = [],
     accept: (card: Card, chosen: Pool) => boolean = () => true) {
     // Reserve levels and village spaces before drawing any replacements.
     const names = Array<string>(count).fill("");
@@ -208,7 +213,7 @@ function take(deck: Pool, count: number, label: string, locked: LockedSlots = []
             throw new Error(`Cannot keep ${name} in this setup.`);
         }
     }
-    for (const card of shuffle(deck)) {
+    for (const card of shuffle(deck, random)) {
         const slot = names.indexOf("");
         if (slot === -1) break;
         place(card, slot);
@@ -242,12 +247,12 @@ function fits(card: Card, chosen: Pool, options: Settings) {
     return true;
 }
 
-function drawOpposition(cards: Pool, options: Settings, locked?: LockedSlots) {
+function drawOpposition(random: () => number, cards: Pool, options: Settings, locked?: LockedSlots) {
     const siege = options.method === "Siege";
     const deck = cards.filter(card => card.type === "Monsters"
         || (card.type === "Treasure" && options.treasure === "Draw"));
     let treasure = options.treasure === "Draw" ? "" : options.treasure;
-    const monsters = take(deck, siege ? 6 : 3, "monster groups", locked, (card, chosen) => {
+    const monsters = take(random, deck, siege ? 6 : 3, "monster groups", locked, (card, chosen) => {
         // Caverns of Bane p. 3 and Root of Corruption p. 4. Treasure never takes a monster slot.
         if (card.type === "Treasure") {
             treasure ||= card.name;
@@ -267,8 +272,8 @@ export type RerollGroup = keyof typeof rerollTypes;
 // Find alternatives while rendering so unavailable actions can be disabled.
 // Only sample one when the player actually requests a reroll.
 export function prepareReroll(pool: Pool, options: Settings, setup: Setup,
-    group: RerollGroup, index = 0): (() => Setup) | undefined {
-    if (setup.source || (group === "treasure" && options.treasure !== "Draw") ||
+    group: RerollGroup, index = 0): (() => RandomSetup) | undefined {
+    if (setup.source || !setup.seed || (group === "treasure" && options.treasure !== "Draw") ||
         (group === "setting" && options.setting !== "Random")) return;
 
     const value = setup[group];
@@ -280,18 +285,31 @@ export function prepareReroll(pool: Pool, options: Settings, setup: Setup,
     const kept = deck.filter(card => card.name !== current && names.includes(card.name));
     const choices = deck.filter(card => !names.includes(card.name) &&
         !(group === "bearer" && card.name === setup.guardian) && fits(card, kept, options));
-    if (!choices.length) return;
+    const seed = rerollSeed(setup.seed, group, index);
+    if (!choices.length || !seed) return;
 
     return () => {
-        const replacement = choices[Math.floor(Math.random() * choices.length)].name;
+        const random = seededRandom(seed);
+        const replacement = choices[Math.floor(random() * choices.length)].name;
         const updated = Array.isArray(value)
             ? value.map((name, i) => i === index ? replacement : name)
             : replacement;
-        return { ...setup, [group]: updated };
+        return { ...setup, seed, [group]: updated };
     };
 }
 
-export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}): Setup {
+export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}, seed = ""): RandomSetup {
+    const draw = drawSeed(pool, seed, locks);
+    let setup = drawCards(pool, options, draw.locks, seededRandom(draw.base), draw.initial);
+    for (const { group, index } of draw.rerolls) {
+        const reroll = prepareReroll(pool, options, setup, group, index);
+        if (!reroll) throw new Error("Cannot replay this seed. Check the selected sets and game settings.");
+        setup = reroll();
+    }
+    return setup;
+}
+
+function drawCards(pool: Pool, options: Settings, locks: CardLocks, random: () => number, seed: string): RandomSetup {
     const { method, sets, board } = options;
     const base = baseSet(sets);
     if (!base) throw new Error("Select at least one base set.");
@@ -306,21 +324,21 @@ export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}):
         !available(settings, options.setting, "Random")) {
         throw new Error("Check the extra cards for the selected sets.");
     }
-    const setting = options.setting === "Random" ? take(settings, 1, "settings")[0] : options.setting;
-    const bearer = siege ? undefined : take(cards.filter(card =>
+    const setting = options.setting === "Random" ? take(random, settings, 1, "settings")[0] : options.setting;
+    const bearer = siege ? undefined : take(random, cards.filter(card =>
         card.type === "Thunderstone" && card.name !== guardian), 1, "Thunderstone Bearers")[0];
     const setup = {
-        name: method === "Standard" ? "Standard setup" : method,
+        name: method === "Standard" ? "Standard setup" : method, seed,
         board: base === "SS" || siege ? "Dungeon" : board, sets, bearer, guardian, setting,
     };
     // Epic uses the physical collection instead of named randomizers (Rules of Play p. 37).
     if (method === "Epic Thunderstone") return { ...setup, heroes: [], village: [], monsters: [] };
     return {
         ...setup,
-        heroes: take(cards.filter(card => card.type === "Heroes"), 4, "heroes", locks.heroes),
-        village: take(cards.filter(card => card.type === "Village"), 8, "village stacks", locks.village,
+        heroes: take(random, cards.filter(card => card.type === "Heroes"), 4, "heroes", locks.heroes),
+        village: take(random, cards.filter(card => card.type === "Village"), 8, "village stacks", locks.village,
             (card, chosen) => fits(card, chosen, options)),
-        ...drawOpposition(cards, options, locks.monsters),
+        ...drawOpposition(random, cards, options, locks.monsters),
     };
 }
 

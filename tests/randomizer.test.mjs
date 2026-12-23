@@ -12,6 +12,41 @@ const allSets = catalog.map(set => set.abbr);
 const lookup = name => pool.find(card => card.name === catalogName(name));
 const levels = setup => setup.monsters.map(name => lookup(name).level).sort();
 
+test("automatic seeds can be shared, and a fresh draw gets a new seed", t => {
+    let count = 0;
+    t.mock.method(crypto, "getRandomValues", values => values.fill(++count));
+    const first = randomize(pool, defaults);
+    const next = randomize(pool, defaults, {}, "   ");
+    assert.match(first.seed, /^[a-f0-9]{8}$/);
+    assert.match(next.seed, /^[a-f0-9]{8}$/);
+    assert.notEqual(first.seed, next.seed);
+    assert.deepEqual(randomize(pool, defaults, {}, first.seed), first);
+    assert.deepEqual(randomize(pool, defaults, {}, next.seed), next);
+    assert.equal(count, 2);
+});
+
+test("the same seed and settings reproduce the whole setup across methods and unrelated draws", () => {
+    for (const changes of [
+        { setting: "Random", guardian: "Belac" },
+        { players: 1, difficulty: "Nightmare", soloAdvice: true },
+        { method: "Random Dungeon", unrestricted: true },
+        { method: "4-4-4", board: "Dungeon" },
+        { method: "Siege", players: 5 },
+        { method: "Epic Thunderstone", setting: "Random" },
+        { sets: ["SS"] },
+    ]) {
+        const options = updateSettings(pool, defaults, { sets: allSets, ...changes });
+        const first = randomize(pool, options, {}, "  game night  ");
+        assert.equal(first.seed, "game night");
+        randomize(pool, options);
+        assert.deepEqual(randomize(buildPool(catalog), options, {}, "game night"), first);
+    }
+    const zero = randomize(pool, defaults, {}, "0");
+    assert.equal(zero.seed, "0");
+    assert.deepEqual(zero.heroes, ["Criochan", "Caliginite", "Veilminder", "Drua"]);
+    assert.notDeepEqual(randomize(pool, defaults, {}, "1").heroes, zero.heroes);
+});
+
 test("Towers supports the full 1–5 box range and rejects counts outside it", () => {
     for (const players of [1, 2, 3, 4, 5]) {
         assert.equal(randomize(pool, { ...defaults, players }).heroes.length, 4);
@@ -163,21 +198,19 @@ test("standard draws respect ownership, monster levels and village limits for ev
     }
 });
 
-test("locks keep their slots and reserve monster levels and village spaces before a redraw", t => {
-    // Draw in catalog order so unlocked cards and the effect of releasing locks are predictable.
-    t.mock.method(Math, "random", () => 0.99999);
+test("locks keep their slots and reserve monster levels and village spaces before a redraw", () => {
     const locks = {
         heroes: [undefined, "Aird", undefined, "Whetmage"],
         monsters: [undefined, undefined, "Ogre • Humanoid"],
         village: [undefined, "Longsword", "Pike", "Snakehead Flail"],
     };
-    const setup = randomize(pool, defaults, locks);
-    assert.deepEqual(setup.heroes, ["Bhoidwood", "Aird", "Caliginite", "Whetmage"]);
-    assert.deepEqual(setup.monsters, ["Djinni • Efreet", "Kobold • Humanoid", "Ogre • Humanoid"]);
+    const setup = randomize(pool, defaults, locks, "game-14");
+    assert.deepEqual(setup.heroes, ["Criochan", "Aird", "Bhoidwood", "Whetmage"]);
+    assert.deepEqual(setup.monsters, ["Undead • Horde", "Dragon • Fire", "Ogre • Humanoid"]);
     assert.deepEqual(setup.village.filter(name => lookup(name).slot === "Weapon"), locks.village.slice(1));
     assert.equal(new Set(setup.village).size, 8);
 
-    const unlocked = randomize(pool, defaults);
+    const unlocked = randomize(pool, defaults, {}, "game-14");
     assert.ok(!unlocked.heroes.includes("Whetmage"));
     assert.ok(!unlocked.monsters.includes("Ogre • Humanoid"));
     assert.ok(!unlocked.village.includes("Pike"));
@@ -198,6 +231,7 @@ test("partial and full locks preserve valid selections across setup methods", ()
             const locks = Object.fromEntries(groups.map(group =>
                 [group, first[group].map((name, i) => full || i % 2 === 0 ? name : undefined)]));
             const next = randomize(pool, options, locks);
+            assert.deepEqual(randomize(pool, options, {}, next.seed), next);
             for (const group of groups) {
                 assert.equal(next[group].length, first[group].length);
                 assert.equal(new Set(next[group]).size, first[group].length);
@@ -240,7 +274,9 @@ test("each individual reroll changes only the requested slot and keeps the setup
                 assert.ok(!original[group].includes(replacement));
                 assert.ok(options.sets.includes(lookup(replacement).set));
                 if (options.soloAdvice) assert.notEqual(lookup(replacement).solo, false);
-                assert.deepEqual(next, { ...original, [group]: original[group].with(index, replacement) });
+                assert.notEqual(next.seed, original.seed);
+                assert.deepEqual(next, { ...original, seed: next.seed, [group]: original[group].with(index, replacement) });
+                assert.deepEqual(randomize(pool, options, {}, next.seed), next);
                 const slots = { Item: 2, Spell: 3, Villager: 3, Weapon: 3 };
                 for (const stack of next.village) assert.ok(--slots[lookup(stack).slot] >= 0);
                 if (options.method === "Siege") assert.deepEqual(levels(next), [1, 1, 2, 2, 3, 3]);
@@ -253,22 +289,42 @@ test("each individual reroll changes only the requested slot and keeps the setup
     }
 });
 
-test("rerolling a random extra preserves the other extras and excludes the Guardian", t => {
-    t.mock.method(Math, "random", () => 0);
+test("rerolling a random extra preserves the other extras and excludes the Guardian", () => {
     const options = updateSettings(pool, defaults, { sets: allSets, setting: "Random", guardian: "Belac" });
-    const setup = { ...randomize(pool, options), treasure: "Treasures of Caligin" };
+    const setup = randomize(pool, options, {}, "caverns2");
+    assert.equal(setup.treasure, "Treasures of Caligin");
     for (const group of ["bearer", "treasure", "setting"]) {
         const next = prepareReroll(pool, options, setup, group)();
         assert.notEqual(next[group], setup[group]);
         assert.equal(lookup(next[group]).type, lookup(setup[group]).type);
         assert.notEqual(next.bearer, setup.guardian);
-        assert.deepEqual(next, { ...setup, [group]: next[group] });
+        assert.deepEqual(next, { ...setup, seed: next.seed, [group]: next[group] });
+        assert.deepEqual(randomize(pool, options, {}, next.seed), next);
     }
     const next = prepareReroll(pool, options, setup, "monsters", 1)();
     assert.equal(next.treasure, setup.treasure);
     const fixed = { ...options, treasure: setup.treasure, setting: setup.setting };
     assert.equal(prepareReroll(pool, fixed, setup, "treasure"), undefined);
     assert.equal(prepareReroll(pool, fixed, setup, "setting"), undefined);
+});
+
+test("a shared seed replays a locked redraw followed by several individual rerolls", () => {
+    const locks = { heroes: ["Aird"], monsters: [undefined, "Undead • Horde"] };
+    let setup = randomize(pool, defaults, locks, "friday");
+    for (const [group, slot] of [["heroes", 2], ["monsters", 1], ["heroes", 2], ["bearer", 0]]) {
+        setup = prepareReroll(pool, defaults, setup, group, slot)();
+    }
+    assert.deepEqual(randomize(pool, defaults, {}, setup.seed), setup);
+    assert.equal(setup.heroes[0], "Aird");
+});
+
+test("malformed or incompatible seed edits cannot bypass eligibility", () => {
+    const locked = randomize(pool, defaults, { heroes: ["Bhoidwood"] });
+    const solo = { ...defaults, players: 1, soloAdvice: true };
+    assert.throws(() => randomize(pool, solo, {}, locked.seed), /Cannot keep/);
+    for (const seed of ["~", "game~x1", "game~h0zzz", "game~h7", "game~t0", "game" + "~h1".repeat(2000)]) {
+        assert.throws(() => randomize(pool, defaults, {}, seed), /seed/);
+    }
 });
 
 test("fixed scenarios and exhausted pools have no reroll action", () => {
@@ -354,12 +410,9 @@ test("Nightmare uses levels 2 and 3 and the solo advice filter is optional", () 
     assert.ok(randomize(limited, { ...options, soloAdvice: false }).heroes.includes("Bhoidwood"));
 });
 
-test("treasures leave all three group slots available and a Guardian cannot be the Bearer", t => {
-    // Leave the deck in catalog order, placing the treasure randomizers first.
-    t.mock.method(Math, "random", () => 0.99999);
-    const ordered = [...pool.filter(card => card.type === "Treasure"), ...pool.filter(card => card.type !== "Treasure")];
-    const options = updateSettings(pool, defaults, { sets: allSets });
-    const setup = randomize(ordered, { ...options, guardian: "Goron Singlemind" });
+test("treasures leave all three group slots available and a Guardian cannot be the Bearer", () => {
+    const options = updateSettings(pool, defaults, { sets: allSets, setting: "Random" });
+    const setup = randomize(pool, { ...options, guardian: "Goron Singlemind" }, {}, "caverns2");
     assert.equal(setup.treasure, "Treasures of Caligin");
     assert.deepEqual(levels(setup), [1, 2, 3]);
     assert.notEqual(setup.bearer, setup.guardian);
