@@ -47,7 +47,7 @@ These counts are **derived checks before dealing**. Start with ten dungeon entri
 | Actions | Only face-up monsters can be selected. Hall-wide instructions affect one rank or file. Players choose for their own hand effects. Use the more disadvantageous interpretation for uncontrolled effects. Rest may additionally put one present monster into the defeated besiegers pile. | RoC p. 5 |
 | Gaps | Leave a hole on defeat or a move to discard (Greatsword is the example). An undefeated monster stays. Other ability-driven moves/removals have their normal replacement. | RoC p. 6 |
 | Advance | After each turn flip one monster. Once all rank 3 monsters are face up, play one more turn, then advance and refill rank 3 face down. Each file pushes only a contiguous chain. A hole stops the push. With insufficient cards fill from left to right. When a required flip is impossible mark the empty slot with one XP token. The diagram shows only full files B and E breaching. | RoC pp. 6–7 |
-| Walls | Put a monster pushed out of rank 1 in successful besiegers and discard a token from its wall. Clearing rank 1 before the advance restores one token anywhere damaged. Three or more advancing from rank 1 overrun every wall space for one token each. A full rank triggers the printed two-token rule. See [open questions](questions.md#expansion-verification) for its scope. | RoC pp. 6–7 |
+| Walls | Put a monster pushed out of rank 1 in successful besiegers and discard a token from its wall. Clearing rank 1 before the advance restores one token anywhere damaged. Three or more advancing from rank 1 overrun every wall space for one token each. A full rank triggers the printed [two-token rule](questions.md#expansion-verification). | RoC pp. 6–7 |
 | Outcome | An assault on a file already without tokens loses immediately. Otherwise on surviving compare successful besieger VP plus three per missing wall token against player-deck VP plus defeated besieger VP. Defeated monsters normally enter the victor’s discard. A negative-VP monster must enter one player’s discard. Higher besieger score gives a pyrrhic victory. Higher player score gives an unqualified win. | RoC pp. 6, 8 |
 
 ## Printed scenarios
@@ -77,6 +77,23 @@ Keep the labels from each printed table. The [catalog lookup](../../src/app/(ass
 
 **Caverns of Bane.** Regular is a hero by its blue frame and lacks the Hero keyword. Trophy effects do not activate on Prepare or Rest. Those actions require no hand reveal. Present means in hand at resolution, including newly drawn cards. An unspecified card location defaults to present. A card revealed from the deck is used as directed and then discarded, outside the hand. “This card” means the printing bearing the instruction. Reuse Towers dividers for the new curse and Bearers. (CoB p. 5)
 
-Darkling and Dusk Hunter discard undestroyed revealed cards immediately. Disowned Berserker destroys another hero. Disowned Reaver can destroy herself. Extra weapon capacity adds to Disowned Bloodrager’s two. Dwarven Ale can act before the Trophy. Geyser Salamander destroys one chosen highest-Strength hero on a tie. Liveoak Staff rewards lower Strength. Owl Eyes and Tuath Banisher ignore Darkness penalties while Light requirements still apply. Rot Grub counts equipment and modifiers in the hero’s Attack Value. Skinshifter Terror grants one additional bonus, capped at +8 Physical Attack and +6 Strength in total. (CoB pp. 4–5)
+**Root of Corruption.** Select the enemy after Dungeon abilities, Trophies and equipment. Trophy Dungeon triggers only on entering the dungeon. Ignored cards contribute nothing to combat, including Light, but remain present for Battle and Aftermath and can grant Spoils afterward. (RoC pp. 8–9)
 
-**Root of Corruption.** Select the enemy after Dungeon abilities, Trophies and equipment. Trophy Dungeon triggers only on entering the dungeon. Ignored cards contribute nothing to combat, including Light, but remain present for Battle and Aftermath and can grant Spoils afterward. A Blademage’s equipped spell retains spell abilities and gains weapon treatment. Circle of Protection spends one copy per cancellation. Greatsword requires discarding both hero and weapon. Mind Control permits an ordinary hall fight if its monster is ineligible. Silvertongue identifies green-bordered village cards and distinguishes giving from discarding or destroying. Wand of Fear retains all heroes tied at highest level. (RoC pp. 8–9)
+| Card | Ruling | Source |
+|---|---|---|
+| Darkling and Dusk Hunter | Immediately discard revealed cards that were not destroyed. | CoB pp. 4–5 |
+| Disowned Berserker | Destroy another hero. | CoB pp. 4–5 |
+| Disowned Reaver | She can destroy herself. | CoB pp. 4–5 |
+| Disowned Bloodrager | Extra weapon capacity adds to the two weapons the hero can already equip. | CoB pp. 4–5 |
+| Dwarven Ale | You can use the Ale before resolving the Trophy. | CoB pp. 4–5 |
+| Geyser Salamander | If several heroes tie for highest Strength, choose one of them to destroy. | CoB pp. 4–5 |
+| Liveoak Staff | Lower Strength gives a greater benefit. | CoB pp. 4–5 |
+| Owl Eyes and Tuath Banisher | Ignore Darkness penalties. Light requirements still apply. | CoB pp. 4–5 |
+| Rot Grub | Include equipment and modifiers when counting the hero’s Attack Value. | CoB pp. 4–5 |
+| Skinshifter Terror | Gain one additional bonus, capped at +8 Physical Attack and +6 Strength in total. | CoB pp. 4–5 |
+| Blademage | An equipped spell retains its spell abilities and counts as a weapon. | RoC pp. 8–9 |
+| Circle of Protection | Spend one copy for each cancellation. | RoC pp. 8–9 |
+| Greatsword | Discard both the hero and the weapon. | RoC pp. 8–9 |
+| Mind Control | If its monster is ineligible, you may fight a monster in the hall normally. | RoC pp. 8–9 |
+| Silvertongue | Village cards have green borders. Giving a card is distinct from discarding or destroying it. | RoC pp. 8–9 |
+| Wand of Fear | Keep all heroes tied for the highest level. | RoC pp. 8–9 |

@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     title: { default: "Thunderstone", template: "%s · Thunderstone" },
-    description: "Thunderstone randomizer and card catalog.",
+    description: "Thunderstone randomizer, card catalog and searchable rules reference.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

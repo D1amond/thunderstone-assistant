@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { AppBar, Button, Container, Stack, SvgIcon, Typography } from "@mui/material";
+import { AppBar, Box, Button, Container, Stack, SvgIcon, Typography } from "@mui/material";
 import { cardFont } from "./fonts";
 
 const pages = [
     { segment: null, label: "Randomizer" },
-    { segment: "catalog", label: "Card Catalog" },
-    { segment: "collection", label: "My Collection" },
+    { segment: "catalog", prefix: "Card ", label: "Catalog" },
+    { segment: "rules", label: "Rules" },
+    { segment: "collection", prefix: "My ", label: "Collection" },
 ];
 
 export default function AppHeader() {
@@ -33,7 +34,7 @@ export default function AppHeader() {
                     Thunderstone
                 </Typography>
                 <Stack component="nav" aria-label="Main" direction="row" sx={{ alignSelf: "stretch" }}>
-                    {pages.map(({ segment, label }) => (
+                    {pages.map(({ segment, prefix, label }) => (
                         <Button
                             key={label}
                             component={Link}
@@ -41,13 +42,14 @@ export default function AppHeader() {
                             aria-current={activeSegment === segment ? "page" : undefined}
                             color="inherit"
                             sx={{
-                                flex: 1, minWidth: 0, minHeight: 48, px: { xs: 0.5, sm: 2 }, borderRadius: 0,
+                                flex: "1 1 auto", minWidth: 0, minHeight: 48, px: { xs: 0.5, sm: 2 }, borderRadius: 0,
                                 typography: "subtitle1", fontWeight: 500, textTransform: "none",
                                 fontSize: { xs: "clamp(12px, 3.7vw, 16px)", sm: 16 }, whiteSpace: "nowrap",
                                 "&[aria-current]": { color: "warning.light", boxShadow: "inset 0 -3px currentColor" },
                                 "&.Mui-focusVisible": { outline: "2px solid currentColor", outlineOffset: -4 },
                             }}
                         >
+                            {prefix && <Box component="span" sx={{ display: { xs: "none", sm: "inline" }, whiteSpace: "pre" }}>{prefix}</Box>}
                             {label}
                         </Button>
                     ))}

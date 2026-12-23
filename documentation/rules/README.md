@@ -12,6 +12,8 @@
 
 ## Find a rule
 
+For an answer during play, open **Rules** in the app. Search by card name or keyword and use **Clarifications only** to narrow the results. The [lookup reference](../../src/app/(assistant)/rules/reference.ts) combines tables from these guides with shorter answers for the table.
+
 | To answer this question | Read |
 |---|---|
 | What goes on the table, how many copies, where and in what order? | [Standard setup and board layout](setup.md) |

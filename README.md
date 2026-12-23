@@ -1,6 +1,6 @@
 # Thunderstone Assistant
 
-Prepare a game of **Thunderstone Advance** with the cards you own. Generate a random setup from any of the seven sets in the catalog, pick one of 10 official scenarios, or browse the cards.
+Prepare a game of **Thunderstone Advance** with the cards you own. Generate a random setup from any of the seven sets in the catalog, pick one of 10 official scenarios, browse the cards or look up a rule during play.
 
 ## Prepare a game
 
@@ -10,6 +10,7 @@ Prepare a game of **Thunderstone Advance** with the cards you own. Generate a ra
 - **Lock cards.** In a random setup, select any hero, monster group or village card to keep it across draws. Choose **Randomize again** to redraw the rest. Select a locked card to release it, or choose **Unlock all**. Closing the dialog clears all locks.
 - **Reroll one card.** Select the circular arrow beside a random draw to replace just that card. The arrow is disabled for locked cards and when no other eligible card fits. Manually chosen extras and fixed scenarios stay as selected.
 - **Card lookup.** Open **Card Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards. Alternate monster names work too. For example, searching for *Undead • Soulstolen* finds *Undead • Horde*. Turn on **My collection only** to see cards from your boxes.
+- **Rules lookup.** Open **Rules** at `/rules`. Search by keyword or card name, or browse a topic. Try *Phoenix*, *solo scoring* or *4-4-4*. Turn on **Clarifications only** to see card rulings and entries with errata, interpretations or other notes. Each result includes its source. Use **Reset filters** to browse the full reference again.
 
 The app saves your collection and randomizer settings in this browser’s local storage without an account. Clearing site data removes them. If storage is unavailable, edits last until you reload or close the tab. Generated setups and locks are temporary.
 
@@ -30,7 +31,7 @@ The app uses Next.js App Router, React, TypeScript and Material UI.
 
 | Command | Purpose |
 | --- | --- |
-| `node --test` | Check official scenarios, random selection, collections and local storage |
+| `node --test` | Check rules search, official scenarios, random selection, collections and local storage |
 | `npm run lint` | Run ESLint |
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build |
@@ -50,6 +51,8 @@ For regular local development, leave `PAGES_BASE_PATH` unset. This keeps `npm ru
 The [card catalog](public/cards.json) and [official scenarios](public/game-setups.json) supply the data used by the [randomizer](src/app/(assistant)/randomizer/setup.ts). The [tests](tests/randomizer.test.mjs) check that scenario cards resolve within the required sets.
 
 Start with the [rules index](documentation/rules/README.md) for setup and play. The [verification record](documentation/rules/questions.md) distinguishes official rulings, community evidence, recommendations and open questions. Before changing card data or selection logic, compare the [implementation gap analysis](documentation/rules/gap-analysis.md) with the relevant rulebook and record any [unresolved rulings](documentation/rules/questions.md#unresolved).
+
+The [rules reference](src/app/(assistant)/rules/reference.ts) reads the Markdown tables for card rulings, turn actions, glossary terms, monster levels and Siege at build time. Edit those tables to update the corresponding results. For other topics, keep the short answers and source citations in `reference.ts` aligned with the guides. [Search](src/app/(assistant)/rules/search.ts) runs locally in the browser.
 
 ## License
 
