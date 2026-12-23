@@ -18,13 +18,13 @@ export function RetrievalProgress({ count, total, clear }: { count: number; tota
     );
 }
 
-type ChecklistProps = {
+export type ChecklistProps = {
     showSet: boolean;
     retrieved: string[];
     toggle: (name: string) => void;
 };
 
-function Checklist({ title, color, items, retrieved, toggle, showSet }: ChecklistProps & {
+export function Checklist({ title, color, items, retrieved, toggle, showSet }: ChecklistProps & {
     title: string;
     color: string;
     items: TableCard[];
@@ -50,7 +50,7 @@ function Checklist({ title, color, items, retrieved, toggle, showSet }: Checklis
                                 <Typography component="span" variant="body2" sx={{
                                     flex: 1, overflowWrap: "anywhere", textDecoration: checked ? "line-through" : "none",
                                 }}>{name}</Typography>
-                                <Typography component="span" variant="caption" color="text.secondary" sx={{ textAlign: "right" }}>
+                                <Typography component="span" variant="caption" color="text.secondary" sx={{ maxWidth: "47%", textAlign: "right" }}>
                                     {[detail, showSet && set, copies && `×${copies}`].filter(Boolean).join(" · ")}
                                 </Typography>
                             </Box>

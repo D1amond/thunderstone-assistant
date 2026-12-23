@@ -1,0 +1,298 @@
+.layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 20px;
+}
+
+.layout > :last-child {
+    flex: 1 1 282px;
+}
+
+.board {
+    flex: 3 1 685px;
+    container-type: inline-size;
+    min-width: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #493327;
+    box-shadow: 0 3px 6px #36221130;
+    --gap: clamp(6px, 1.3cqi, 12px);
+    --edge: clamp(10px, 2cqi, 18px);
+}
+
+.hall, .village, .row, .ranks, .decks, .siege {
+    display: grid;
+    gap: var(--gap);
+}
+
+.hall, .village {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: var(--edge);
+}
+
+.hall {
+    color: #fff7e7;
+    background: radial-gradient(ellipse at 16% 0, #65524c, transparent 57%), #241d25;
+    border-bottom: 3px double #e6b572;
+}
+
+.hall[data-side="Wilderness"] {
+    background: radial-gradient(ellipse at 16% 0, #486152, transparent 65%), #152828;
+}
+
+.hallTitle {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 8px;
+    font: 600 23px/1.2 var(--board-font);
+    color: #ffe1a8;
+}
+
+.hallTitle p {
+    color: #fff7e7;
+}
+
+.ranks {
+    grid-column: 1 / 5;
+}
+
+.decks {
+    grid-column: 5 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rank, .dungeon, .vacant, .xp, .villageMark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.rank, .dungeon {
+    min-height: 76px;
+    padding: 4px 2px;
+    border: 1px solid #f3c8898f;
+}
+
+.rank {
+    background: linear-gradient(145deg, #661e2b, #361723);
+    box-shadow: inset 0 0 0 3px #15091157;
+}
+
+.rank strong {
+    color: #ffe1a8;
+    font: 600 clamp(16px, 2.4cqi, 21px)/1.15 var(--board-font);
+}
+
+.rank[data-empty="true"] {
+    border-style: dashed;
+    background: #0002;
+    box-shadow: none;
+}
+
+.dungeon {
+    gap: 6px;
+    background: repeating-linear-gradient(45deg, #ffffff06 0 2px, transparent 2px 6px), #211d2d;
+    box-shadow: inset 0 0 0 3px #211d2d, inset 0 0 0 4px #c59c5d80, 0 2px #c7ad85;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.dungeon svg {
+    color: #ffe1a8;
+    font-size: 25px;
+}
+
+.siege {
+    grid-column: 1 / 5;
+    align-items: center;
+    font-size: 12px;
+    text-align: center;
+    gap: 4px;
+}
+
+.siege span:not(:first-child) {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    min-height: 26px;
+    border: 1px dashed #ffffff45;
+    border-radius: 4px;
+    color: #dfd4ca;
+}
+
+.siege > div:first-of-type span {
+    background: #631c2c;
+    color: white;
+    border: 1px solid #c38a72;
+}
+
+.siege > div:last-child span {
+    background: #ffcf82;
+    color: #452b15;
+    font-weight: 600;
+}
+
+.village {
+    background: radial-gradient(ellipse at 50% 32%, #fff4d8, transparent 78%), #dec295;
+    box-shadow: inset 0 0 18px #85522455;
+    row-gap: calc(var(--gap) + 3px);
+}
+
+.row {
+    grid-column: 1 / span var(--slots);
+    grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+    row-gap: calc(var(--gap) + 3px);
+}
+
+.row:nth-of-type(5) {
+    grid-column: 4 / -1;
+}
+
+.xp {
+    grid-area: 1 / 6;
+    color: #604222;
+    font-weight: 600;
+}
+
+.xp span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(150deg, #ffe6a1, #e7ae58);
+    border: 3px double #946431;
+    border-radius: 50%;
+    box-shadow: 2px 3px 0 -1px #f6cd7b, 2px 3px #8d5b2a, -3px 4px 0 -1px #edb65c, -3px 4px #8d5b2a;
+    font: 700 15px var(--board-font);
+}
+
+.familiars {
+    grid-area: 2 / 6;
+    display: grid;
+}
+
+.villageMark {
+    grid-area: 3 / 4 / auto / -1;
+    font: 600 23px/1.1 var(--board-font);
+    color: #795128;
+    gap: 0;
+}
+
+.villageMark svg {
+    width: min(120px, 95%);
+}
+
+.vacant {
+    border: 1px dashed #99784c;
+    color: #735938;
+    background: #fff8df4a;
+}
+
+.vacant svg {
+    font-size: 20px;
+}
+
+.board .tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    min-width: 0;
+    overflow: hidden;
+    background: #fffaf0;
+    border: 1px solid #614c34;
+    border-radius: 6px;
+    color: #251c1c;
+    box-shadow: 0 1px #ffedc7, 0 3px #805e38, 0 5px 5px #3b25142b;
+    --band: var(--mui-palette-cardFrames-village);
+}
+
+.tile[data-type="Hero"] { --band: var(--mui-palette-cardFrames-hero); }
+.tile[data-type="Weapon"] { --band: #663430; }
+.tile[data-type="Item"] { --band: #395445; }
+.tile[data-type="Spell"] { --band: #4f385c; }
+.tile[data-type="Villager"] { --band: #795225; }
+.tile[data-type="Deck"] { --band: var(--mui-palette-cardFrames-special); }
+
+.tile:hover, .tile:focus-visible {
+    outline: 2px solid #a43b24;
+    outline-offset: 2px;
+}
+
+.hall .tile:hover, .hall .tile:focus-visible {
+    outline-color: #ffe1a8;
+}
+
+.tile[aria-pressed="true"] {
+    background: #ddf2d9;
+    --band: #246039;
+}
+
+.ribbon {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    background: var(--band);
+    color: white;
+    padding: 4px 6px;
+    font-size: clamp(11px, 1.5cqi, 13px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.ribbon svg {
+    font-size: 15px;
+    color: #ffda95;
+}
+
+.ribbon span {
+    margin-left: auto;
+    text-align: right;
+}
+
+.name {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    padding: 5px;
+    overflow-wrap: anywhere;
+    font-size: clamp(13px, 1.7cqi, 15px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.row > * {
+    min-height: 76px;
+}
+
+.village[data-compact="true"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.village[data-compact="true"] .xp { grid-column: 5; }
+.village[data-compact="true"] .villageMark { grid-column: 5; }
+
+@container (width < 675px) {
+    .ranks, .siege, .decks { grid-column: 1 / -1; }
+    .decks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dungeon { min-height: 62px; }
+    .village, .village[data-compact="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .village .row { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr)); }
+    .village .xp, .village .familiars, .village .villageMark { grid-area: auto; }
+    .village .villageMark { grid-column: 1 / -1; grid-row: 1; flex-direction: row; gap: 8px; }
+    .village .villageMark svg { width: 64px; }
+    .village .familiars { min-height: 68px; }
+    .village[data-compact="true"] .xp { grid-column: 1 / -1; }
+    .village[data-compact="true"] .villageMark { grid-column: 1 / -1; }
+    .siege, .rank { font-size: 11px; }
+    .row > * { min-height: 68px; }
+}

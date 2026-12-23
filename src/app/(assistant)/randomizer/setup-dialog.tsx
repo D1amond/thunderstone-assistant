@@ -1,11 +1,12 @@
 import { useState } from "react";
 import {
     Accordion, AccordionDetails, AccordionSummary, Box, Button, Dialog, DialogActions, DialogContent,
-    DialogTitle, IconButton, ListItemButton, Stack, SvgIcon, Tooltip, Typography,
+    DialogTitle, IconButton, ListItemButton, Stack, SvgIcon, ToggleButton, ToggleButtonGroup, Tooltip, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
 import { CardHeading } from "./controls";
 import PrepareTable, { RetrievalProgress } from "./prepare-table";
+import TableBoard from "./table-board";
 import { tableCards } from "./table-cards";
 import {
     prepareReroll, setupSheet, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup, type SetupSheet,
@@ -91,12 +92,10 @@ function CardList({ title, rows, color, showSet, locked, toggle, reroll }: {
 
 function TableSetup({ sheet }: { sheet: SetupSheet }) {
     const { setup, players, method, difficulty, soloAdvice, reducedStacks, base, stock } = sheet;
-    const ranks = setup.board === "Wilderness" ? 4 : 3;
+    const { ranks, files, starterOpening, emptyHall } = sheet;
     const siege = method === "Siege";
     const epic = method === "Epic Thunderstone";
-    const files = players === 3 ? 4 : 5;
     const groups = sheet.monsters.map(card => card.family);
-    const starterOpening = base === "SS" && method === "Standard" && setup.sets.length === 1;
     const crystals = setup.village.includes("Unstable Crystals");
     const upgrades = setup.sets.includes("ItA") ? sheet.heroes.filter(card =>
         card.set === "ItA" || card.set === "WC"
@@ -181,7 +180,7 @@ function TableSetup({ sheet }: { sheet: SetupSheet }) {
                         </li>
                     )}
                     {!starterOpening && !siege && method !== "4-4-4" && (
-                        <li>{players === 1 && !reducedStacks ? "Leave the hall empty. Deal to rank " + ranks + " at the end of your first turn."
+                        <li>{emptyHall ? "Leave the hall empty. Deal to rank " + ranks + " at the end of your first turn."
                             : `Fill all ${ranks} ranks face up. Ignore Raid and Breach during setup.`}</li>
                     )}
                     {players === 1 && (base === "N" ? (
@@ -221,7 +220,8 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     replace: (setup: Setup) => void;
 }) {
     const [locks, setLocks] = useState<CardLocks>({});
-    const [preparing, setPreparing] = useState(false);
+    const [view, setView] = useState<"setup" | "checklist" | "board">("setup");
+    const preparing = view !== "setup";
     const [retrieved, setRetrieved] = useState<string[]>([]);
     const lockCount = Object.values(locks).flat().filter(Boolean).length;
     const sheet = setupSheet(pool, setup, options);
@@ -264,25 +264,38 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
         ? difficulty === "Solo Play" ? "Solo Play" : `Solo · ${difficulty}`
         : `${players} players`;
     const showSet = setup.sets.length > 1;
+    const checklistProps = { cards: checklist, showSet, retrieved, toggle: toggleRetrieved };
     const epic = method === "Epic Thunderstone";
     const redrawBearer = epic && !preparing ? reroll("bearer") : undefined;
 
     return (
-        <Dialog open onClose={preparing ? () => setPreparing(false) : close} aria-labelledby="setup-title"
-            fullWidth maxWidth={epic && !preparing ? "sm" : "md"}
+        <Dialog open onClose={preparing ? () => setView("setup") : close} aria-labelledby="setup-title"
+            fullWidth maxWidth={view === "board" ? "lg" : epic && !preparing ? "sm" : "md"}
             slotProps={{ paper: { sx: {
                 borderRadius: 2.5, m: { xs: 1, sm: 4 }, width: "100%",
                 maxHeight: { xs: "calc(100% - 16px)", sm: "calc(100% - 64px)" },
             } } }}>
-            <DialogTitle id="setup-title" sx={{
-                fontFamily: cardFont.style.fontFamily, fontSize: 30, fontWeight: 600, pb: 0, px: { xs: 2, sm: 3 },
+            <Stack direction="row" sx={{
+                alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 0.5,
+                pt: 2, px: { xs: 2, sm: 3 },
             }}>
-                {preparing ? "Prepare Table" : setup.name}
-            </DialogTitle>
+                <DialogTitle id="setup-title" sx={{
+                    fontFamily: cardFont.style.fontFamily, fontSize: { xs: preparing ? 23 : 30, sm: 30 }, fontWeight: 600, p: 0,
+                }}>
+                    {preparing ? "Prepare Table" : setup.name}
+                </DialogTitle>
+                {preparing && (
+                    <ToggleButtonGroup exclusive size="small" aria-label="Preparation view" value={view}
+                        onChange={(_, next) => { if (next) setView(next); }}>
+                        <ToggleButton value="checklist">Checklist</ToggleButton>
+                        <ToggleButton value="board">Board</ToggleButton>
+                    </ToggleButtonGroup>
+                )}
+            </Stack>
             {preparing && (
                 <RetrievalProgress count={retrieved.length} total={checklist.names.size} clear={() => setRetrieved([])} />
             )}
-            <DialogContent key={preparing ? "prepare" : "setup"} sx={{ px: { xs: 2, sm: 3 }, pt: 0 }}>
+            <DialogContent key={view} sx={{ px: { xs: 2, sm: 3 }, pt: 0 }}>
                 <Stack spacing={2}>
                     <Box>
                         <Typography variant="body2">
@@ -297,8 +310,10 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                             </Typography>
                         )}
                     </Box>
-                    {preparing ? (
-                        <PrepareTable cards={checklist} showSet={showSet} retrieved={retrieved} toggle={toggleRetrieved} />
+                    {view === "board" ? (
+                        <TableBoard sheet={sheet} {...checklistProps} />
+                    ) : preparing ? (
+                        <PrepareTable {...checklistProps} />
                     ) : (
                         <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5 }} aria-live="polite">
                             {extras.map(({ detail, name, group, set }) => (
@@ -345,7 +360,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                         {epic ? "Redraw Bearer" : "Randomize again"}
                     </Button>
                 )}
-                <Button variant="contained" onClick={() => setPreparing(!preparing)}
+                <Button variant="contained" onClick={() => setView(preparing ? "setup" : "checklist")}
                     sx={{ width: { xs: preparing || setup.source ? "auto" : "100%", sm: "auto" } }}
                     startIcon={
                         <SvgIcon>

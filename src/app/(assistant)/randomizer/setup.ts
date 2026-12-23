@@ -324,7 +324,7 @@ export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}):
     };
 }
 
-// Both views use the same cards, labels and original slots, even after sorting by level.
+// All views use the same cards, labels and original slots, even after sorting by level.
 export function setupSheet(pool: Pool, setup: Setup, options: Settings) {
     // Fixed setups supply their own board, cards and extras. Only carry over the player count.
     const { method, difficulty, soloAdvice } = setup.source ? defaults : options;
@@ -354,6 +354,10 @@ export function setupSheet(pool: Pool, setup: Setup, options: Settings) {
     ] as const;
     return {
         setup, players, method, difficulty, soloAdvice, base, stock, reducedStacks,
+        ranks: setup.board === "Wilderness" ? 4 : 3,
+        files: method === "Siege" ? (players === 3 ? 4 : 5) : 0,
+        starterOpening: base === "SS" && method === "Standard" && setup.sets.length === 1,
+        emptyHall: players === 1 && !reducedStacks,
         heroes: rows("Heroes", setup.heroes),
         monsters: rows("Monsters", setup.monsters).sort((a, b) => (a.level ?? Infinity) - (b.level ?? Infinity)),
         village: rows("Village", setup.village),
