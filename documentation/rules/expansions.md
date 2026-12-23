@@ -13,6 +13,8 @@ Treasure is optional. CoB’s treasure randomizer has a Monster Randomizer back.
 
 When refilling, place treasure in the lowest open rank and keep revealing into that rank until a monster covers the entire hoard. The card diagram assigns traits, Battle and Aftermath above the divider to the monster. On defeat, put the monster and all its treasure in the winner’s discard. The owner uses the text below the divider in hand. On a failed fight or other departure from the hall, remove the treasure from the game. (CoB p. 3 and RoC p. 4)
 
+**Opening deal in the app.** With Towers as the base, the sheet applies the refill procedure to the opening hall. With [Numenera](questions.md#numenera) as the base, put opening treasure on the bottom and draw again. The sources leave [mixed-set priority and a final uncovered treasure](questions.md#expansion-verification) unresolved.
+
 ## Guardian and Summoner setup
 
 - **Normal Guardian.** After placing the normal Bearer packet, shuffle the Guardian with ten cards from the remainder and place this eleven-card packet directly above the base. Place the remaining deck on top. Archdruid is the Guardian and King Caelan the Bearer supplied in RoC. A previous set’s Bearer may serve as a normal Guardian. Track its assigned role. (RoC pp. 2–3)
@@ -28,7 +30,7 @@ These counts are **derived checks before dealing**. Start with ten dungeon entri
 
 1. Take the ten cards from each of Ooze • Cavern and Worm • Vermin, plus ten Horde placeholders. Keep the ten Soulstolen in a separate face-up stack with Health 4 on top and 13 on the bottom. (*Thunderstone Advance: Rules of Play*, pp. 5, 21 and CoB pp. 2, 6)
 2. Shuffle the 30 entries with all six Treasures of Caligin. Shuffle Xobmokt, Ichor King into ten cards from that mix for the bottom packet. Place the other 26 cards on top. **26 + 11 = 37**. (CoB pp. 2–3, 6)
-3. Fill the three Dungeon ranks for multiplayer. Replace each revealed placeholder with the next Soulstolen. For treasure, the setup sheet [applies the refill rule to the opening deal](questions.md#provisional). Keep dealing into that rank until a monster covers the treasure. This can use more than three cards. (*Thunderstone Advance: Rules of Play*, pp. 8, 21, 28 and CoB p. 3)
+3. Fill the three Dungeon ranks for multiplayer. Replace each revealed placeholder with the next Soulstolen. For treasure, the setup sheet [applies the refill rule to the opening deal](#treasure-groups). Keep dealing into that rank until a monster covers the treasure. This can use more than three cards. (*Thunderstone Advance: Rules of Play*, pp. 8, 21, 28 and CoB p. 3)
 
 ### Monster Problems — 32 dungeon cards
 
@@ -63,13 +65,13 @@ Each row fixes the whole selection. An asterisk marks a Towers of Ruin component
 
 ## Printed names and catalog lookup
 
-Keep the labels from each printed table. The [catalog lookup](../../src/app/(assistant)/randomizer/setup.ts) translates the first two scenario labels for finding components. The Efreet spelling differs between sources and needs no translation for the printed scenarios.
+Keep the labels from each printed table. The [catalog lookup](../../src/app/(assistant)/randomizer/setup.ts) uses the [community-corroborated names](questions.md#community-corroborated) to find the matching components.
 
 | Printed label | Catalog entry | Evidence and status |
 |---|---|---|
 | Humanoid • Ogre | Ogre • Humanoid | Goron’s Den (CoB p. 6) reverses the order in *Thunderstone Advance: Rules of Play*, p. 5. App alias. |
 | Undead • Soulstolen | Undead • Horde | Ichor Pit (CoB p. 6) uses the monster name. The base inventory groups Soulstolen with placeholders (*Thunderstone Advance: Rules of Play*, pp. 5, 21). App alias. |
-| Djinn • Efreet | Djinni • Efreet | The base inventory uses Djinn, while Tower of Contempt and Halls of Black Flame use Djinni (*Thunderstone Advance: Rules of Play*, pp. 5, 36 and CoB p. 7). The [randomizer spelling](questions.md#open-questions) remains unverified. |
+| Djinn • Efreet | Djinni • Efreet | The base inventory uses Djinn, while Tower of Contempt and Halls of Black Flame use Djinni (*Thunderstone Advance: Rules of Play*, pp. 5, 36 and CoB p. 7). The [physical randomizer](questions.md#setup-decisions) still needs a check. |
 
 ## Card rulings and errata
 

@@ -73,14 +73,21 @@ export function buildPool(catalog: Release[]) {
 export type Pool = ReturnType<typeof buildPool>;
 type Card = Pool[number];
 
-// Caverns of Bane p. 6 uses different labels from Thunderstone Advance: Rules of Play p. 5.
-// Keep the printed names in the scenarios and use these aliases only for component lookup.
+// Preserve source labels in scenarios. See documentation/rules/questions.md for the
+// Towers inventory (p. 5), Caverns scenarios (p. 6) and later rule transcriptions.
 const aliases: Record<string, string> = {
     "Humanoid • Ogre": "Ogre • Humanoid",
     "Undead • Soulstolen": "Undead • Horde",
+    "Djinn • Efreet": "Djinni • Efreet",
+    "Colossal – Giant": "Behemoth • Giant",
+    "Ultraterrestrial": "Ultraterrestial",
 };
 export function catalogName(name: string) {
     return aliases[name] ?? name;
+}
+
+export function monsterAliases(family: string) {
+    return Object.keys(aliases).filter(label => aliases[label] === family);
 }
 
 export function supportsMethod(method: Method, { players, sets }: Settings) {

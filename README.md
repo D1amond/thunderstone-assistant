@@ -9,7 +9,7 @@ Prepare a game of **Thunderstone Advance** with the cards you own. Generate a ra
 - **Random setup.** Choose one or more base sets from *Towers of Ruin*, *Worlds Collide*, *Numenera* and *Starter Set*. Add any of *Caverns of Bane*, *Root of Corruption* and *Into the Abyss*. Choose the player count, board and setup method, then select **Randomize**. For mixed collections, the setup sheet shows each card's set and uses the first selected base in the order listed here for the board and basic supplies.
 - **Lock cards.** In a random setup, select any hero, monster group or village card to keep it across draws. Choose **Randomize again** to redraw the rest. Select a locked card to release it, or choose **Unlock all**. Closing the dialog clears all locks.
 - **Reroll one card.** Select the circular arrow beside a random draw to replace just that card. The arrow is disabled for locked cards and when no other eligible card fits. Manually chosen extras and fixed scenarios stay as selected.
-- **Card lookup.** Open **Card Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards. Turn on **My collection only** to see cards from your boxes.
+- **Card lookup.** Open **Card Catalog** at `/catalog`. Search by name, filter by set, card type or class, and group results by family to compare related cards. Alternate monster names work too. For example, searching for *Undead • Soulstolen* finds *Undead • Horde*. Turn on **My collection only** to see cards from your boxes.
 
 The app saves your collection and randomizer settings in this browser’s local storage without an account. Clearing site data removes them. If storage is unavailable, edits last until you reload or close the tab. Generated setups and locks are temporary.
 
@@ -49,7 +49,7 @@ For regular local development, leave `PAGES_BASE_PATH` unset. This keeps `npm ru
 
 The [card catalog](public/cards.json) and [official scenarios](public/game-setups.json) supply the data used by the [randomizer](src/app/(assistant)/randomizer/setup.ts). The [tests](tests/randomizer.test.mjs) check that scenario cards resolve within the required sets.
 
-Before changing card data or selection logic, start with the [rules index](documentation/rules/README.md). Compare the [implementation gap analysis](documentation/rules/gap-analysis.md) with the relevant rulebook and record unresolved rulings in [open questions](documentation/rules/questions.md).
+Start with the [rules index](documentation/rules/README.md) for setup and play. The [verification record](documentation/rules/questions.md) distinguishes official rulings, community evidence, recommendations and open questions. Before changing card data or selection logic, compare the [implementation gap analysis](documentation/rules/gap-analysis.md) with the relevant rulebook and record any [unresolved rulings](documentation/rules/questions.md#unresolved).
 
 ## License
 

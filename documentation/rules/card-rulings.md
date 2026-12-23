@@ -14,7 +14,7 @@ Use the printed cards for full abilities. The First Rule gives conflicting card 
 | Bounty Hunter | Use total gold showing for its Spoils buy. Buying Filigree Amulet can enable another buy. | 29 |
 | Caliginite | The bonus depends on a remaining Darkness penalty to Total Attack Value. | 29 |
 | Dancing Sword | Provides Light and Magic Attack by itself. Equipping it adds its Physical and Magic Attack to the equipped hero. | 19, 29 |
-| Deepstrider | Revealed dungeon cards may go to the top or bottom. This can set up Ranger’s Wilderness Map. See the [solo restriction](solo.md#turn-sequence-and-scoring) and the [open question](questions.md#open-questions) about top-only use. | 27, 29, 38 |
+| Deepstrider | Revealed dungeon cards may go to the top or bottom. This can set up Ranger’s Wilderness Map. In solo, [omitting Deepstrider is recommended](solo.md#solo-selection-advice). A top-only exception remains [unconfirmed](questions.md#play-and-variant-questions). | 27, 29, 38 and CoB p. 5 |
 | Drua | A Village/Dungeon ability may be used in either action. | 30 |
 | Dwarven Ancestor | Darkness remains when available Light fails to cancel the entire penalty. | 30 |
 | Dwarven Bear Hammer | A dwarf can equip it even at zero Strength. Other heroes must meet Weight normally. | 30 |
@@ -40,5 +40,5 @@ Use the printed cards for full abilities. The First Rule gives conflicting card 
 | Thorned Walker | Destroy the specified monsters from hand. | 32 |
 | Thundermage Bolter | May take rank 1 directly to discard, end the turn and score its VP later. There is no combat, Battle, Aftermath, Spoils or XP. The player may fight normally instead. | 32 |
 | Thunderstone Shard | Two per starting deck. Special classification. No further acquisition in this game. | 32 |
-| Veteran Trainer | Count monsters in hand for the Village ability. Its Spoils can level a hero outside the village. | 33 |
+| Veteran Trainer | Count monsters in hand for the Village ability. For Spoils, destroy the Trainer to level one hero without paying XP or visiting the village. [XP timing](questions.md#xp-and-spoils) does not affect this upgrade. | 33 |
 | Whetmage | Dungeon leveling precedes combat. Level 3 can level all heroes in hand. The same hero cannot level twice. | 33 |

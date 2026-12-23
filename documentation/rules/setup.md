@@ -15,7 +15,7 @@ Choose **one** method. Both lead to the same table preparation below. If you are
 
 Randomizers identify the matching playing cards. Their sample text describes the group. Basic cards, special cards and Bearers have no randomizers in this box. Set the randomizers aside after selection. Passing the monster randomizers around is a play hint. (pp. 6–8)
 
-1. **Opposition.** Reveal monster randomizers until you have one group each of levels 1, 2 and 3. Skip repeated levels. For [Nightmare](solo.md#supplies-and-opposition), use its separate level restrictions instead. Read the level just below the group name and use the full name, such as Dragon • Fire. Draw one actual Bearer at random and show it to everyone. Towers of Ruin supplies Belac, Orseg and Stramst. (pp. 5, 8, 38)
+1. **Opposition.** Reveal monster randomizers until you have one group each of levels 1, 2 and 3. Skip repeated levels. For [Nightmare](solo.md#supplies-and-opposition), use its separate level restrictions instead. Read the level just below the group name or check the [nine Towers groups by level](questions.md#community-corroborated). Draw one actual Bearer at random and show it to everyone. Towers of Ruin supplies Belac, Orseg and Stramst. (pp. 5, 8, 38)
 2. **Heroes.** Take the top four hero randomizers. Each represents a whole family, including the differently named higher levels. (pp. 8–9)
 3. **Village.** Reveal one village randomizer at a time. Accept it if its type has a free [slot after reserving the basics](#reading-the-boards). Otherwise skip it. Stop at eight accepted stacks. Some spaces will remain empty. (pp. 8–9)
 

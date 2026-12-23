@@ -21,17 +21,18 @@
 | What comes in the box, and which selections change preparation? | [Physical inventory and special cards](special-cards.md) |
 | What does a rule term mean, and when does it apply? | [Terminology and play reference](terminology.md) and [card-specific rulings](card-rulings.md) |
 | Which rules does the project support, and how could support be checked? | [Implementation gap analysis and acceptance scenarios](gap-analysis.md) |
-| Which rulings are confirmed, provisional or still open? | [Verification record](questions.md) |
+| Which answers come from the publisher, community sources or our own recommendations? | [Verification record](questions.md) and [unresolved questions](questions.md#unresolved) |
+| Which level is each Towers monster group? | [Levels and names](questions.md#community-corroborated) |
 
 ## Releases and sources
 
 | Release | Role in the app | Evidence available here |
 |---|---|---|
-| Towers of Ruin | Base set, four printed setups | [Thunderstone Advance: Rules of Play](../sources/rulebook.pdf) (AEG, 2012) and the [box check](questions.md#resolved) |
+| Towers of Ruin | Base set, four printed setups | [Thunderstone Advance: Rules of Play](../sources/rulebook.pdf) (AEG, 2012) and the [box check](questions.md#officially-confirmed) |
 | Caverns of Bane | Expansion, three printed scenarios | [Thunderstone Advance: Caverns of Bane](../sources/caverns-of-bane-rulebook.pdf), including base-game errata on p. 5 |
 | Root of Corruption | Expansion, three printed scenarios and Siege | [Thunderstone Advance: Root of Corruption](../sources/root-of-corruption-rulebook.pdf), including the FAQ on p. 9 |
-| Worlds Collide, Numenera, Starter Set | Additional base sets | [Catalog and secondary references](questions.md#additional-releases). Official rulebooks still needed. |
-| Into the Abyss | Additional expansion | [Catalog and secondary references](questions.md#additional-releases). Official rulebook still needed. |
+| Worlds Collide, Numenera, Starter Set | Additional base sets | [Community inventories, reviews and rule transcriptions](questions.md#additional-releases). Printed books still needed. |
+| Into the Abyss | Additional expansion | [Designer’s hero counts and community inventory](questions.md#into-the-abyss). Printed book still needed. |
 
 Page citations use the printed numbers in the named book. Some PDF pages contain two printed pages. The First Rule gives conflicting card text priority (*Thunderstone Advance: Rules of Play*, p. 12). Apply a preset or variant’s changes once chosen. The guides distinguish recommendations, diagram readings, derived checks and app choices from printed rules. Other editions, including Thunderstone Quest, need their own sources.
 

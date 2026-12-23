@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import PageHeader from "../page-header";
 import { usePreferences } from "../preferences";
+import { monsterAliases } from "../randomizer/setup";
 
 interface Card {
     name: string;
@@ -50,12 +51,15 @@ const compare = (a: string, b: string) => a.localeCompare(b, "en", { numeric: tr
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’‘]/g, "'");
 const cards = data.flatMap(set => set.contents.flatMap((group: Group) => {
     const batches = [{ name: "", cards: group.cards ?? [] }, ...(group.families ?? [])];
-    return batches.flatMap(batch => batch.cards.map(card => {
-        const classes = [card.class ?? []].flat().filter(Boolean);
-        const search = normalize([card.name, card.text, batch.name, set.set, set.abbr,
-            group.type, categories[group.type], ...classes].join(" "));
-        return { ...card, classes, search, family: batch.name, type: group.type, set: set.set, abbr: set.abbr };
-    }));
+    return batches.flatMap(batch => {
+        const aliases = group.type === "Monsters" ? monsterAliases(batch.name) : [];
+        return batch.cards.map(card => {
+            const classes = [card.class ?? []].flat().filter(Boolean);
+            const search = normalize([card.name, card.text, batch.name, ...aliases, set.set, set.abbr,
+                group.type, categories[group.type], ...classes].join(" "));
+            return { ...card, classes, search, family: batch.name, type: group.type, set: set.set, abbr: set.abbr };
+        });
+    });
 })).map((card, id) => ({ ...card, id }));
 const batchSize = 24;
 

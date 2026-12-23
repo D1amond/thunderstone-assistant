@@ -49,7 +49,8 @@ After the optional purchase step, you may spend XP to level up one or more heroe
 
 Resolve Aftermath for the opposing monster and any present hero or village cards, win or lose. A card gained through Battle normally goes to discard. Monster cards in hand provide neither Aftermath nor Spoils for this fight. (pp. 12, 19–22)
 
-- **Victory.** Gain the monster in your discard pile and collect its XP. Eligible Spoils are optional. Each Spoils buy can use the full gold value of the cards still in hand. See the [timing question](questions.md#open-questions) about using newly earned XP. (pp. 15, 20, 40)
+- **Victory.** Put the monster in your discard pile and collect its XP, then resolve any eligible Spoils you choose. Each Spoils buy can use the full gold value of the cards still in hand. The numbered steps on pp. 15 and 40 put XP first, though p. 20 discusses Spoils first.
+- **Recommended timing.** If a Spoils ability costs XP, count the [XP earned in this fight](questions.md#xp-and-spoils) toward that cost. Veteran Trainer’s upgrade is free (p. 33).
 - **Defeat.** A normal undefeated monster retreats to the bottom of the dungeon deck. See [Guardians](special-cards.md#rules-triggered-by-a-component), [solo](solo.md) and [Siege](expansions.md#siege-optional-cooperative-mode) for exceptions. (pp. 20, 23, 38)
 
 In standard play, slide monsters toward rank 1 to close gaps. Refill from the lowest empty rank. Resolve Breach as a monster reaches rank 1 and Raid as a monster is revealed in the hall. (pp. 18, 20–21)
@@ -57,3 +58,5 @@ In standard play, slide monsters toward rank 1 to close gaps. Refill from the lo
 ## End of game
 
 **Multiplayer scoring.** Finish the current turn if the Bearer is defeated or reaches rank 1. Count VP across each player’s hand, deck and discard, including scoring heroes and village cards. Highest VP wins. Break a tie in favor of the tied player with the Bearer, then by most XP if still tied. No further tiebreak is supplied. [Solo](solo.md#turn-sequence-and-scoring) has a different escape condition and score comparison. (pp. 10, 24, 38)
+
+**Optional house rule.** If multiplayer leaders remain tied after both checks, [share the victory](questions.md#variants-and-scoring). In solo, a tie loses (p. 38).

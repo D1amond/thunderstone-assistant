@@ -138,13 +138,20 @@ function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settin
                     {setup.setting && <li>Set out {setup.setting} with a d20 and check when to roll.</li>}
                     {epic ? (
                         <>
-                            <li>Shuffle all level 1 heroes into four equal stacks. Shuffle each village type separately into three equal weapon stacks and two each of items, spells and villagers. The book leaves leftover cards unspecified.</li>
+                            <li>
+                                Shuffle all level 1 heroes into four stacks.
+                                {base === "ToR" && setup.sets.length === 1
+                                    ? " Optional house rule for the 66 heroes in Towers of Ruin alone — deal 17 / 17 / 16 / 16."
+                                    : " Divide them equally. The book gives no rule for leftovers."}
+                            </li>
+                            <li>Shuffle each village type separately into three equal weapon stacks and two each of items, spells and villagers.</li>
                             <li>From the top, stack {4 * players} level 1 monsters, 10 level 2, then 6 level 3. Shuffle 4 more level 3 monsters with the Bearer for the bottom five.</li>
                         </>
                     ) : (
                         <li>
                             Stack each hero family in level order, level 1 on top.
-                            {reducedStacks ? " Use 3 / 2 / 1 cards per stack." : !setup.heroes.includes("Isri") && " Use 6 / 4 / 2 cards for levels 1–3."}
+                            {reducedStacks ? " Use 3 / 2 / 1 cards per stack." : " Use 6 / 4 / 2 cards for levels 1–3."}
+                            {!reducedStacks && setup.heroes.includes("Isri") && " For Isri, the catalog lists 6 / 6 / 2 instead."}
                             {" "}Use {reducedStacks ? 4 : 8} copies of each village card{crystals && !reducedStacks ? " except Unstable Crystals (16)" : ""}.
                             {base === "SS" && !siege && " Arrange the village stacks in two rows of four."}
                         </li>
@@ -156,7 +163,7 @@ function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settin
                         <li>Use the ten Undead • Horde placeholders in the monster pool. Stack the Soulstolen separately, Health 4 on top through 13 on the bottom.</li>
                     )}
                     {groups.includes("Abyssal • Horde") && (
-                        <li>Use the ten Doomspawn placeholders in the monster pool. Keep the Doomspawn in a separate stack, Health 4 on top through 13 on the bottom.</li>
+                        <li>Use the ten Doomspawn placeholders in the monster pool. We suggest stacking Doomspawn separately, Health 4 on top through 13 on the bottom.</li>
                     )}
                     {groups.includes("Summoner • Old World") && (
                         <li>Use ten Thrall Summoners in the monster pool. Keep the twelve different thralls in their own deck.</li>
@@ -176,7 +183,7 @@ function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settin
                             <li>Deal one face-down monster to rank 3 of each file.</li>
                         </>
                     ) : method === "4-4-4" ? (
-                        <li>Shuffle four random level 2 and four random level 3 monsters with the Bearer. Fill all {ranks} ranks with random level 1 monsters. We suggest placing the remaining shuffled monsters above the Bearer packet.</li>
+                        <li>Shuffle four random level 2 and four random level 3 monsters with the Bearer. Fill all {ranks} ranks with random level 1 monsters. We suggest shuffling the remaining monsters and placing them on top of the nine-card Bearer packet.</li>
                     ) : !epic && (
                         <li>
                             {starterOpening ? "Deal three random Bestial • Humanoid monsters face up. Shuffle the remaining 27 monsters together."
@@ -191,9 +198,18 @@ function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settin
                             : `Fill all ${ranks} ranks face up. Ignore Raid and Breach during setup.`}</li>
                     )}
                     {players === 1 && (base === "N" ? (
-                        <li>After a victory, {difficulty === "Hard" ? "refill the hall as usual" : "skip the turn-end monster draw"}.
+                        <li>After a victory, {difficulty === "Hard" ? "refill the hall at turn end" : "skip the turn-end monster draw"}.
+                            {" "}After a loss, put the undefeated monster in the monster score pile.
                             {" "}Consider leaving out cards that reorder the hall or move monsters to the bottom of the deck.</li>
-                    ) : <li>Do not use abilities that move monsters to the bottom of the deck.</li>)}
+                    ) : (
+                        <li>
+                            Do not use abilities that move monsters to the bottom of the deck.
+                            {base === "ToR" && setup.heroes.includes("Deepstrider") && " We recommend leaving Deepstrider’s rearrangement ability unused, even for top-only moves."}
+                        </li>
+                    ))}
+                    {players === 1 && base === "ToR" && (
+                        <li>Leave undefeated monsters in the hall. When drawing into rank {ranks} at turn end, we suggest pushing only as far as the first gap.</li>
+                    )}
                     {players === 1 && soloAdvice && base === "ToR" && <li>Also leave Imp and Dire Wolf out of the familiar deck.</li>}
                 </Stack>
                 <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1.5 }}>
