@@ -6,11 +6,13 @@ import {
 import { cardFont } from "../fonts";
 import { CardHeading } from "./controls";
 import PrepareTable, { RetrievalProgress } from "./prepare-table";
+import SetupSharing from "./setup-sharing";
 import { SpecialPreparation } from "./special-preparation";
 import TableBoard from "./table-board";
 import { keepTableChecks, tableCards, type TableChecks } from "./table-cards";
 import {
-    prepareReroll, setupSheet, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup, type SetupSheet,
+    prepareReroll, setupSheet, type CardLocks, type Pool, type RandomSetup, type Releases,
+    type RerollGroup, type Settings, type Setup, type SetupSheet,
 } from "./setup";
 
 function RerollButton({ name, reroll, locked }: { name: string; reroll?: () => void; locked?: boolean }) {
@@ -187,7 +189,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     options: Settings;
     close: () => void;
     redraw: (locks: CardLocks) => void;
-    replace: (setup: Setup) => void;
+    replace: (setup: RandomSetup) => void;
 }) {
     const [locks, setLocks] = useState<CardLocks>({});
     const [view, setView] = useState<"setup" | "checklist" | "board">("setup");
@@ -260,6 +262,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                 }}>
                     {preparing ? "Prepare Table" : setup.name}
                 </DialogTitle>
+                {!preparing && <SetupSharing setup={setup} options={options} />}
                 {preparing && (
                     <ToggleButtonGroup exclusive size="small" aria-label="Preparation view" value={view}
                         onChange={(_, next) => { if (next) setView(next); }}>
