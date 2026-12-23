@@ -68,7 +68,8 @@ export function boardLayout(sheet: SetupSheet, cards: TableCards) {
     const beside = [
         ...cards.monsters.filter(card => card.detail === "Side deck"),
         ...cards.extras.filter(card => card.detail === "Setting"),
-        ...cards.supplies.filter(card => card.name === "Thunderstone Shard" || (sheet.base === "SS" && card.copies))
+        ...cards.supplies.filter(card => card.name === "Thunderstone Shard" ||
+            (sheet.base === "SS" && ["Regular", "Longspear", "Torch"].includes(card.name)))
             .map(card => ({ ...card, detail: "Starting decks" })),
     ];
     return {

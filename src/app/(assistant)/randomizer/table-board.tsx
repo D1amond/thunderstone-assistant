@@ -3,6 +3,7 @@ import { cardFont } from "../fonts";
 import { boardLayout, type BoardSlot, type SlotType } from "./board-layout";
 import { BoardIcon } from "./controls";
 import { Checklist, type ChecklistProps } from "./prepare-table";
+import { PreparationInfo } from "./special-preparation";
 import type { SetupSheet } from "./setup";
 import type { TableCard, TableCards } from "./table-cards";
 import styles from "./table-board.module.css";
@@ -25,13 +26,13 @@ function SymbolIcon({ type }: { type: keyof typeof symbols }) {
     );
 }
 
-function StackTile({ card, type, label, retrieved, toggle, showSet }: ChecklistProps & {
+function StackTile({ card, type, label, retrieved, toggle, showSet, progress }: ChecklistProps & {
     card: TableCard;
     type: SlotType | "Deck";
     label?: string;
 }) {
     const checked = retrieved.includes(card.name);
-    return (
+    const tile = (
         <ButtonBase className={styles.tile} data-type={type} aria-pressed={checked}
             title={`${checked ? "Uncheck" : "Check off"} ${card.name}`} onClick={() => toggle(card.name)}>
             <span className={styles.ribbon}>
@@ -41,6 +42,13 @@ function StackTile({ card, type, label, retrieved, toggle, showSet }: ChecklistP
             </span>
             <span className={styles.name}>{label ?? card.name}</span>
         </ButtonBase>
+    );
+    if (!card.preparation) return tile;
+    return (
+        <div className={styles.preparation}>
+            {tile}
+            <PreparationInfo name={card.name} steps={card.preparation} {...progress} />
+        </div>
     );
 }
 

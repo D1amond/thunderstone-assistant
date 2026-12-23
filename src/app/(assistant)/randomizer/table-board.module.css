@@ -270,6 +270,22 @@
     font-weight: 500;
 }
 
+.preparation {
+    position: relative;
+    display: grid;
+    min-width: 0;
+}
+
+.preparation .name {
+    padding-right: 32px;
+}
+
+.preparation > button:last-of-type {
+    position: absolute;
+    right: 1px;
+    bottom: 4px;
+}
+
 .row > * {
     min-height: 76px;
 }
