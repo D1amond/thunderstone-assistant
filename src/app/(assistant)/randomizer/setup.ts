@@ -323,3 +323,44 @@ export function randomize(pool: Pool, options: Settings, locks: CardLocks = {}):
         ...drawOpposition(cards, options, locks.monsters),
     };
 }
+
+// Both views use the same cards, labels and original slots, even after sorting by level.
+export function setupSheet(pool: Pool, setup: Setup, options: Settings) {
+    // Fixed setups supply their own board, cards and extras. Only carry over the player count.
+    const { method, difficulty, soloAdvice } = setup.source ? defaults : options;
+    const { players } = options;
+    const cards = pool.filter(card => setup.sets.includes(card.set));
+    const base = baseSet(setup.sets);
+    const reducedStacks = players === 1 && (difficulty === "Warrior" || difficulty === "Nightmare");
+    const stock = {
+        regular: base === "SS" ? 0 : players * 3,
+        longspear: base === "SS" ? 0 : players * (base === "ToR" ? 3 : 2),
+        torch: base === "SS" ? 0 : players * (base === "ToR" ? 3 : 1),
+    };
+
+    function rows(type: "Heroes" | "Monsters" | "Village", names: string[]) {
+        return names.map((name, index) => {
+            const family = catalogName(name);
+            const card = cards.find(entry => entry.type === type && entry.name === family);
+            const detail = card?.level ? `Lv. ${card.level}` : type === "Village" ? card?.slot : undefined;
+            return { name, index, family, set: card?.set, level: card?.level, detail };
+        });
+    }
+    const extras = [
+        ["Thunderstone Bearer", setup.bearer, method !== "Epic Thunderstone" && "bearer"],
+        ["Guardian", setup.guardian, false],
+        ["Treasure", setup.treasure, options.treasure === "Draw" && "treasure"],
+        ["Setting", setup.setting, options.setting === "Random" && "setting"],
+    ] as const;
+    return {
+        setup, players, method, difficulty, soloAdvice, base, stock, reducedStacks,
+        heroes: rows("Heroes", setup.heroes),
+        monsters: rows("Monsters", setup.monsters).sort((a, b) => (a.level ?? Infinity) - (b.level ?? Infinity)),
+        village: rows("Village", setup.village),
+        extras: extras.flatMap(([detail, name, group]) => name
+            ? [{ detail, name, group: !setup.source && group, set: cards.find(card => card.name === name)?.set }]
+            : []),
+    };
+}
+
+export type SetupSheet = ReturnType<typeof setupSheet>;

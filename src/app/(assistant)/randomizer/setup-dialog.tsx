@@ -4,8 +4,11 @@ import {
     DialogTitle, IconButton, ListItemButton, Stack, SvgIcon, Tooltip, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
+import { CardHeading } from "./controls";
+import PrepareTable, { RetrievalProgress } from "./prepare-table";
+import { tableCards } from "./table-cards";
 import {
-    baseSet, catalogName, prepareReroll, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup,
+    prepareReroll, setupSheet, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup, type SetupSheet,
 } from "./setup";
 
 function RerollButton({ name, reroll, locked }: { name: string; reroll?: () => void; locked?: boolean }) {
@@ -37,41 +40,27 @@ function LockIcon({ locked }: { locked: boolean }) {
     );
 }
 
-function CardList({ title, names, pool, color, showSet, locked, toggle, reroll }: {
+function CardList({ title, rows, color, showSet, locked, toggle, reroll }: {
     title: "Heroes" | "Monsters" | "Village";
-    names: string[];
-    pool: Pool;
+    rows: SetupSheet[keyof CardLocks];
     color: string;
     showSet: boolean;
     locked?: readonly (string | undefined)[];
     toggle?: (index: number) => void;
     reroll: (index: number) => (() => void) | undefined;
 }) {
-    const rows = names.map((name, index) => ({
-        name, index,
-        card: pool.find(entry => entry.type === title && entry.name === catalogName(name)),
-    }));
-    if (title === "Monsters") {
-        rows.sort((a, b) => (a.card?.level ?? Infinity) - (b.card?.level ?? Infinity));
-    }
     return (
         <Box>
-            <Typography component="h3" sx={{
-                bgcolor: color, color: "background.paper", px: 1.5, py: 0.5, borderRadius: 1,
-                fontFamily: cardFont.style.fontFamily, fontWeight: 600, fontSize: 20,
-            }}>
-                {title}
-            </Typography>
+            <CardHeading title={title} color={color} />
             <Stack component="ul" sx={{ listStyle: "none", "& li + li": { borderTop: "1px solid #e8ddcc" } }}>
-                {rows.map(({ name, card, index }) => {
-                    const detail = card?.level ? `Lv. ${card.level}` : card?.type === "Village" ? card.slot : "";
+                {rows.map(({ name, set, detail, index }) => {
                     const pinned = !!locked?.[index];
                     const label = (
                         <>
                             <Typography component="span" variant="body2" aria-live="polite"
                                 sx={{ flex: 1, overflowWrap: "anywhere", fontWeight: pinned ? 600 : 400 }}>{name}</Typography>
                             <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
-                                {[detail, showSet && card?.set].filter(Boolean).join(" · ")}
+                                {[detail, showSet && set].filter(Boolean).join(" · ")}
                             </Typography>
                         </>
                     );
@@ -100,19 +89,17 @@ function CardList({ title, names, pool, color, showSet, locked, toggle, reroll }
     );
 }
 
-function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settings; cards: Pool }) {
-    const { players, method, difficulty, soloAdvice } = settings;
-    const reducedStacks = players === 1 && (difficulty === "Warrior" || difficulty === "Nightmare");
+function TableSetup({ sheet }: { sheet: SetupSheet }) {
+    const { setup, players, method, difficulty, soloAdvice, reducedStacks, base, stock } = sheet;
     const ranks = setup.board === "Wilderness" ? 4 : 3;
     const siege = method === "Siege";
     const epic = method === "Epic Thunderstone";
     const files = players === 3 ? 4 : 5;
-    const groups = setup.monsters.map(catalogName);
-    const base = baseSet(setup.sets);
+    const groups = sheet.monsters.map(card => card.family);
     const starterOpening = base === "SS" && method === "Standard" && setup.sets.length === 1;
     const crystals = setup.village.includes("Unstable Crystals");
-    const upgrades = setup.sets.includes("ItA") ? cards.filter(card =>
-        card.type === "Heroes" && (card.set === "ItA" || card.set === "WC") && setup.heroes.includes(card.name)
+    const upgrades = setup.sets.includes("ItA") ? sheet.heroes.filter(card =>
+        card.set === "ItA" || card.set === "WC"
     ).map(card => card.name) : [];
     return (
         <Accordion variant="outlined" disableGutters defaultExpanded={epic} sx={{ "&::before": { display: "none" } }}>
@@ -123,10 +110,10 @@ function TableSetup({ setup, settings, cards }: { setup: Setup; settings: Settin
                 <Stack component="ul" spacing={1} sx={{ pl: 2, typography: "body2" }}>
                     <li>Each player shuffles 6 Regular, 2 Longspear, 2 Torch and 2 Thunderstone Shards, then draws 6.</li>
                     {base === "ToR" ? (
-                        <li>Stock {players * 3} copies each of Regular, Longspear and Torch in the village. Set out XP and shuffle the curse and familiar decks separately.</li>
+                        <li>Stock {stock.regular} copies each of Regular, Longspear and Torch in the village. Set out XP and shuffle the curse and familiar decks separately.</li>
                     ) : (
                         <>
-                            {base !== "SS" && <li>Stock {players * 3} Regular, {players * 2} Longspear and {players} Torch in the village.</li>}
+                            {base !== "SS" && <li>Stock {stock.regular} Regular, {stock.longspear} Longspear and {stock.torch} Torch in the village.</li>}
                             {base === "N" ? (
                                 <li>Put the XP tokens in the bag.</li>
                             ) : (
@@ -234,11 +221,28 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     replace: (setup: Setup) => void;
 }) {
     const [locks, setLocks] = useState<CardLocks>({});
+    const [preparing, setPreparing] = useState(false);
+    const [retrieved, setRetrieved] = useState<string[]>([]);
     const lockCount = Object.values(locks).flat().filter(Boolean).length;
+    const sheet = setupSheet(pool, setup, options);
+    const { method, difficulty, players, extras } = sheet;
+    const checklist = tableCards(sheet);
+
+    function toggleRetrieved(name: string) {
+        setRetrieved(current => current.includes(name)
+            ? current.filter(item => item !== name)
+            : [...current, name]);
+    }
 
     function reroll(group: RerollGroup, index = 0) {
         const draw = prepareReroll(pool, options, setup, group, index);
-        return draw && (() => replace(draw()));
+        return draw && (() => {
+            const next = draw();
+            // A replaced monster can also remove a side deck from the checklist.
+            const { names } = tableCards(setupSheet(pool, next, options));
+            setRetrieved(current => current.filter(name => names.has(name)));
+            replace(next);
+        });
     }
 
     function listProps(group: keyof CardLocks) {
@@ -251,40 +255,39 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
             });
         }
         return {
-            names, locked: locks[group], toggle: setup.source ? undefined : toggle, pool: cards, showSet,
+            rows: sheet[group], locked: locks[group], toggle: setup.source ? undefined : toggle, showSet,
             reroll: (index: number) => reroll(group, index),
         };
     }
 
-    // Fixed setups supply their own board, cards and extras. Only carry over the player count.
-    const settings = setup.source
-        ? { ...options, method: "Standard" as const, difficulty: "Solo Play" as const, soloAdvice: false }
-        : options;
-    const players = settings.players === 1
-        ? settings.difficulty === "Solo Play" ? "Solo Play" : `Solo · ${settings.difficulty}`
-        : `${settings.players} players`;
-    const cards = pool.filter(card => setup.sets.includes(card.set));
+    const playerLabel = players === 1
+        ? difficulty === "Solo Play" ? "Solo Play" : `Solo · ${difficulty}`
+        : `${players} players`;
     const showSet = setup.sets.length > 1;
-    const epic = settings.method === "Epic Thunderstone";
-    const redrawBearer = epic ? reroll("bearer") : undefined;
-    const extras = [
-        ["Thunderstone Bearer", setup.bearer, !epic && "bearer"],
-        ["Guardian", setup.guardian, false],
-        ["Treasure", setup.treasure, settings.treasure === "Draw" && "treasure"],
-        ["Setting", setup.setting, settings.setting === "Random" && "setting"],
-    ] as const;
+    const epic = method === "Epic Thunderstone";
+    const redrawBearer = epic && !preparing ? reroll("bearer") : undefined;
 
     return (
-        <Dialog open onClose={close} fullWidth maxWidth={epic ? "sm" : "md"} aria-labelledby="setup-title"
-            slotProps={{ paper: { sx: { borderRadius: 2.5, m: { xs: 1, sm: 4 }, width: "100%" } } }}>
-            <DialogTitle id="setup-title" sx={{ fontFamily: cardFont.style.fontFamily, fontSize: 30, fontWeight: 600, pb: 0 }}>
-                {setup.name}
+        <Dialog open onClose={preparing ? () => setPreparing(false) : close} aria-labelledby="setup-title"
+            fullWidth maxWidth={epic && !preparing ? "sm" : "md"}
+            slotProps={{ paper: { sx: {
+                borderRadius: 2.5, m: { xs: 1, sm: 4 }, width: "100%",
+                maxHeight: { xs: "calc(100% - 16px)", sm: "calc(100% - 64px)" },
+            } } }}>
+            <DialogTitle id="setup-title" sx={{
+                fontFamily: cardFont.style.fontFamily, fontSize: 30, fontWeight: 600, pb: 0, px: { xs: 2, sm: 3 },
+            }}>
+                {preparing ? "Prepare Table" : setup.name}
             </DialogTitle>
-            <DialogContent>
+            {preparing && (
+                <RetrievalProgress count={retrieved.length} total={checklist.names.size} clear={() => setRetrieved([])} />
+            )}
+            <DialogContent key={preparing ? "prepare" : "setup"} sx={{ px: { xs: 2, sm: 3 }, pt: 0 }}>
                 <Stack spacing={2}>
                     <Box>
                         <Typography variant="body2">
-                            {players} · {settings.method === "Siege" ? "Siege poster" : setup.board}
+                            {preparing && <strong>{setup.name} · </strong>}
+                            {playerLabel} · {method === "Siege" ? "Siege poster" : setup.board}
                             {setup.sets.map(set => ` · ${releases[set]}${showSet ? " (" + set + ")" : ""}`)}
                         </Typography>
                         {setup.source && <Typography variant="caption" color="text.secondary">{setup.source}</Typography>}
@@ -294,20 +297,24 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                             </Typography>
                         )}
                     </Box>
-                    <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5 }} aria-live="polite">
-                        {extras.map(([label, name, group]) => name && (
-                            <Stack key={label} direction="row" sx={{ alignItems: "center", gap: 0.5 }}>
-                                <Box>
-                                    <Typography variant="caption" color="text.secondary">{label}</Typography>
-                                    <Typography sx={{ fontWeight: 500 }}>
-                                        {[name, showSet && cards.find(card => card.name === name)?.set].filter(Boolean).join(" · ")}
-                                    </Typography>
-                                </Box>
-                                {!setup.source && group && <RerollButton name={name} reroll={reroll(group)} />}
-                            </Stack>
-                        ))}
-                    </Stack>
-                    {!epic && (
+                    {preparing ? (
+                        <PrepareTable cards={checklist} showSet={showSet} retrieved={retrieved} toggle={toggleRetrieved} />
+                    ) : (
+                        <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5 }} aria-live="polite">
+                            {extras.map(({ detail, name, group, set }) => (
+                                <Stack key={detail} direction="row" sx={{ alignItems: "center", gap: 0.5 }}>
+                                    <Box>
+                                        <Typography variant="caption" color="text.secondary">{detail}</Typography>
+                                        <Typography sx={{ fontWeight: 500 }}>
+                                            {[name, showSet && set].filter(Boolean).join(" · ")}
+                                        </Typography>
+                                    </Box>
+                                    {group && <RerollButton name={name} reroll={reroll(group)} />}
+                                </Stack>
+                            ))}
+                        </Stack>
+                    )}
+                    {!preparing && !epic && (
                         <Box>
                             {!setup.source && (
                                 <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", minHeight: 32, mb: 1 }}>
@@ -325,16 +332,29 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                             </Box>
                         </Box>
                     )}
-                    <TableSetup setup={setup} settings={settings} cards={cards} />
+                    <TableSetup sheet={sheet} />
                 </Stack>
             </DialogContent>
-            <DialogActions sx={{ px: 3, pb: 2 }}>
-                <Button onClick={close}>Close</Button>
-                {!setup.source && (
-                    <Button variant="contained" disabled={epic && !redrawBearer} onClick={epic ? redrawBearer : () => redraw(locks)}>
+            <DialogActions disableSpacing sx={{
+                px: { xs: 2, sm: 3 }, pb: 2, gap: 1, flexWrap: "wrap", "& button": { textTransform: "none" },
+            }}>
+                <Button onClick={close} sx={{ mr: "auto" }}>Close</Button>
+                {!preparing && !setup.source && (
+                    <Button variant="outlined" disabled={epic && !redrawBearer}
+                        onClick={epic ? redrawBearer : () => { setRetrieved([]); redraw(locks); }}>
                         {epic ? "Redraw Bearer" : "Randomize again"}
                     </Button>
                 )}
+                <Button variant="contained" onClick={() => setPreparing(!preparing)}
+                    sx={{ width: { xs: preparing || setup.source ? "auto" : "100%", sm: "auto" } }}
+                    startIcon={
+                        <SvgIcon>
+                            <path d={preparing ? "M20 12H4m7-7-7 7 7 7" : "m3 6 2 2 4-4m3 2h9M3 13l2 2 4-4m3 2h9m-9 6h9"}
+                                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                        </SvgIcon>
+                    }>
+                    {preparing ? "Back to setup" : "Prepare Table"}
+                </Button>
             </DialogActions>
         </Dialog>
     );

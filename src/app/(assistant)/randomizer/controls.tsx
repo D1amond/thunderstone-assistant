@@ -32,6 +32,19 @@ export function PanelFrame({ children }: { children: ReactNode }) {
     );
 }
 
+export function CardHeading({ title, color, children }: { title: string; color: string; children?: ReactNode }) {
+    return (
+        <Typography component="h3" sx={{
+            display: "flex", alignItems: "center", justifyContent: "space-between",
+            bgcolor: color, color: "background.paper", px: 1.5, py: 0.5, borderRadius: 1,
+            fontFamily: cardFont.style.fontFamily, fontWeight: 600, fontSize: 20,
+        }}>
+            {title}
+            {children}
+        </Typography>
+    );
+}
+
 export function SetupPanel({ title, icon, action, children }: {
     title: string;
     icon: ReactNode;
