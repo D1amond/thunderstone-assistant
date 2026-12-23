@@ -4,13 +4,64 @@ import catalog from "../public/cards.json" with { type: "json" };
 import scenarios from "../public/game-setups.json" with { type: "json" };
 import { challenges } from "../src/app/(assistant)/randomizer/challenges.ts";
 import {
-    baseSet, buildPool, catalogName, defaults, expansionOptions, prepareReroll, randomize, updateSettings,
+    baseSet, buildPool, catalogName, defaults, expansionOptions, monsterAliases, prepareReroll, randomize, updateSettings,
 } from "../src/app/(assistant)/randomizer/setup.ts";
 
 const pool = buildPool(catalog);
 const allSets = catalog.map(set => set.abbr);
 const lookup = name => pool.find(card => card.name === catalogName(name));
 const levels = setup => setup.monsters.map(name => lookup(name).level).sort();
+
+test("Towers supports the full 1–5 box range and rejects counts outside it", () => {
+    for (const players of [1, 2, 3, 4, 5]) {
+        assert.equal(randomize(pool, { ...defaults, players }).heroes.length, 4);
+    }
+    for (const players of [0, 6]) {
+        assert.throws(() => randomize(pool, { ...defaults, players }), /player count/);
+    }
+});
+
+test("Towers monster groups match the nine corroborated levels", () => {
+    const groups = pool.filter(card => card.set === "ToR" && card.type === "Monsters");
+    assert.deepEqual(Object.fromEntries(groups.map(card => [card.name, card.level])), {
+        "Kobold • Humanoid": 1, "Undead • Horde": 1, "Undead • Skeleton": 1,
+        "Burnmarked • Fire": 2, "Corvaxis • Avian": 2, "Ogre • Humanoid": 2,
+        "Djinni • Efreet": 3, "Dragon • Fire": 3, "Undead • Treefolk": 3,
+    });
+});
+
+test("alternate monster labels resolve to existing families and are searchable by either name", () => {
+    for (const [label, family, set] of [
+        ["Djinn • Efreet", "Djinni • Efreet", "ToR"],
+        ["Humanoid • Ogre", "Ogre • Humanoid", "ToR"],
+        ["Undead • Soulstolen", "Undead • Horde", "ToR"],
+        ["Colossal – Giant", "Behemoth • Giant", "SS"],
+        ["Ultraterrestrial", "Ultraterrestial", "N"],
+    ]) {
+        assert.equal(catalogName(label), family);
+        assert.equal(lookup(label), lookup(family));
+        assert.equal(lookup(label).set, set);
+        assert.ok(monsterAliases(family).includes(label));
+        assert.ok(!pool.some(card => card.name === label));
+    }
+});
+
+test("Isri and Into the Abyss upgrades retain their distinct level counts", () => {
+    const families = abbr => catalog.find(set => set.abbr === abbr).contents.find(group => group.type === "Heroes").families;
+    const counts = family => [1, 2, 3, 4].map(level =>
+        family.cards.filter(card => card.class.includes("Level" + level)).reduce((sum, card) => sum + card.copies, 0));
+    const worlds = families("WC");
+    assert.deepEqual(counts(worlds.find(hero => hero.name === "Isri")), [6, 6, 2, 0]);
+    const abyss = families("ItA");
+    const upgrades = abyss.filter(hero => !counts(hero)[0]);
+    assert.deepEqual(upgrades.map(hero => hero.name).sort(), worlds.map(hero => hero.name).sort());
+    assert.equal(abyss.length, 20);
+    for (const hero of abyss) {
+        const standalone = upgrades.includes(hero);
+        assert.deepEqual(counts(hero), standalone ? [0, 0, 0, 1] : [6, 4, 2, 1], hero.name);
+        assert.equal(lookup(hero.name).set, standalone ? "WC" : "ItA");
+    }
+});
 
 test("printed scenarios resolve within their required sets, including the two Caverns aliases", () => {
     assert.deepEqual(scenarios.map(setup => [setup.name, setup.board, setup.bearer]), [

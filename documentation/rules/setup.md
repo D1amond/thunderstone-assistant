@@ -1,15 +1,32 @@
 # Standard setup
 
-All printed page references in this file cite *Thunderstone Advance: Rules of Play* (Towers of Ruin, AEG, 2012). Instructions are mandatory within the standard method unless marked otherwise.
+**Towers of Ruin supports 1–5 players**, as confirmed on the physical box. For one player, choose a [solo difficulty](solo.md) before assembling the hall and supplies. For 2–5 players, follow the multiplayer procedure below. [Siege](expansions.md#siege-optional-cooperative-mode) uses its own setup for 3–5 players (*Thunderstone Advance: Root of Corruption*, p. 5).
 
-1. **Choose the setup.** Separate the three kinds of randomizer. Each represents a hero type, monster group or named village stack. The numbers and sample text describe the group. Use the matching playing cards during the game and put the randomizers away. Basic cards, special cards and Thunderstone Bearers have no randomizers. For a first game the book directs players to the fixed [First Game Setup](variants.md) and the Wilderness board. For later games choose a scenario or generate the selection. Passing the monster randomizers around is a play hint. (pp. 6–8)
-2. **Give every player an identical basic deck.** Shuffle 6 Regular, 2 Longspear, 2 Torch and 2 Thunderstone Shard cards per player, face down. Each player draws 6 as their opening hand. The Shard is a special card available only in the starting deck. The word *basic* in *basic deck* does not classify every card in it. (pp. 6–7, 9, 32–33)
-3. **Choose the opposition.** Shuffle the monster randomizers. Reveal until one group of each level 1, 2 and 3 is accepted, skipping repeated levels. The card name identifies the group, including both parts of names such as Dragon • Fire. The line beneath gives the level. Take each matching group in full. Draw one actual Thunderstone Bearer at random and show it to everyone. The set supplies Belac, Orseg and Stramst. (pp. 5, 8)
-4. **Build the dungeon.** Place the chosen board in view. Shuffle the selected monster cards together, using placeholders for [Undead • Horde](special-cards.md). Separate 10 cards from the mixture. Shuffle the revealed Bearer into those 10. Put that packet face down on the dungeon deck space, then place all remaining shuffled monsters face down on top. Deal from the top to fill the empty ranks face up. Normal refill starts with the lowest empty rank. Ignore setup Raid and a setup Breach in rank 1. (pp. 8, 18, 20–21)
-5. **Stock the three basic supplies.** For *each player*, put 3 Regular on the first hero slot, 3 Longspear on the first weapon slot and 3 Torch on the first item slot. Each name forms one common stack. These are additional to the cards already dealt into players’ decks. (pp. 7–9)
-6. **Recruit four hero types.** Shuffle the hero randomizers and take the top four. Place one complete stack per type in the village, in ascending level order from the top. In this box that means 6 level 1, then 4 level 2, then 2 level 3 per type. Variant names at different levels belong to the same type. The Regular stack occupies its separate basic slot. (pp. 5, 8–9)
-7. **Stock eight village stacks.** Shuffle village randomizers. Reveal one at a time and place all 8 copies of the matching card in an available slot of its type. Skip a draw once its type has filled its slots. Stop at eight accepted stacks. Heroes and basic supplies are additional. The board intentionally has unused spaces. (pp. 5, 8–9)
-8. **Place special supplies.** Shuffle the curse deck and familiar deck separately. Put each face down on its marked space and put XP tokens near the village. These supplies are outside the village and dungeon. Choose the first player by any preferred method and play clockwise. (pp. 6, 9–10)
+Unless another book is named, printed pages refer to *Thunderstone Advance: Rules of Play* (Towers of Ruin, AEG, 2012).
+
+## Choose the cards
+
+Choose **one** method. Both lead to the same table preparation below. If you are using an expansion, review its [treasure draws](expansions.md#treasure-groups) and [Guardian and Summoner setup](expansions.md#guardian-and-summoner-setup) before choosing or shuffling cards.
+
+- **First game or fixed scenario.** Use the board, Bearer, three monster groups, four hero types, eight village stacks and any extras listed in the [base presets](variants.md) or [expansion scenarios](expansions.md#printed-scenarios). Skip all random draws for these selections, even when monster levels repeat. For a first game use First Game Setup on Wilderness with Stramst. (pp. 7–8, 35–36)
+- **Standard random setup.** Choose Wilderness or Dungeon. Separate and shuffle the monster, hero and village randomizers, then follow the draws below. For a different selection method, see [variants](variants.md#optional-ways-to-select-cards). (pp. 6–10)
+
+### Standard random draws
+
+Randomizers identify the matching playing cards. Their sample text describes the group. Basic cards, special cards and Bearers have no randomizers in this box. Set the randomizers aside after selection. Passing the monster randomizers around is a play hint. (pp. 6–8)
+
+1. **Opposition.** Reveal monster randomizers until you have one group each of levels 1, 2 and 3. Skip repeated levels. For [Nightmare](solo.md#supplies-and-opposition), use its separate level restrictions instead. Read the level just below the group name or check the [nine Towers groups by level](questions.md#community-corroborated). Draw one actual Bearer at random and show it to everyone. Towers of Ruin supplies Belac, Orseg and Stramst. (pp. 5, 8, 38)
+2. **Heroes.** Take the top four hero randomizers. Each represents a whole family, including the differently named higher levels. (pp. 8–9)
+3. **Village.** Reveal one village randomizer at a time. Accept it if its type has a free [slot after reserving the basics](#reading-the-boards). Otherwise skip it. Stop at eight accepted stacks. Some spaces will remain empty. (pp. 8–9)
+
+## Prepare the table
+
+1. **Shuffle personal decks.** Each player shuffles 6 Regular, 2 Longspear, 2 Torch and 2 Thunderstone Shard cards into a face-down deck of 12. Shards are special cards found only in starting decks. (pp. 6–7, 32–33)
+2. **Build the dungeon.** Place the chosen board in view. Shuffle the selected monster groups together, using placeholders for [Undead • Horde](special-cards.md#rules-triggered-by-a-component). Set aside 10 cards and shuffle the Bearer into those 10. Put this packet face down on the dungeon deck space. Place the remaining shuffled cards face down on top. See [worked examples](expansions.md#worked-dungeon-examples) for the changes when using expansion components. (pp. 8, 21)
+3. **Open the hall.** In multiplayer, deal face up from the top to fill all ranks. For [solo](solo.md), leave the hall empty on Solo Play and fill it on Warrior or Nightmare. Ignore setup Raid and any setup Breach in rank 1. (pp. 8, 18, 20–21, 38)
+4. **Stock the basics.** For each player add 3 Regular to the first hero slot, 3 Longspear to the first weapon slot and 3 Torch to the first item slot. Each name forms one shared stack in addition to the personal decks. See the [solo supply caveat](solo.md#supplies-and-opposition) for Warrior and Nightmare. (pp. 7–9, 34, 38)
+5. **Place heroes and village cards.** For each selected hero type, stack 6 level 1 cards on top, then 4 level 2, then 2 level 3. Place all 8 copies of each selected village card in a slot of its type. The basic supplies occupy their own slots. Warrior and Nightmare reduce the stack sizes. (pp. 5, 8–9, 38)
+6. **Finish setup.** Shuffle the curses and place them face down on their marked space. Put XP tokens near the village. Shuffle the familiars separately and place them face down on their space. These supplies are outside the village and dungeon. Each player now draws 6 cards. Choose a first player by any preferred method and play clockwise. (pp. 9–10)
 
 ## Reading the boards
 
@@ -30,4 +47,15 @@ Rank 1 is farthest from the deck. Rank increases toward it. Base Darkness equals
 | Spells | 3 | — | 3 |
 | Villagers | 3 | — | 3 |
 
-**Derived checks.** Three groups supply 30 dungeon entries before adding the Bearer. Of the 31 positions counted from the top before dealing, only 21–31 inclusive can contain it. A full standard opening hall leaves 27 cards on Wilderness or 28 on Dungeon. For P players, starting decks plus basic supplies consume 9P Regular, 5P Longspear, 5P Torch and 2P Shards. The inventory supports five such allocations. This is a component limit, not a printed multiplayer player-count declaration. (pp. 5, 7–9, 21, 28)
+## Derived checks
+
+- **Base dungeon.** Three groups supply 30 entries. Before dealing, the Bearer can occupy positions 21–31 from the top. A full opening hall leaves 27 cards on Wilderness or 28 on Dungeon. (pp. 5, 8, 21, 28)
+- **Basic supplies.** For P players, personal decks plus standard village supplies use 9P Regular, 5P Longspear, 5P Torch and 2P Shards. At the box maximum of five players, this uses all 45 Regular, 25 Longspear, 25 Torch and 10 Shards. (pp. 5, 7–9)
+
+| Players | Copies of each basic in the village | Total Regular | Total Longspear | Total Torch | Total Shards |
+|---:|---:|---:|---:|---:|---:|
+| 1 (Solo Play) | 3 | 9 | 5 | 5 | 2 |
+| 2 | 6 | 18 | 10 | 10 | 4 |
+| 3 | 9 | 27 | 15 | 15 | 6 |
+| 4 | 12 | 36 | 20 | 20 | 8 |
+| 5 | 15 | 45 | 25 | 25 | 10 |
