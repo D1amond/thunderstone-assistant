@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Alert, Box, Button, Stack, SvgIcon } from "@mui/material";
 import { cardFont } from "../fonts";
 import DeckPlaceholder, { CardFlight, deckTypes } from "./deck-placeholder";
@@ -9,17 +9,51 @@ import { generateSeed } from "./seed";
 import type { SetAnimation } from "./set-choices";
 import SetupBrowser from "./setup-browser";
 import SetupDialog from "./setup-dialog";
+import { readSetupLink } from "./setup-link";
 import { baseSet, randomize, type CardLocks, type Setup } from "./setup";
 import PageHeader from "../page-header";
 import { usePreferences } from "../preferences";
 
+function subscribeToLink(notify: () => void) {
+    window.addEventListener("hashchange", notify);
+    return () => window.removeEventListener("hashchange", notify);
+}
+
+function setupHash() {
+    return window.location.hash.startsWith("#setup=") ? window.location.hash : "";
+}
+
+function clearLink() {
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    // replaceState doesn't emit the event that navigation to another fragment does.
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 export default function Randomizer() {
-    const { pool, releases, options, owned, changeOptions, resetOptions } = usePreferences();
+    const { pool } = usePreferences();
+    const hash = useSyncExternalStore(subscribeToLink, setupHash, () => "");
+    const shared = useMemo(() => hash ? readSetupLink(hash, pool) : undefined, [hash, pool]);
+    return (
+        <>
+            {hash && !shared && (
+                <Alert severity="warning" onClose={clearLink} sx={{ mb: 2 }}>
+                    This setup link is invalid or out of date. Ask for a new link or choose a setup below.
+                </Alert>
+            )}
+            <RandomizerForm key={shared ? hash : ""} shared={shared} />
+        </>
+    );
+}
+
+function RandomizerForm({ shared }: { shared: ReturnType<typeof readSetupLink> }) {
+    const { pool, releases, options: saved, owned, changeOptions, resetOptions } = usePreferences();
+    // Keep the linked settings local to the dialog, including any redraws.
+    const options = shared?.options ?? saved;
     const [flights, setFlights] = useState<SetAnimation[]>([]);
     const decks = useRef<HTMLDivElement>(null);
     const [pending, setPending] = useState<Setup>();
-    const [setup, setSetup] = useState<Setup>();
-    const [seed, setSeed] = useState(() => typeof window === "undefined" ? "" : generateSeed());
+    const [setup, setSetup] = useState<Setup | undefined>(shared?.setup);
+    const [seed, setSeed] = useState(() => shared?.setup.seed ?? (typeof window === "undefined" ? "" : generateSeed()));
     const [error, setError] = useState("");
     const shuffling = !!pending;
     const epic = options.method === "Epic Thunderstone";
@@ -110,7 +144,7 @@ export default function Randomizer() {
             </Box>
             {setup && (
                 <SetupDialog setup={setup} pool={pool} releases={releases} options={options}
-                    close={() => setSetup(undefined)} redraw={locks => draw(false, generateSeed(), locks)}
+                    close={shared ? clearLink : () => setSetup(undefined)} redraw={locks => draw(false, generateSeed(), locks)}
                     replace={next => { setSetup(next); setSeed(next.seed); }} />
             )}
         </>
