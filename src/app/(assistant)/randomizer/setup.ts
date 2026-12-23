@@ -1,4 +1,5 @@
 import { drawSeed, rerollSeed, seededRandom } from "./seed.ts";
+import { stackEffects } from "./setup-analysis.ts";
 
 export type Releases = Record<string, string>;
 
@@ -56,8 +57,16 @@ export type RandomSetup = Setup & { seed: string };
 type LockedSlots = readonly (string | undefined)[];
 export type CardLocks = Partial<Record<"heroes" | "monsters" | "village", LockedSlots>>;
 
-type Entry = { name: string; level?: number; class?: string[] | string; solo?: boolean; cards?: Entry[] };
-type Release = { abbr: string; contents: { type: string; families?: Entry[]; cards?: Entry[] }[] };
+export type CatalogEntry = {
+    name: string;
+    level?: number;
+    class?: string[] | string;
+    solo?: boolean;
+    cards?: CatalogEntry[];
+    light?: number | string;
+    text?: string;
+};
+type Release = { abbr: string; contents: { type: string; families?: CatalogEntry[]; cards?: CatalogEntry[] }[] };
 
 // Only send setup information to the client. A family has one randomizer, irrespective of copies.
 export function buildPool(catalog: Release[]) {
@@ -68,8 +77,10 @@ export function buildPool(catalog: Release[]) {
                 // Into the Abyss also contains level 4 upgrades for eleven Worlds Collide families.
                 .filter(entry => group.type !== "Heroes" || !entry.cards ||
                     entry.cards.some(card => card.class?.includes("Level1")))
-                .map(({ name, level, class: traits, solo }) => ({
-                    name, level, solo, set: set.abbr, type: group.type, slot: Array.isArray(traits) ? traits[0] : traits,
+                .map(entry => ({
+                    name: entry.name, level: entry.level, solo: entry.solo, set: set.abbr, type: group.type,
+                    slot: Array.isArray(entry.class) ? entry.class[0] : entry.class,
+                    effects: stackEffects(group.type, entry),
                 }))
         )
     );
@@ -361,7 +372,7 @@ export function setupSheet(pool: Pool, setup: Setup, options: Settings) {
             const family = catalogName(name);
             const card = cards.find(entry => entry.type === type && entry.name === family);
             const detail = card?.level ? `Lv. ${card.level}` : type === "Village" ? card?.slot : undefined;
-            return { name, index, family, set: card?.set, level: card?.level, detail };
+            return { name, index, family, set: card?.set, level: card?.level, detail, effects: card?.effects };
         });
     }
     const extras = [
@@ -379,9 +390,11 @@ export function setupSheet(pool: Pool, setup: Setup, options: Settings) {
         heroes: rows("Heroes", setup.heroes),
         monsters: rows("Monsters", setup.monsters).sort((a, b) => (a.level ?? Infinity) - (b.level ?? Infinity)),
         village: rows("Village", setup.village),
-        extras: extras.flatMap(([detail, name, group]) => name
-            ? [{ detail, name, group: !setup.source && group, set: cards.find(card => card.name === name)?.set }]
-            : []),
+        extras: extras.flatMap(([detail, name, group]) => {
+            if (!name) return [];
+            const card = cards.find(card => card.name === name);
+            return [{ detail, name, group: !setup.source && group, set: card?.set, effects: card?.effects }];
+        }),
     };
 }
 

@@ -6,6 +6,7 @@ import {
 import { cardFont } from "../fonts";
 import { CardHeading } from "./controls";
 import PrepareTable, { RetrievalProgress } from "./prepare-table";
+import SetupAnalysisPanel from "./setup-analysis-panel";
 import SetupSharing from "./setup-sharing";
 import { SpecialPreparation } from "./special-preparation";
 import TableBoard from "./table-board";
@@ -277,17 +278,16 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
             )}
             <DialogContent key={view} sx={{ px: { xs: 2, sm: 3 }, pt: 0 }}>
                 <Stack spacing={2}>
-                    {preparing && special}
                     <Box>
                         <Typography variant="body2">
                             {preparing && <strong>{setup.name} · </strong>}
                             {playerLabel} · {method === "Siege" ? "Siege poster" : setup.board}
-                            {setup.sets.map(set => ` · ${releases[set]}${showSet ? " (" + set + ")" : ""}`)}
+                            {setup.sets.map(set => ` · ${showSet ? " " + set + "" : ""}`)}
                         </Typography>
                         {setup.source && <Typography variant="caption" color="text.secondary">{setup.source}</Typography>}
                         {setup.challenge && (
                             <Typography variant="body2" sx={{ mt: 1 }}>
-                                <strong>{setup.challenge.difficulty}</strong> · {setup.challenge.story}
+                                {preparing && <strong>{setup.challenge.difficulty} · </strong>}{setup.challenge.story}
                             </Typography>
                         )}
                     </Box>
@@ -328,8 +328,9 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                             </Box>
                         </Box>
                     )}
-                    {!preparing && special}
-                    <TableSetup sheet={sheet} notes={checklist.notes} />
+                    {preparing && special}
+                    {!preparing && <SetupAnalysisPanel sheet={sheet} />}
+                    {preparing && <TableSetup sheet={sheet} notes={checklist.notes} />}
                 </Stack>
             </DialogContent>
             <DialogActions disableSpacing sx={{

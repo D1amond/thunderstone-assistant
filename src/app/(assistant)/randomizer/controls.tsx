@@ -3,6 +3,7 @@ import {
     Box, FormControl, FormHelperText, FormLabel, MenuItem, Paper, Select, Stack, SvgIcon, Typography,
 } from "@mui/material";
 import { cardFont } from "../fonts";
+import { decks, DeckSeal } from "./deck-art";
 
 export function BoardIcon({ board }: { board: string }) {
     return (
@@ -33,13 +34,23 @@ export function PanelFrame({ children }: { children: ReactNode }) {
 }
 
 export function CardHeading({ title, color, children }: { title: string; color: string; children?: ReactNode }) {
+    const deck = Object.values(decks).find(deck => deck.color === color);
     return (
         <Typography component="h3" sx={{
-            display: "flex", alignItems: "center", justifyContent: "space-between",
+            display: "flex", alignItems: "center", gap: 1,
             bgcolor: color, color: "background.paper", px: 1.5, py: 0.5, borderRadius: 1,
             fontFamily: cardFont.style.fontFamily, fontWeight: 600, fontSize: 20,
         }}>
             {title}
+            <Box component="span" aria-hidden sx={{
+                flex: 1, display: "flex", alignItems: "center", color: "warning.light", pointerEvents: "none",
+                "&::before": { content: '""', flex: 1, height: "1px", opacity: 0.6,
+                    background: "linear-gradient(to right, transparent, currentColor)" },
+            }}>
+                <SvgIcon viewBox="9 23 132 132" sx={{ fontSize: 36, my: "-3px" }}>
+                    <DeckSeal deck={deck} compact />
+                </SvgIcon>
+            </Box>
             {children}
         </Typography>
     );

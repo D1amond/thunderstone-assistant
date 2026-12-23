@@ -36,7 +36,23 @@ Run `node --test` from the repository root with Node.js 22.18 or later. The last
 | [Prepare Table](../../src/app/(assistant)/randomizer/prepare-table.tsx) | Check off cards, groups and supplies for the current setup. A single reroll keeps checks for remaining items. A new draw or closing the dialog clears the checklist. | App feature | [Checklist tests](../../tests/table-cards.test.mjs) cover selections, side decks, supply totals, fixed and variant setups and a monster replacement. |
 | [Board view](../../src/app/(assistant)/randomizer/table-board.tsx) | Shows the opening hall and village stock. Checks are shared with the checklist. Unrestricted stacks that exceed the printed spaces appear beside the board. | [Board diagram](setup.md#reading-the-boards), pp. 6, 8–9, 18, 37–38 and RoC p. 5. Overflow placement is an app choice. | [Board tests](../../tests/board-layout.test.mjs) cover printed slots, fixed setups, solo openings, Epic, Siege, Starter Set, overflow and checklist coverage. |
 | [The Ash Road](../../src/app/(assistant)/randomizer/challenges.ts) | Four Towers chapters offer progressively fewer village stacks with Light. | Homebrew | Difficulty sequence, Light counts, boards, levels and valid selections |
+| [Setup analysis](#setup-analysis) | Rates the current setup and warns about resource shortages and difficult opposition. | App advice | [Analysis tests](../../tests/setup-analysis.test.mjs) cover sources, enemy effects, ratings, rerolls, shared links and variants. |
 | Collection and settings | Saves ownership separately from options and recovers from unusable storage. | App feature | Reload, ownership edits, invalid preferences and storage failures |
+
+### Setup analysis
+
+The [analysis](../../src/app/(assistant)/randomizer/setup-analysis.ts) offers play advice. It never changes the draw or the selected solo difficulty. *Thunderstone Advance: Rules of Play* recommends matching resources to the opposition on p. 10. The app chooses the following thresholds. Card text takes priority under the First Rule on p. 12.
+
+Count each selected level 1 hero family and village stack once for each resource it can provide. Include conditional bonuses when the selected stacks supply the necessary traits, such as a Wizard for Force Blast. Exclude basic Torches, later upgrades, Trophies, treasure and bonuses restricted to specific enemies. The count measures options, without predicting purchases, equipment, XP or the contents of a hand.
+
+| Factor | Points toward the estimate |
+|---|---|
+| Board and settings | Add 1 each for Dungeon, a Guardian, and Warrior, Nightmare or Hard solo play. |
+| Monster levels | Add 1 for no level 1 groups and 1 if more than a third of the groups are level 3. |
+| Light | Add 1 per source short of three. Below three, add 1 if an enemy reduces Light or requires Darkness to be cleared. Add 1 if an enemy cancels non-hero Light and no level 1 hero supplies it. |
+| Magic Attack | Add 1 for zero sources. If an enemy requires Magic Attack, ignores Physical Attack or penalizes attacks without magic, add 2 more for zero sources or 1 for a single source. |
+
+**Easy** scores 0, **Moderate** 1–2, **Hard** 3–4 and **Expert** 5 or more. The Ash Road keeps its authored ratings. Epic shows **Variable** because the app has no named stacks to assess. See *Thunderstone Advance: Rules of Play*, pp. 18, 24–25, 28 and 37–38 for Darkness, traits, boards and variants.
 
 ### Additional releases
 
