@@ -6,8 +6,9 @@ import {
 import { cardFont } from "../fonts";
 import { CardHeading } from "./controls";
 import PrepareTable, { RetrievalProgress } from "./prepare-table";
+import { SpecialPreparation } from "./special-preparation";
 import TableBoard from "./table-board";
-import { tableCards } from "./table-cards";
+import { keepTableChecks, tableCards, type TableChecks } from "./table-cards";
 import {
     prepareReroll, setupSheet, type CardLocks, type Pool, type Releases, type RerollGroup, type Settings, type Setup, type SetupSheet,
 } from "./setup";
@@ -90,16 +91,11 @@ function CardList({ title, rows, color, showSet, locked, toggle, reroll }: {
     );
 }
 
-function TableSetup({ sheet }: { sheet: SetupSheet }) {
+function TableSetup({ sheet, notes }: { sheet: SetupSheet; notes: string[] }) {
     const { setup, players, method, difficulty, soloAdvice, reducedStacks, base, stock } = sheet;
     const { ranks, files, starterOpening, emptyHall } = sheet;
     const siege = method === "Siege";
     const epic = method === "Epic Thunderstone";
-    const groups = sheet.monsters.map(card => card.family);
-    const crystals = setup.village.includes("Unstable Crystals");
-    const upgrades = setup.sets.includes("ItA") ? sheet.heroes.filter(card =>
-        card.set === "ItA" || card.set === "WC"
-    ).map(card => card.name) : [];
     return (
         <Accordion variant="outlined" disableGutters defaultExpanded={epic} sx={{ "&::before": { display: "none" } }}>
             <AccordionSummary expandIcon={<SvgIcon><path d="M7 9l5 5 5-5 1.5 1.5L12 17l-6.5-6.5Z" /></SvgIcon>}>
@@ -120,8 +116,7 @@ function TableSetup({ sheet }: { sheet: SetupSheet }) {
                             )}
                         </>
                     )}
-                    {setup.sets.includes("N") && <li>Set out Iron Wind if a monster randomizer calls for it.</li>}
-                    {setup.setting && <li>Set out {setup.setting} with a d20 and check when to roll.</li>}
+                    {notes.map(note => <li key={note}>{note}</li>)}
                     {epic ? (
                         <>
                             <li>
@@ -136,46 +131,25 @@ function TableSetup({ sheet }: { sheet: SetupSheet }) {
                     ) : (
                         <li>
                             Stack each hero family in level order, level 1 on top.
-                            {reducedStacks ? " Use 3 / 2 / 1 cards per stack." : " Use 6 / 4 / 2 cards for levels 1–3."}
-                            {!reducedStacks && setup.heroes.includes("Isri") && " For Isri, the catalog lists 6 / 6 / 2 instead."}
-                            {" "}Use {reducedStacks ? 4 : 8} copies of each village card{crystals && !reducedStacks ? " except Unstable Crystals (16)" : ""}.
+                            {reducedStacks ? " Use 3 / 2 / 1 cards per stack and 4 copies of each village card."
+                                : " Unless special preparation says otherwise, use 6 / 4 / 2 cards for levels 1–3 and 8 copies of each village card."}
                             {base === "SS" && !siege && " Arrange the village stacks in two rows of four."}
-                        </li>
-                    )}
-                    {!!upgrades.length && (
-                        <li>If using level 4, pull the matching Into the Abyss cards for {upgrades.join(", ")}.</li>
-                    )}
-                    {groups.includes("Undead • Horde") && (
-                        <li>Use the ten Undead • Horde placeholders in the monster pool. Stack the Soulstolen separately, Health 4 on top through 13 on the bottom.</li>
-                    )}
-                    {groups.includes("Abyssal • Horde") && (
-                        <li>Use the ten Doomspawn placeholders in the monster pool. We suggest stacking Doomspawn separately, Health 4 on top through 13 on the bottom.</li>
-                    )}
-                    {groups.includes("Summoner • Old World") && (
-                        <li>Use ten Thrall Summoners in the monster pool. Keep the twelve different thralls in their own deck.</li>
-                    )}
-                    {setup.monsters.includes("Humanoid • Ogre") && <li>Look for Humanoid • Ogre under Ogre • Humanoid in Towers of Ruin.</li>}
-                    {setup.treasure && (
-                        <li>
-                            Shuffle all six treasure cards into the monsters.{" "}
-                            {base === "N" ? "During the opening deal, return any treasure to the bottom of the deck and draw again."
-                                : "When a treasure appears, keep dealing into its rank until a monster covers it."}
                         </li>
                     )}
                     {siege ? (
                         <>
                             <li>Use the Siege poster with {files} files. Place five XP tokens on each wall.</li>
-                            <li>Take 15 monsters per level from the two groups shown. Mix levels 1 and 2 above level 3. Shuffle the Guardian into the bottom five cards.</li>
+                            <li>Take 15 monsters per level from the two groups shown. Mix levels 1 and 2 above level 3, then add the Guardian as shown in Special preparation.</li>
                             <li>Deal one face-down monster to rank 3 of each file.</li>
                         </>
                     ) : method === "4-4-4" ? (
                         <li>Shuffle four random level 2 and four random level 3 monsters with the Bearer. Fill all {ranks} ranks with random level 1 monsters. We suggest shuffling the remaining monsters and placing them on top of the nine-card Bearer packet.</li>
                     ) : !epic && (
                         <li>
-                            {starterOpening ? "Deal three random Bestial • Humanoid monsters face up. Shuffle the remaining 27 monsters together."
+                            {starterOpening ? "After dealing the opening hall, shuffle the remaining 27 monsters together."
                                 : "Shuffle the selected groups together."}
                             {" "}Shuffle the Bearer into ten cards for the bottom packet.
-                            {setup.guardian && " Shuffle the Guardian into ten more cards and place them directly above that packet."}
+                            {setup.guardian && " Add the Guardian packet next."}
                             {" "}Place the remaining cards on top.
                         </li>
                     )}
@@ -188,15 +162,11 @@ function TableSetup({ sheet }: { sheet: SetupSheet }) {
                             {" "}After a loss, put the undefeated monster in the monster score pile.
                             {" "}Consider leaving out cards that reorder the hall or move monsters to the bottom of the deck.</li>
                     ) : (
-                        <li>
-                            Do not use abilities that move monsters to the bottom of the deck.
-                            {base === "ToR" && setup.heroes.includes("Deepstrider") && " We recommend leaving Deepstrider’s rearrangement ability unused, even for top-only moves."}
-                        </li>
+                        <li>Do not use abilities that move monsters to the bottom of the deck.</li>
                     ))}
                     {players === 1 && base === "ToR" && (
                         <li>Leave undefeated monsters in the hall. When drawing into rank {ranks} at turn end, we suggest pushing only as far as the first gap.</li>
                     )}
-                    {players === 1 && soloAdvice && base === "ToR" && <li>Also leave Imp and Dire Wolf out of the familiar deck.</li>}
                 </Stack>
                 <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 1.5 }}>
                     {base === "ToR" ? "Thunderstone Advance: Rules of Play, pp. 7–10, 21, 28, 37–38"
@@ -222,25 +192,29 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
     const [locks, setLocks] = useState<CardLocks>({});
     const [view, setView] = useState<"setup" | "checklist" | "board">("setup");
     const preparing = view !== "setup";
-    const [retrieved, setRetrieved] = useState<string[]>([]);
+    const [{ retrieved, prepared }, setChecks] = useState<TableChecks>({ retrieved: [], prepared: [] });
     const lockCount = Object.values(locks).flat().filter(Boolean).length;
     const sheet = setupSheet(pool, setup, options);
     const { method, difficulty, players, extras } = sheet;
     const checklist = tableCards(sheet);
 
-    function toggleRetrieved(name: string) {
-        setRetrieved(current => current.includes(name)
-            ? current.filter(item => item !== name)
-            : [...current, name]);
+    function toggleCheck(group: keyof TableChecks, id: string) {
+        setChecks(current => ({
+            ...current,
+            [group]: current[group].includes(id) ? current[group].filter(item => item !== id) : [...current[group], id],
+        }));
+    }
+
+    function clearChecks() {
+        setChecks({ retrieved: [], prepared: [] });
     }
 
     function reroll(group: RerollGroup, index = 0) {
         const draw = prepareReroll(pool, options, setup, group, index);
         return draw && (() => {
             const next = draw();
-            // A replaced monster can also remove a side deck from the checklist.
-            const { names } = tableCards(setupSheet(pool, next, options));
-            setRetrieved(current => current.filter(name => names.has(name)));
+            const nextCards = tableCards(setupSheet(pool, next, options));
+            setChecks(current => keepTableChecks(current, nextCards));
             replace(next);
         });
     }
@@ -264,7 +238,9 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
         ? difficulty === "Solo Play" ? "Solo Play" : `Solo · ${difficulty}`
         : `${players} players`;
     const showSet = setup.sets.length > 1;
-    const checklistProps = { cards: checklist, showSet, retrieved, toggle: toggleRetrieved };
+    const progress = { prepared, togglePrepared: (id: string) => toggleCheck("prepared", id) };
+    const checklistProps = { cards: checklist, showSet, retrieved, toggle: (name: string) => toggleCheck("retrieved", name), progress };
+    const special = <SpecialPreparation steps={checklist.steps} {...progress} />;
     const epic = method === "Epic Thunderstone";
     const redrawBearer = epic && !preparing ? reroll("bearer") : undefined;
 
@@ -293,10 +269,12 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                 )}
             </Stack>
             {preparing && (
-                <RetrievalProgress count={retrieved.length} total={checklist.names.size} clear={() => setRetrieved([])} />
+                <RetrievalProgress count={retrieved.length} total={checklist.names.size}
+                    canClear={!!(retrieved.length || prepared.length)} clear={clearChecks} />
             )}
             <DialogContent key={view} sx={{ px: { xs: 2, sm: 3 }, pt: 0 }}>
                 <Stack spacing={2}>
+                    {preparing && special}
                     <Box>
                         <Typography variant="body2">
                             {preparing && <strong>{setup.name} · </strong>}
@@ -347,7 +325,8 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                             </Box>
                         </Box>
                     )}
-                    <TableSetup sheet={sheet} />
+                    {!preparing && special}
+                    <TableSetup sheet={sheet} notes={checklist.notes} />
                 </Stack>
             </DialogContent>
             <DialogActions disableSpacing sx={{
@@ -356,7 +335,7 @@ export default function SetupDialog({ setup, pool, releases, options, close, red
                 <Button onClick={close} sx={{ mr: "auto" }}>Close</Button>
                 {!preparing && !setup.source && (
                     <Button variant="outlined" disabled={epic && !redrawBearer}
-                        onClick={epic ? redrawBearer : () => { setRetrieved([]); redraw(locks); }}>
+                        onClick={epic ? redrawBearer : () => { clearChecks(); redraw(locks); }}>
                         {epic ? "Redraw Bearer" : "Randomize again"}
                     </Button>
                 )}
