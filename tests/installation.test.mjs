@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { watchInstallation } from "../src/app/(assistant)/installation.ts";
+import { createInstallationStore, watchInstallation } from "../src/app/(assistant)/installation.ts";
 
 const manifest = JSON.parse(readFileSync(new URL("../src/app/manifest.webmanifest", import.meta.url), "utf8"));
 
@@ -38,6 +38,44 @@ function browser(standalone = false) {
         isSecureContext: true, navigator: {}, matchMedia: () => display,
     });
 }
+
+test("an offer before hydration survives header remounts and can be used only once", async () => {
+    const tab = browser();
+    const store = createInstallationStore();
+    const stop = store.start(tab);
+    let prompts = 0;
+    const offer = new Event("beforeinstallprompt", { cancelable: true });
+    offer.prompt = async () => { prompts++; };
+    tab.dispatchEvent(offer);
+    assert.ok(offer.defaultPrevented);
+
+    const updates = [];
+    const subscribe = () => store.subscribe(() => updates.push(store.getSnapshot()));
+    const unmount = subscribe();
+    assert.equal(store.getSnapshot(), offer);
+    unmount();
+    const unsubscribe = subscribe();
+    assert.equal(store.getSnapshot(), offer);
+    assert.equal(prompts, 0);
+
+    await Promise.all([store.prompt(), store.prompt()]);
+    assert.equal(prompts, 1);
+    assert.equal(store.getSnapshot(), undefined);
+    assert.deepEqual(updates, [undefined]);
+    unsubscribe();
+    stop();
+});
+
+test("installation before hydration clears the pending offer", () => {
+    const tab = browser();
+    const store = createInstallationStore();
+    const stop = store.start(tab);
+    tab.dispatchEvent(Object.assign(new Event("beforeinstallprompt"), { prompt() {} }));
+    assert.ok(store.getSnapshot());
+    tab.dispatchEvent(new Event("appinstalled"));
+    assert.equal(store.getSnapshot(), undefined);
+    stop();
+});
 
 test("a native install offer is deferred until requested and cleared after installation", () => {
     const tab = browser();

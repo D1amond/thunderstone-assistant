@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
     Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Snackbar, SvgIcon,
 } from "@mui/material";
-import { watchInstallation, type InstallOption } from "./installation";
+import { installation } from "./installation";
 
 export default function InstallApp() {
-    const [option, setOption] = useState<InstallOption>();
+    const option = useSyncExternalStore(installation.subscribe, installation.getSnapshot, () => undefined);
     const [instructions, setInstructions] = useState(false);
     const [failed, setFailed] = useState(false);
-
-    useEffect(() => watchInstallation(window, setOption), []);
 
     if (!option && !failed) return null;
 
@@ -19,10 +17,8 @@ export default function InstallApp() {
             setInstructions(true);
             return;
         }
-        // The browser allows only one prompt per event, even after dismissal.
-        setOption(undefined);
         try {
-            await option.prompt();
+            await installation.prompt();
         } catch {
             setFailed(true);
         }

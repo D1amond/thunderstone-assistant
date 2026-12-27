@@ -1,5 +1,5 @@
 type InstallPrompt = Event & { prompt(): Promise<unknown> };
-export type InstallOption = InstallPrompt | "share" | undefined;
+type InstallOption = InstallPrompt | "share" | undefined;
 
 export function watchInstallation(browser: Window, update: (option: InstallOption) => void) {
     const { navigator } = browser;
@@ -30,3 +30,32 @@ export function watchInstallation(browser: Window, update: (option: InstallOptio
         standalone.removeEventListener("change", hide);
     };
 }
+
+// The browser owns the offer for the lifetime of the page, across header remounts.
+export function createInstallationStore() {
+    let option: InstallOption;
+    const listeners = new Set<() => void>();
+
+    function update(next: InstallOption) {
+        option = next;
+        listeners.forEach(notify => notify());
+    }
+
+    return {
+        start: (browser: Window) => watchInstallation(browser, update),
+        getSnapshot: () => option,
+        subscribe(notify: () => void) {
+            listeners.add(notify);
+            return () => listeners.delete(notify);
+        },
+        async prompt() {
+            if (!option || option === "share") return;
+            const offer = option;
+            // A prompt is single-use, even if it's dismissed or fails.
+            update(undefined);
+            await offer.prompt();
+        },
+    };
+}
+
+export const installation = createInstallationStore();
