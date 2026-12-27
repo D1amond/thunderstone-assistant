@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { AppBar, Box, Button, Container, Stack, SvgIcon, Typography } from "@mui/material";
 import { cardFont } from "./fonts";
+import InstallApp from "./install-app";
 
 const pages = [
     { segment: null, label: "Randomizer" },
@@ -19,13 +20,14 @@ export default function AppHeader() {
         <AppBar position="static" elevation={0} sx={{ bgcolor: "cardFrames.hero", color: "background.paper" }}>
             <Container maxWidth="xl" sx={{
                 display: "flex",
-                flexDirection: { xs: "column", md: "row" },
+                flexWrap: "wrap",
                 alignItems: "center",
-                justifyContent: "space-between",
+                justifyContent: "center",
+                columnGap: { xs: 1.5, sm: 3 },
             }}>
                 <Typography component={Link} href="/" sx={{
                     display: "flex", alignItems: "center", gap: 1, py: { xs: 1, sm: 1.5 },
-                    fontFamily: cardFont.style.fontFamily, fontSize: "1.75rem", fontWeight: 600,
+                    fontFamily: cardFont.style.fontFamily, fontSize: "clamp(1.5rem, 7.5vw, 1.75rem)", fontWeight: 600,
                 }}>
                     <SvgIcon viewBox="0 0 32 36" sx={{ color: "warning.light", fontSize: 34 }}>
                         <path d="M16 1 30 18 16 35 2 18Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -33,7 +35,10 @@ export default function AppHeader() {
                     </SvgIcon>
                     Thunderstone
                 </Typography>
-                <Stack component="nav" aria-label="Main" direction="row" sx={{ alignSelf: "stretch" }}>
+                <Stack component="nav" aria-label="Main" direction="row" sx={{
+                    alignSelf: "stretch", flexBasis: { xs: "100%", md: "auto" },
+                    order: { xs: 1, md: 0 }, ml: { md: "auto" },
+                }}>
                     {pages.map(({ segment, prefix, label }) => (
                         <Button
                             key={label}
@@ -54,6 +59,7 @@ export default function AppHeader() {
                         </Button>
                     ))}
                 </Stack>
+                <InstallApp />
             </Container>
         </AppBar>
     );

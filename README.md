@@ -2,6 +2,14 @@
 
 Prepare a game of **Thunderstone Advance** with the cards you own. Generate a random setup from any of the seven sets in the catalog, pick one of 10 official scenarios, browse the cards or look up a rule during play.
 
+## Install on your device
+
+Open the site over HTTPS. Select **Install** in the header when available, or use your browser’s **Install app** or **Add to Home Screen** menu option.
+
+On iPhone or iPad, open the site in Safari and tap **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**.
+
+The Thunderstone icon opens the randomizer in a standalone window. You still need a connection to load the app.
+
 ## Prepare a game
 
 - **My Collection.** Open `/collection` to mark the base sets and expansions you own. Editing the collection selects those boxes in the randomizer. Change the selection for an individual game without changing ownership. **Use my sets** restores the collection, while **Reset** also resets the other game settings. With an empty collection, the default is Towers of Ruin.

@@ -1,0 +1,15 @@
+{
+    "name": "Thunderstone Assistant",
+    "short_name": "Thunderstone",
+    "description": "Randomize a Thunderstone Advance game, browse cards and look up rules.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "theme_color": "#222b38",
+    "background_color": "#e9ddc3",
+    "icons": [
+        { "src": "icons/thunderstone-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "icons/thunderstone-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "icons/thunderstone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}
