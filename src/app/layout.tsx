@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import "./globals.css";
@@ -21,7 +21,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     title: { default: "Thunderstone", template: "%s · Thunderstone" },
     description: "Thunderstone randomizer, card catalog and searchable rules reference.",
+    applicationName: "Thunderstone Assistant",
+    appleWebApp: { capable: true, title: "Thunderstone" },
 };
+
+export const viewport: Viewport = { themeColor: "#222b38" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
